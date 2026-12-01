@@ -4,6 +4,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 // 손님 봉투(Spot_Bag_L/R)의 20×20×20cm 트리거. 손으로 잡고 넣은 붕어빵만 담는다(설계서 p15).
 // 쟁반 위에 놓인 것·꺼내는 중이 아닌 것은 isSelected가 아니라 안 담긴다.
+// 덤 없음: 주문 수까지만 담고, 손님이 없거나 주문이 차면 상자를 끈다.
 [RequireComponent(typeof(BoxCollider))]
 public class BagBox : MonoBehaviour
 {
@@ -15,12 +16,14 @@ public class BagBox : MonoBehaviour
     public int Count { get; private set; }
     public int PerfectCount { get; private set; }
     public int RawCount { get; private set; }
+    public bool IsOpen => customer.IsPresent && !customer.IsLeaving && Count < customer.Order;
 
+    BoxCollider box;
     AudioSource sound;
 
     void Awake()
     {
-        var box = GetComponent<BoxCollider>();
+        box = GetComponent<BoxCollider>();
         box.isTrigger = true;
         box.size = Vector3.one * 0.2f;
         sound = gameObject.AddComponent<AudioSource>();
@@ -36,9 +39,15 @@ public class BagBox : MonoBehaviour
         RawCount = 0;
     }
 
+    void Update()
+    {
+        box.enabled = IsOpen;
+    }
+
+    // 같은 물리 단계에 두 마리가 들어와도 하나씩 세므로 여기서도 다시 확인한다
     void OnTriggerStay(Collider other)
     {
-        if (!customer.IsPresent || customer.IsLeaving) return;
+        if (!IsOpen) return;
         if (!other.CompareTag("Fish")) return;
         var grab = other.GetComponentInParent<XRGrabInteractable>();
         if (grab == null || !grab.isSelected) return;
