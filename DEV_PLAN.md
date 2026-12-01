@@ -109,7 +109,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 먼저 할 것: 굽기를 기다리지 않는다. 상태를 인스펙터로 정한 큐브 붕어빵(태그 Fish, `Fish` 컴포넌트, XR Grab Interactable) 몇 개를 쟁반에 두고 시작한다.
 만들 파일(`Sales/`): `Customer.cs`, `BagBox.cs`, `SalesManager.cs`(주문 목록·연습 손님), `INT_Sales.prefab`. `Shop.cs`(Shared)에 판매에 필요한 값이 더 생기면 `main`에서 고친다
 
-- [ ] F2-01 손님 자리 2곳(`CustomerSpot_L/R`)에 `Customer.cs` 1개씩. 위치는 테스트 씬 값(좌우 45cm, 앞 150cm. 설계서 35·100cm에서 바뀜, PM 확인 중)
+- [x] F2-01 손님 자리 2곳(`CustomerSpot_L/R`)에 `Customer.cs` 1개씩. 위치는 테스트 씬 값(좌우 45cm, 앞 150cm. 설계서 35·100cm에서 바뀜, PM 확인 중)
 - [ ] F2-02 등장: 자리가 빈 뒤 3초, 0.3초 동안 크기 0→1(걷지 않음). 장사 시작 때는 두 자리 모두 3초 뒤
 - [ ] F2-03 주문: `Shop.OrderIndex`로 목록 `{2,1,3,2,2,1,3,2}`를 차례로, 끝나면 처음부터. 동시에 오면 왼쪽 먼저
 - [ ] F2-04 말풍선(World Space): 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "0/n"
