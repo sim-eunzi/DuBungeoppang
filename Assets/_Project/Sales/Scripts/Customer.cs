@@ -11,6 +11,8 @@ public class Customer : MonoBehaviour
     public float popSeconds = 0.3f; // 크기 0→1
 
     public bool IsPresent { get; private set; }
+    public int Order { get; private set; } // 붕어빵 몇 마리
+    public bool ReadyToArrive => !IsPresent && emptyFor >= arriveDelay;
 
     Vector3 modelScale;
     float emptyFor;
@@ -26,10 +28,10 @@ public class Customer : MonoBehaviour
     {
         if (Shop.Phase != ShopPhase.Business) return;
 
+        // 기다림이 끝나면 SalesManager가 주문과 함께 Arrive를 부른다
         if (!IsPresent)
         {
             emptyFor += Time.deltaTime;
-            if (emptyFor >= arriveDelay) Arrive();
             return;
         }
 
@@ -40,8 +42,9 @@ public class Customer : MonoBehaviour
         }
     }
 
-    void Arrive()
+    public void Arrive(int order)
     {
+        Order = order;
         IsPresent = true;
         popFor = 0f;
         model.localScale = Vector3.zero;
