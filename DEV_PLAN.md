@@ -53,7 +53,7 @@
 |---|---|---|---|
 | `Fish.state` | enum `BakeState { Raw, Perfect, Burnt }` | 굽기 (뒤집는 순간 한 번) | 판매 (결제값, 손님 반응) |
 | 태그 `"Fish"` | Tag | 굽기 (프리팹에 미리) | 판매 (봉투 상자) |
-| `Mold.Combo`, `Mold.BurntCount`, `Mold.Tray` | static | 굽기 | 결과 카드 |
+| `Mold.Combo`, `Mold.BurntCount`, `Mold.Tray` | static int, int, `Fish[12]`(쟁반 칸, 빈 칸은 null) | 굽기 | 결과 카드 |
 | `Shop.Phase` | enum `Intro, Tutorial, Business, Result` | 판매·엔딩 | 전원 |
 | `Shop.Money`, `Shop.AddMoney(int 만원, Vector3 위치)` | static | 판매 (콤보 보너스는 굽기가 호출) | 전원 |
 | `Shop.PerfectPrice` | static int (인스펙터 `perfectPrice` 기본 500) | 판매 | 굽기 |
@@ -94,8 +94,8 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [x] S-08 Android 빌드 타깃, Min SDK 32, ARM64, IL2CPP, Input System. XR Plug-in Management: Android → OpenXR(Meta Quest Support, Oculus Touch Controller Profile), Mac/PC → OpenXR(Oculus Touch Controller Profile)
 - [x] S-09 XR Origin(XRI 기본 프리셋)을 `StandPoint`에 두고 Locomotion(Move, Turn, Teleportation, Climb, Jump) 끄기. 잡기는 Near-Far Interactor. 직접 추가한 Ray Interactor가 있으면 Select/Activate/UI Press 입력이 비어 있지 않은지 확인
 - [x] S-10 `Assets/_Project/Shared/Scripts/Shop.cs` 뼈대: 위 표의 이름과 형태 그대로(`TimeLeft`, `OnEnded` 포함). 장사 120초 타이머(`TimeLeft`)와 `Caught`/120초 끝에 `Phase = Result` + `OnEnded` 한 번 부르기까지만. 태그 `Fish` 추가
-- [ ] S-11 `Assets/_Project/Shared/Scripts/Fish.cs`(`BakeState` enum, `state`), `Mold.cs`(static `Combo`, `BurntCount`, `Tray`) 뼈대
-- [ ] S-12 기능 폴더 6개(`Shared`, `Sales`, `Baking`, `Jieun`, `Prologue`, `EndingHUD`, 각 `Scripts/`·`Prefabs/`) 만들고 `main`에 push → 기능 브랜치 따기
+- [x] S-11 `Assets/_Project/Shared/Scripts/Fish.cs`(`BakeState` enum, `state`), `Mold.cs`(static `Combo`, `BurntCount`, `Tray`) 뼈대
+- [ ] S-12 기능 폴더 6개(`Shared`, `Sales`, `Baking`, `Jieun`, `Prologue`, `EndingHUD`, 각 `Scripts/`·`Prefabs/`) 만들고 `main`에 push → 기능 브랜치 따기 (폴더는 만듦, push와 브랜치는 아직)
 
 완료 기준: 시뮬레이터로 Play 했을 때 서는 자리에서 손으로 큐브를 잡을 수 있고, 걷기·회전은 안 되고, 콘솔 에러 0.
 스크린샷: `S-05_BakingView_Down38.png`, `S-05_Stall_CustomerSide.png`, `S-09_XR_Play.png`
