@@ -20,7 +20,7 @@
 | F2 판매 | 아현 | `feature/sales` | `Assets/_Project/Sales/` | `Test_Ahyeon_Sales` |
 | F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
 | F3 지은 지나가기 + F4 전화 | 미정 | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_<이름>_Jieun` |
-| F5 시작 안내·프롤로그 | 미정 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_<이름>_Prologue` |
+| F5 시작 안내·프롤로그 | 은지 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_Eunji_Prologue` |
 | F6 결과·엔딩 + F7 타이머·동전 | 미정 | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_<이름>_Ending` |
 
 확정된 것: 공통 준비와 굽기(F1)는 은지, 판매(F2)는 아현. 나머지는 미정이고, 정해지면 이 표와 각 기능 제목의 담당을 고친다. 담당이 정해지지 않아도 브랜치·폴더 이름은 이대로 쓴다.
@@ -135,18 +135,18 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 설계서: p8~11(굽기, 다이얼, 콤보), p21~23(숫자 표)
 완료 기준: 기울이면 반죽, 팥 넣으면 다이얼, 손목 돌려 뒤집으면 상태 결정.
-만들 파일(`Baking/`): `MoldStation.cs`(틀 하나의 굽기 단계), `Kettle.cs`, `BeanScoop.cs`, `Dial.cs`, `INT_Baking.prefab`. `Fish`/`Mold` 값 이름은 Shared 그대로 쓴다
+만들 파일(`Baking/`): `MoldStation.cs`(틀 하나의 굽기 단계), `Kettle.cs`, `BeanScoop.cs`, `Dial.cs`, `ReturnHome.cs`(놓으면 1초 뒤 제자리), `BakingTestPhase.cs`(테스트 씬 전용, 키보드 1·2·3으로 Phase 전환), `Fish.prefab`, `INT_Baking.prefab`. `Fish`/`Mold` 값 이름은 Shared 그대로 쓴다
 
-- [ ] F1-01 2구 틀 1개를 프리팹으로 만들어 2개 복사(틀 A, B → `Spot_MoldA/B`, 테스트 씬 기준 좌우 17cm·앞 21cm·높이 1.09m)
-- [ ] F1-02 반죽: 주전자 주둥이 끝(spout)과 칸의 거리 12cm 안 + 45° 넘게 기울임이 0.8초 누적
-- [ ] F1-03 팥: 주걱 끝과 칸 거리만, 0.3초 누적. 반죽 뒤 5초 지나면 주걱이 빛남(벌칙 없음)
-- [ ] F1-04 뚜껑 자동 닫힘 0.3초. 팥이 들어간 순간이 굽기 0초
-- [ ] F1-05 다이얼(`Spot_DialA/B`): 0~6초 흰색(144°), 6~10초 초록(96°, 6초에 김·빛·"띵"·진동), 8.5초부터 손잡이 주황 깜빡임·지글 소리 커짐, 10초부터 빨강(120°)·검은 연기, 15초 자동 버림(탄 채 뒤집혀 쓰레기통, 콤보 0)
-- [ ] F1-06 뒤집기: 틀을 잡은 순간 대비 컨트롤러 회전 75°. 잡은 동안 틀이 손목을 따라 돎. 그 순간 `Fish.state` 결정(6초 전 Raw, 6~10초 Perfect, 10초 뒤 Burnt)
-- [ ] F1-07 판정 표시 1초(허연 붕어빵 / 체크·빛 / 엑스·연기). 뒤집고 1초 뒤 0.5초 동안 쟁반으로 이동(탐은 쓰레기통). 쟁반이 꽉 차면 쓰레기통. 빈 칸은 그 칸 붕어빵이 null인지로 셈
-- [ ] F1-08 콤보: 완벽이 이어진 횟수(틀 구분 없이). 덜 익음·탐이면 0. 완벽으로 뒤집는 순간 `Shop.AddMoney(100 × (n-1), 틀 위치)` 최대 400, "콤보 3! +200만" 1초, 효과음 한 음씩 높아짐(5단계)
-- [ ] F1-09 연습 손님 동안: 바늘이 8초(초록 가운데)에서 멈춤, 6초 전에는 돌려도 안 뒤집힘 + "초록이 되면 돌려요". 장사 시작하면 8초부터 다시 움직임
-- [ ] F1-10 `INT_Baking` 프리팹
+- [x] F1-01 2구 틀 1개를 프리팹으로 만들어 2개 복사(틀 A, B → `Spot_MoldA/B`, 테스트 씬 기준 좌우 17cm·앞 21cm·높이 1.09m)
+- [x] F1-02 반죽: 주전자 주둥이 끝(spout)과 칸의 거리 12cm 안 + 45° 넘게 기울임이 0.8초 누적
+- [x] F1-03 팥: 주걱 끝과 칸 거리만, 0.3초 누적. 반죽 뒤 5초 지나면 주걱이 빛남(벌칙 없음)
+- [x] F1-04 뚜껑 자동 닫힘 0.3초. 팥이 들어간 순간이 굽기 0초
+- [x] F1-05 다이얼(`Spot_DialA/B`): 0~6초 흰색(144°), 6~10초 초록(96°, 6초에 김·빛·"띵"·진동), 8.5초부터 손잡이 주황 깜빡임·지글 소리 커짐, 10초부터 빨강(120°)·검은 연기, 15초 자동 버림(탄 채 뒤집혀 쓰레기통, 콤보 0)
+- [x] F1-06 뒤집기: 틀을 잡은 순간 대비 컨트롤러 회전 75°. 잡은 동안 틀이 손목을 따라 돎. 그 순간 `Fish.state` 결정(6초 전 Raw, 6~10초 Perfect, 10초 뒤 Burnt)
+- [x] F1-07 판정 표시 1초(허연 붕어빵 / 체크·빛 / 엑스·연기). 뒤집고 1초 뒤 0.5초 동안 쟁반으로 이동(탐은 쓰레기통). 쟁반이 꽉 차면 쓰레기통. 빈 칸은 그 칸 붕어빵이 null인지로 셈
+- [x] F1-08 콤보: 완벽이 이어진 횟수(틀 구분 없이). 덜 익음·탐이면 0. 완벽으로 뒤집는 순간 `Shop.AddMoney(100 × (n-1), 틀 위치)` 최대 400, "콤보 3! +200만" 1초, 효과음 한 음씩 높아짐(5단계)
+- [x] F1-09 연습 손님 동안: 바늘이 8초(초록 가운데)에서 멈춤, 6초 전에는 돌려도 안 뒤집힘 + "초록이 되면 돌려요". 장사 시작하면 8초부터 다시 움직임
+- [x] F1-10 `INT_Baking` 프리팹
 
 테스트: 주전자를 G로 잡아 기울이기(마우스로 회전), 주걱 대기, 다이얼 색 변화, 틀 잡고 회전해서 상태 3가지 확인.
 스크린샷: `F1_Dial_Green.png`, `F1_Flip_Result.png`, `F1_Combo.png`
@@ -188,20 +188,20 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F5. 시작 안내·프롤로그 — 미정 · `feature/prologue`
+## F5. 시작 안내·프롤로그 — 은지 · `feature/prologue`
 
 설계서: p4~8(프롤로그), p26~27(숫자 표)
 완료 기준: 대기 화면 → TV → 잔고 → 뉴스 → 결심 → 포장마차. 글자 화면으로 먼저.
-만들 파일(`Prologue/`): `Prologue.cs`, `HeightCalibration.cs`, `ScreenFader.cs`, `INT_Prologue.prefab`. `Shop.BaseEyeHeight`, `Shop.Phase`만 쓴다
+만들 파일(`Prologue/`): `Prologue.cs`, `HeightCalibration.cs`, `ScreenFader.cs`(다른 기능은 `yield return ScreenFader.FadeOut(1f)`/`FadeIn(1f)`, `SetColor`만 부름), `INT_Prologue.prefab`. 테스트 키: Enter 단계 넘기기, P 거실 건너뛰기. `Shop.BaseEyeHeight`, `Shop.Phase`만 쓴다
 
-- [ ] F5-01 대기 화면: 트리거로 시작(`Phase = Intro`)
-- [ ] F5-02 시작 안내 15초: 안내 2초 → "똑바로 서서 앞의 TV를 보세요" 동안 키 측정 → 조작 그림 8초(`Art/Tutorial/Tutorial_Controller.png`)
-- [ ] F5-03 키 측정: 그동안 카메라 높이 최댓값 → `Shop.BaseEyeHeight`. 1.0~2.0m 밖이면 다시
-- [ ] F5-04 페이드 판: 메인 카메라 앞 1개(검은 판, 알파 0↔1). 엔딩 전환도 같이 씀
-- [ ] F5-05 가상 눈높이 1.60m: 페이드 중 XR Origin을 (1.60 - 잰 눈높이)m 옮김
-- [ ] F5-06 거실 4단계(`Prologue.cs`): 조작 없이 4초면 물건 빛·화살표, 8초면 자동 진행. 리모컨으로 TV 켜기 → 폰 집어 잔고(5,000만 → 1,500만, 6초) → 뉴스·인터뷰(`Art/Reuse/Story_News`, `Story_Balance`, `Story_Interview`) → 결심 "잔금일 60일 남았다♥" 4초
-- [ ] F5-07 페이드 2초 → 화면이 검을 때 XR Origin을 포장마차 `StandPoint`로(카메라 방향 맞춤) → `Phase = Tutorial`
-- [ ] F5-08 `INT_Prologue` 프리팹
+- [x] F5-01 대기 화면: 트리거로 시작(`Phase = Intro`)
+- [x] F5-02 시작 안내 15초: 안내 2초 → "똑바로 서서 앞의 TV를 보세요" 동안 키 측정 → 조작 그림 8초(`Art/Tutorial/Tutorial_Controller.png`)
+- [x] F5-03 키 측정: 그동안 카메라 높이 최댓값 → `Shop.BaseEyeHeight`. 1.0~2.0m 밖이면 다시
+- [x] F5-04 페이드 판: 메인 카메라 앞 1개(검은 판, 알파 0↔1). 엔딩 전환도 같이 씀
+- [x] F5-05 가상 눈높이 1.60m: 페이드 중 XR Origin을 (1.60 - 잰 눈높이)m 옮김
+- [x] F5-06 거실 4단계(`Prologue.cs`): 조작 없이 4초면 물건 빛·화살표, 8초면 자동 진행. 리모컨으로 TV 켜기 → 폰 집어 잔고(5,000만 → 1,500만, 6초) → 뉴스·인터뷰(`Art/Reuse/Story_News`, `Story_Balance`, `Story_Interview`) → 결심 "잔금일 60일 남았다♥" 4초
+- [x] F5-07 페이드 2초 → 화면이 검을 때 XR Origin을 포장마차 `StandPoint`로(카메라 방향 맞춤) → `Phase = Tutorial`
+- [x] F5-08 `INT_Prologue` 프리팹
 
 스크린샷: `F5_TV_On.png`, `F5_Balance.png`, `F5_Decision.png`
 

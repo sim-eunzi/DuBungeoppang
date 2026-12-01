@@ -748,7 +748,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &110616803
 Transform:
   m_ObjectHideFlags: 0
@@ -2696,6 +2696,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Taiyaki_Sample
       objectReference: {fileID: 0}
+    - target: {fileID: -1043046680738678358, guid: 31605c306fcba4b5882ce635e26172eb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2937073816192215911, guid: 31605c306fcba4b5882ce635e26172eb, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -2750,6 +2754,10 @@ PrefabInstance:
     - target: {fileID: -4085203171650010360, guid: 7cb0ac664ed294399be6fd408035bb06, type: 3}
       propertyPath: m_Name
       value: BeanSpatula
+      objectReference: {fileID: 0}
+    - target: {fileID: -4085203171650010360, guid: 7cb0ac664ed294399be6fd408035bb06, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7339398060306079875, guid: 7cb0ac664ed294399be6fd408035bb06, type: 3}
       propertyPath: m_LocalScale.x
@@ -10417,6 +10425,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Kettle_Gold
       objectReference: {fileID: 0}
+    - target: {fileID: -5808058406682869400, guid: 10d89b89c6c5f4d36b6619772a87eb1c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5456910030871203536, guid: 10d89b89c6c5f4d36b6619772a87eb1c, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.25
@@ -10663,7 +10675,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1205492160
 Transform:
   m_ObjectHideFlags: 0
@@ -15921,6 +15933,66 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 40ec525cda29f407db75e87400efe4f4, type: 3}
   m_PrefabInstance: {fileID: 1257436961}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1265564642
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1265564645}
+  - component: {fileID: 1265564644}
+  - component: {fileID: 1265564643}
+  m_Layer: 0
+  m_Name: BakingTest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1265564643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265564642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0727a2de5070849c891a60feb334f97b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startPhase: 1
+--- !u!114 &1265564644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265564642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94909b23787e0461faf2d9f9aec7396b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  perfectPrice: 500
+  businessSeconds: 120
+--- !u!4 &1265564645
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265564642}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1277419863
 GameObject:
   m_ObjectHideFlags: 0
@@ -16915,6 +16987,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TaiyakiMold_A
       objectReference: {fileID: 0}
+    - target: {fileID: -1043046680738678358, guid: 93f5eb8bae7144b97a9b2a2516f518af, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17164,6 +17240,10 @@ PrefabInstance:
     - target: {fileID: -1043046680738678358, guid: 93f5eb8bae7144b97a9b2a2516f518af, type: 3}
       propertyPath: m_Name
       value: TaiyakiMold_B
+      objectReference: {fileID: 0}
+    - target: {fileID: -1043046680738678358, guid: 93f5eb8bae7144b97a9b2a2516f518af, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18965,7 +19045,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2113548088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19204,6 +19284,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6019773880621108947
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3002160408103828748, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3739384191530765379, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
+      propertyPath: m_Name
+      value: INT_Baking
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1fd2d3360aecf40d38be21dc63fcb56e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -19216,3 +19353,5 @@ SceneRoots:
   - {fileID: 110609036}
   - {fileID: 1604008038}
   - {fileID: 2113548093}
+  - {fileID: 6019773880621108947}
+  - {fileID: 1265564645}
