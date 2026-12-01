@@ -1308,6 +1308,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 219398895}
+  - component: {fileID: 219398896}
   m_Layer: 0
   m_Name: CustomerSpot_R
   m_TagString: Untagged
@@ -1331,6 +1332,21 @@ Transform:
   - {fileID: 672850581}
   m_Father: {fileID: 202817285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &219398896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219398894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87a4068bd54842de84f54639fc376f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLeft: 0
+  model: {fileID: 672850581}
+  bagSpot: {fileID: 799353616}
 --- !u!1 &230969485
 GameObject:
   m_ObjectHideFlags: 0
@@ -10646,6 +10662,52 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.34170935, y: 1.0000002, z: 0.80492353}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1182348760
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1182348762}
+  - component: {fileID: 1182348761}
+  m_Layer: 0
+  m_Name: Shop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1182348761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1182348760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94909b23787e0461faf2d9f9aec7396b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  perfectPrice: 500
+  businessSeconds: 120
+--- !u!4 &1182348762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1182348760}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1205492159
 GameObject:
   m_ObjectHideFlags: 0
@@ -17078,6 +17140,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1633539901}
+  - component: {fileID: 1633539902}
   m_Layer: 0
   m_Name: CustomerSpot_L
   m_TagString: Untagged
@@ -17101,6 +17164,21 @@ Transform:
   - {fileID: 342936417}
   m_Father: {fileID: 202817285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1633539902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1633539900}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87a4068bd54842de84f54639fc376f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLeft: 1
+  model: {fileID: 342936417}
+  bagSpot: {fileID: 1315930162}
 --- !u!1001 &1657826149
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19216,3 +19294,4 @@ SceneRoots:
   - {fileID: 110609036}
   - {fileID: 1604008038}
   - {fileID: 2113548093}
+  - {fileID: 1182348762}
