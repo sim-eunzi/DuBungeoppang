@@ -50,12 +50,17 @@ DuBungeoppang/
 │  │  ├─ Fonts/               Jua, Do Hyeon, Noto Sans KR, 검은고딕, 나눔손글씨 펜 (SIL OFL)
 │  │  ├─ Asset_Sources.md
 │  │  └─ Bungeoppang_RealReference.md
-│  ├─ _Project/               (만들 예정) 우리가 만드는 것
-│  │  ├─ Scripts/             Shop.cs, Customer.cs, Fish.cs, Mold.cs, Jieun.cs, Prologue.cs …
-│  │  └─ Prefabs/             INT_Sales, INT_Baking, INT_Jieun, INT_Prologue …
+│  ├─ _Project/               우리가 만드는 것 (기능마다 폴더, 각 폴더에 Scripts/ · Prefabs/)
+│  │  ├─ Shared/              Shop.cs, Fish.cs, Mold.cs — 같이 쓰는 값 (main에서만 고침, 은지)
+│  │  ├─ Sales/               판매: Customer, BagBox, INT_Sales (은지 · feature/sales)
+│  │  ├─ Baking/              굽기: MoldStation, Kettle, Dial, INT_Baking (은지 · feature/baking)
+│  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (아현 · feature/jieun)
+│  │  ├─ Prologue/            시작 안내·프롤로그: INT_Prologue (아현 · feature/prologue)
+│  │  └─ EndingHUD/           결과·엔딩·타이머: INT_Ending, INT_HUD (아현 · feature/ending-hud)
 │  ├─ Scenes/
 │  │  ├─ Test_Eunji_Layout.unity   배치·굽는 화면 설계 씬
-│  │  └─ (Base_Stall, Test_Eunji_*, Test_Ahyeon_* 예정 · Main은 선두원)
+│  │  ├─ Base_Stall.unity          공용 기본 씬 (main에서만 고침)
+│  │  └─ Test_Eunji_* / Test_Ahyeon_*  각자 Base_Stall을 복사한 테스트 씬 · Main은 선두원
 │  └─ Settings/               URP 설정
 ├─ Packages/manifest.json     패키지 목록
 └─ ProjectSettings/
@@ -80,6 +85,17 @@ DuBungeoppang/
 | 공간 배치 | 개발안내 p6~7, p23~26 위치 숫자 | `Docs/Screenshots/S-05_*` |
 
 세부 작업 순서와 숫자는 [DEV_PLAN.md](DEV_PLAN.md)에 옮겨 두었다. 설계서와 다르게 정한 것은 [PROGRESS.md](PROGRESS.md) "같이 정할 것"에 있다.
+
+## 분담과 브랜치
+
+| 사람 | 기능 | 브랜치 |
+|---|---|---|
+| 심은지 | 공통 준비, 판매(F2), 굽기(F1) | `main`(공통), `feature/sales`, `feature/baking` |
+| 송아현 | 지은 지나가기(F3)·전화(F4), 프롤로그(F5), 엔딩(F6)·타이머(F7) | `feature/jieun`, `feature/prologue`, `feature/ending-hud` |
+
+- 공용 파일(`_Project/Shared/`, `Packages/`, `ProjectSettings/`, `Base_Stall`)은 `main`에서만 고친다. 기능 브랜치에서는 자기 폴더와 자기 테스트 씬만.
+- 공용 값이 더 필요하면 작은 브랜치로 `main`에 먼저 합치고, 기능 브랜치에서 `git merge main`.
+- `INT_` 프리팹 하나가 돌아가면 바로 PR → `main`. 자세한 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치".
 
 ## 팀 규칙 (개발안내 기준)
 

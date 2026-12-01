@@ -8,13 +8,35 @@
 2. 설계서 숫자를 그대로 쓴다. 숫자를 바꿔야 하면 PROGRESS.md "같이 정할 것"에 적고 사용자에게 알린다.
 3. 체크박스는 이 문서에서 고친다(`- [x]`). 고친 뒤 PROGRESS.md의 진행률 표도 같이 고친다.
 4. 작업 묶음이 끝나면 `unity-screenshot` 스킬로 스크린샷을 찍고(이름은 각 묶음의 "스크린샷"), 커밋한다.
-5. 담당이 "미정"인 작업은 사용자에게 담당을 확인한 뒤 시작한다.
+5. 작업 전에 지금 브랜치가 그 기능의 브랜치인지 확인한다(아래 "담당과 브랜치").
+
+## 담당과 브랜치
+
+| 기능 | 담당 | 브랜치 | 폴더 | 테스트 씬 |
+|---|---|---|---|---|
+| S 공통 준비 (S-01~S-11) | 은지 | `main` | `Assets/_Project/Shared/` | `Base_Stall` |
+| F2 판매 | 은지 | `feature/sales` | `Assets/_Project/Sales/` | `Test_Eunji_Sales` |
+| F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
+| F3 지은 지나가기 + F4 전화 | 아현 | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_Ahyeon_Jieun` |
+| F5 시작 안내·프롤로그 | 아현 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_Ahyeon_Prologue` |
+| F6 결과·엔딩 + F7 타이머·동전 | 아현 | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_Ahyeon_Ending` |
+
+나눈 이유: 돈과 붕어빵 값을 쓰는 `Shop`, `Fish`, `Mold`를 은지 혼자 고치면 이 파일들에서 컨플릭트가 나지 않는다. 아현 기능은 이 값을 읽거나 정해진 함수만 부른다.
+
+### 컨플릭트를 막는 규칙
+
+1. **공용 파일은 `main`에서만 고친다.** `Assets/_Project/Shared/`(Shop.cs, Fish.cs, Mold.cs), `Packages/`, `ProjectSettings/`(태그·레이어 포함), `Base_Stall.unity`. 기능 브랜치에서는 읽기만 한다.
+2. **브랜치는 S-01~S-12가 `main`에 올라간 뒤에 딴다.** 그 전에 딴 브랜치는 `git merge main`으로 받아 온다.
+3. **각 브랜치는 자기 폴더와 자기 테스트 씬만 만든다/고친다.** 테스트 씬은 `Base_Stall`을 복사해서 만든다. 메인 씬(`Main`)은 선두원만 저장한다.
+4. **공용 값이 더 필요하면** 은지에게 요청하거나 `chore/shared-<내용>` 작은 브랜치 → `main`에 먼저 합친 뒤, 각 기능 브랜치에서 `git merge main`.
+5. **작게 자주 합친다.** `INT_` 프리팹 하나가 돌아가면 PR → `main`. 12/6에 한꺼번에 합치지 않는다.
+6. 같은 에셋(머티리얼, 그림)을 두 브랜치에서 각자 새로 만들지 않는다. 둘 다 쓸 것은 `Shared/`에 `main`으로 먼저.
 
 ## 규칙
 
-- 씬: 각자 테스트 씬에서만 작업 (`Assets/Scenes/Test_Eunji_*.unity`, `Test_Ahyeon_*.unity`). 메인 씬은 선두원만 저장.
-- 결과물: 기능마다 `INT_이름` 프리팹 (`Assets/_Project/Prefabs/INT_*.prefab`).
-- 스크립트: `Assets/_Project/Scripts/`. 같이 쓰는 값 이름은 바꾸지 않는다(아래 표).
+- 씬: 각자 테스트 씬에서만 작업(위 표). 메인 씬은 선두원만 저장.
+- 결과물: 기능마다 `INT_이름` 프리팹(그 기능 폴더의 `Prefabs/`).
+- 스크립트: 그 기능 폴더의 `Scripts/`. 같이 쓰는 값 이름은 바꾸지 않는다(아래 표).
 - 고칠 숫자는 인스펙터 public 필드로 둔다. 다른 사람이 읽을 값은 `Awake`에서 static으로 옮기고, static은 `Awake`에서 처음 값으로 돌린다.
 - 판정은 거리, 각도, 트리거 상자, 타이머로만. 물리·유체 시뮬레이션, 음성 인식, 무작위는 쓰지 않는다.
 - 모든 순간에 소리와 화면 표시를 같이 낸다(설계서 p27~29).
@@ -35,6 +57,10 @@
 | `Shop.OrderIndex`, `Shop.Missed`, `Shop.SoldPerfect`, `Shop.SoldRaw` | static int | 판매 | 결과 카드 |
 | `Shop.Caught(string 이유)` | static 함수 | 지은 | 엔딩 |
 | `Shop.BaseEyeHeight` | static float (m) | 시작 안내 (키 측정) | 지은 (숨기 판정) |
+| `Shop.TimeLeft` | static float (초, 120 → 0) | 판매 (`Shop`이 장사 중 줄임) | 타이머 |
+| `Shop.OnEnded` | static `event Action<bool, string>` (들켰는지, 이유) | 판매 (`Shop`이 120초 끝·`Caught` 때 한 번) | 엔딩 |
+
+파일 위치: `Shop.cs`, `Fish.cs`, `Mold.cs`는 `Assets/_Project/Shared/Scripts/`. `Shop`의 판매 로직(손님, 봉투)은 `Sales/` 폴더의 다른 스크립트에 두고, `Shop.cs`에는 같이 쓰는 값과 장사 시간·끝 처리만 둔다.
 
 ## 작업 순서
 
@@ -50,7 +76,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## S. 공통 준비 — 은지
+## S. 공통 준비 — 은지 · `main`
 
 설계서: p2~3(범위), 개발안내 p6~7(배치)
 
@@ -63,20 +89,21 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [ ] S-07 XR 패키지: XRI 3.1.3, OpenXR 1.16.1, XR Management 4.5.4, Oculus 4.5.4. XRI Samples "Starter Assets", "XR Device Simulator" 임포트 (설치 전 사용자 OK)
 - [ ] S-08 Android 빌드 타깃, Min SDK 32, ARM64, IL2CPP, Input System. XR Plug-in Management: Android → OpenXR(Meta Quest Support, Oculus Touch Controller Profile), Mac/PC → OpenXR(Oculus Touch Controller Profile)
 - [ ] S-09 XR Origin(XRI 기본 프리셋)을 `StandPoint`에 두고 Locomotion(Move, Turn, Teleportation, Climb, Jump) 끄기. 잡기는 Near-Far Interactor. 직접 추가한 Ray Interactor가 있으면 Select/Activate/UI Press 입력이 비어 있지 않은지 확인
-- [ ] S-10 `Shop.cs` 빈 뼈대: 위 표의 이름과 형태 그대로, 내용은 비워도 됨 (판매 담당 = 은지)
-- [ ] S-11 `Fish.cs`, `Mold.cs` 빈 뼈대: 위 표 그대로 (굽기 담당 = 미정)
+- [ ] S-10 `Assets/_Project/Shared/Scripts/Shop.cs` 뼈대: 위 표의 이름과 형태 그대로(`TimeLeft`, `OnEnded` 포함). 장사 120초 타이머(`TimeLeft`)와 `Caught`/120초 끝에 `Phase = Result` + `OnEnded` 한 번 부르기까지만. 태그 `Fish` 추가
+- [ ] S-11 `Assets/_Project/Shared/Scripts/Fish.cs`(`BakeState` enum, `state`), `Mold.cs`(static `Combo`, `BurntCount`, `Tray`) 뼈대
+- [ ] S-12 기능 폴더 6개(`Shared`, `Sales`, `Baking`, `Jieun`, `Prologue`, `EndingHUD`, 각 `Scripts/`·`Prefabs/`) 만들고 `main`에 push → 기능 브랜치 따기
 
 완료 기준: 시뮬레이터로 Play 했을 때 서는 자리에서 손으로 큐브를 잡을 수 있고, 걷기·회전은 안 되고, 콘솔 에러 0.
 스크린샷: `S-05_BakingView_Down38.png`, `S-05_Stall_CustomerSide.png`, `S-09_XR_Play.png`
 
 ---
 
-## F2. 판매 — 은지
+## F2. 판매 — 은지 · `feature/sales`
 
 설계서: p14~16(판매, 손님 규칙, 가격), p23~24(숫자 표)
 완료 기준: 주문 수만큼 봉투에 넣으면 결제, 30초 지나면 손님 떠남.
 먼저 할 것: 굽기를 기다리지 않는다. 상태를 인스펙터로 정한 큐브 붕어빵(태그 Fish, `Fish` 컴포넌트, XR Grab Interactable) 몇 개를 쟁반에 두고 시작한다.
-만들 파일: `Shop.cs`(S-10 채우기), `Customer.cs`, `BagBox.cs`, `INT_Sales.prefab`
+만들 파일(`Sales/`): `Customer.cs`, `BagBox.cs`, `SalesManager.cs`(주문 목록·연습 손님), `INT_Sales.prefab`. `Shop.cs`(Shared)에 판매에 필요한 값이 더 생기면 `main`에서 고친다
 
 - [ ] F2-01 손님 자리 2곳(`CustomerSpot_L/R`)에 `Customer.cs` 1개씩. 위치는 테스트 씬 값(좌우 45cm, 앞 150cm. 설계서 35·100cm에서 바뀜, PM 확인 중)
 - [ ] F2-02 등장: 자리가 빈 뒤 3초, 0.3초 동안 크기 0→1(걷지 않음). 장사 시작 때는 두 자리 모두 3초 뒤
@@ -100,11 +127,11 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F1. 굽기 — 미정
+## F1. 굽기 — 은지 · `feature/baking`
 
 설계서: p8~11(굽기, 다이얼, 콤보), p21~23(숫자 표)
 완료 기준: 기울이면 반죽, 팥 넣으면 다이얼, 손목 돌려 뒤집으면 상태 결정.
-만들 파일: `Fish.cs`, `Mold.cs`(S-11 채우기), `Kettle.cs`, `BeanScoop.cs`, `INT_Baking.prefab`
+만들 파일(`Baking/`): `MoldStation.cs`(틀 하나의 굽기 단계), `Kettle.cs`, `BeanScoop.cs`, `Dial.cs`, `INT_Baking.prefab`. `Fish`/`Mold` 값 이름은 Shared 그대로 쓴다
 
 - [ ] F1-01 2구 틀 1개를 프리팹으로 만들어 2개 복사(틀 A, B → `Spot_MoldA/B`, 테스트 씬 기준 좌우 17cm·앞 21cm·높이 1.09m)
 - [ ] F1-02 반죽: 주전자 주둥이 끝(spout)과 칸의 거리 12cm 안 + 45° 넘게 기울임이 0.8초 누적
@@ -122,11 +149,11 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F3. 지은 지나가기·숨기 — 미정
+## F3. 지은 지나가기·숨기 — 아현 · `feature/jieun`
 
 설계서: p17~19, p25(숫자 표)
 완료 기준: 20cm 숙이면 숨음, 안 숨은 채 1초면 들킴.
-만들 파일: `Jieun.cs`(전화와 같이), `INT_Jieun.prefab`
+만들 파일(`Jieun/`): `Jieun.cs`(전화와 같이), `INT_Jieun.prefab`. `Shop.EventActive`, `Shop.Caught(이유)`만 부른다
 
 - [ ] F3-01 시각표: 장사 30초(경고 5초, 보는 구간 35~38초, 끝 41초), 92초(경고 3초, 95~98초, 끝 101초)
 - [ ] F3-02 경고: 왼쪽 끝에서 가운데(앞 5m)까지 `Vector3.MoveTowards`(속도 = 4m ÷ 경고 초), 머리 위 빨간 경고 링·느낌표, 메뉴판 테두리 빛, 글자판 안내 + 3·2·1, 하이힐 발소리·경고음·양손 진동 0.3초
@@ -141,7 +168,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F4. 지은 전화 — 미정
+## F4. 지은 전화 — 아현 · `feature/jieun`
 
 설계서: p19~20, p25~26(숫자 표)
 완료 기준: 귀에 대면 받기, 질문 뒤 탁상 벨 치면 성공.
@@ -157,11 +184,11 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F5. 시작 안내·프롤로그 — 미정
+## F5. 시작 안내·프롤로그 — 아현 · `feature/prologue`
 
 설계서: p4~8(프롤로그), p26~27(숫자 표)
 완료 기준: 대기 화면 → TV → 잔고 → 뉴스 → 결심 → 포장마차. 글자 화면으로 먼저.
-만들 파일: `Prologue.cs`, `HeightCalibration.cs`, `ScreenFader.cs`, `INT_Prologue.prefab`
+만들 파일(`Prologue/`): `Prologue.cs`, `HeightCalibration.cs`, `ScreenFader.cs`, `INT_Prologue.prefab`. `Shop.BaseEyeHeight`, `Shop.Phase`만 쓴다
 
 - [ ] F5-01 대기 화면: 트리거로 시작(`Phase = Intro`)
 - [ ] F5-02 시작 안내 15초: 안내 2초 → "똑바로 서서 앞의 TV를 보세요" 동안 키 측정 → 조작 그림 8초(`Art/Tutorial/Tutorial_Controller.png`)
@@ -176,7 +203,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F6. 결과와 엔딩 3개 — 미정
+## F6. 결과와 엔딩 3개 — 아현 · `feature/ending-hud`
 
 설계서: p3~4(흐름·엔딩), p20(실패 순서)
 완료 기준: 120초 끝 결과 카드 → 엔딩, 들키면 바로 현행범.
@@ -190,14 +217,18 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [ ] F6-04 정상 종료: 결과 카드 8초 → 엔딩 12초
 - [ ] F6-05 엔딩 끝나면 `SceneManager.LoadScene`으로 다시 불러 대기 화면(static 초기화)
 
+만들 파일(`EndingHUD/`): `ResultCard.cs`, `EndingPanel.cs`, `INT_Ending.prefab`. `Shop.OnEnded`를 구독하고 `Shop.Money`·`SoldPerfect`·`SoldRaw`·`Missed`, `Mold.Combo`를 읽기만 한다.
+
 스크린샷: `F6_ResultCard.png`, `F6_Ending_Clear.png`, `F6_Ending_Caught.png`
 
 ---
 
-## F7. 타이머·동전 카운터 — 미정
+## F7. 타이머·동전 카운터 — 아현 · `feature/ending-hud`
 
 - [ ] F7-01 기둥에 고정된 원형 타이머 120초 + "D-" 표시(120초 = 60일)
 - [ ] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신
+
+만들 파일(`EndingHUD/`): `TimerHUD.cs`(`Shop.TimeLeft`, `Shop.Money`를 읽기만), `INT_HUD.prefab`.
 
 스크린샷: `F7_TimerMoney.png`
 
