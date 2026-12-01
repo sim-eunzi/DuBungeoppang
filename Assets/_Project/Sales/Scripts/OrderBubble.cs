@@ -2,6 +2,7 @@ using UnityEngine;
 
 // 손님 머리 위 말풍선(설계서 p15). 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "봉투 0/n".
 // 재촉(p29): 1단계 노란 링·땀방울, 2단계 빨간 링·느낌표·"빨리요!". Say는 주문 대신 한마디("흥!" 등)를 띄운다.
+// 결제 때 원 위에 "+900만"이 1초 떠오른다.
 // 시작할 때 자식들을 코드로 만든다. 늘 사람(카메라) 쪽으로 돌아선다(좌우로만).
 public class OrderBubble : MonoBehaviour
 {
@@ -16,6 +17,9 @@ public class OrderBubble : MonoBehaviour
     public Color ringColor = new Color(0.2f, 0.8f, 0.3f);
     public Color hurryColor = new Color(1f, 0.8f, 0.1f);
     public Color urgentColor = new Color(0.9f, 0.15f, 0.1f);
+    public Color moneyColor = new Color(1f, 0.75f, 0.1f);
+    public float moneySeconds = 1f;
+    public float moneyRise = 0.1f;
     public Color textColor = new Color(0.2f, 0.12f, 0.05f);
 
     SpriteRenderer[] icons;
@@ -26,6 +30,8 @@ public class OrderBubble : MonoBehaviour
     SpriteRenderer exclamation;
     TextMesh hurryText;
     TextMesh sayText;
+    TextMesh moneyText;
+    float moneyFor = -1f;
     int order;
     bool built;
 
@@ -48,6 +54,7 @@ public class OrderBubble : MonoBehaviour
         SetTimeLeft(1f);
         SetUrgency(0);
         SetOrderVisible(true);
+        moneyText.gameObject.SetActive(false);
         gameObject.SetActive(true);
     }
 
@@ -63,6 +70,27 @@ public class OrderBubble : MonoBehaviour
         sayText.text = text;
         sayText.color = color;
         gameObject.SetActive(true);
+    }
+
+    // amount: 만 원
+    public void ShowMoney(int amount)
+    {
+        SetUrgency(0);
+        moneyText.text = "+" + amount.ToString("N0") + "만";
+        moneyText.gameObject.SetActive(true);
+        moneyFor = 0f;
+    }
+
+    void Update()
+    {
+        if (moneyFor < 0f) return;
+        moneyFor += Time.deltaTime;
+        moneyText.transform.localPosition = new Vector3(0f, radius + 0.08f + moneyRise * moneyFor / moneySeconds, -0.005f);
+        if (moneyFor >= moneySeconds)
+        {
+            moneyText.gameObject.SetActive(false);
+            moneyFor = -1f;
+        }
     }
 
     void SetOrderVisible(bool on)
@@ -141,6 +169,9 @@ public class OrderBubble : MonoBehaviour
         hurryText.text = "빨리요!";
         hurryText.color = urgentColor;
         sayText = MakeText("Say", new Vector3(0f, 0f, -0.005f), 0.022f);
+        moneyText = MakeText("Money", new Vector3(0f, radius + 0.08f, -0.005f), 0.02f);
+        moneyText.color = moneyColor;
+        moneyText.gameObject.SetActive(false);
 
         sweat = MakeIcon("Sweat", sweatIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));
         exclamation = MakeIcon("Exclamation", exclamationIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));

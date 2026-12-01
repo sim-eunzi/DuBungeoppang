@@ -18,6 +18,9 @@ public class Customer : MonoBehaviour
     public AudioClip[] arriveVoices; // 손님 목소리. 무작위 없이 차례로
     public AudioClip footTapping;    // 반복
     public AudioClip[] poutVoices;   // 토라지는 소리. 차례로
+    public AudioClip coin;           // 결제 동전 소리
+    public float rawRate = 0.4f;     // 덜 익음 값 = 0.4P
+    public float payShowSeconds = 1f; // "+금액"을 보여 준 뒤 떠남
     public float leaveSeconds = 1f;  // 뒤로 1m 미끄러지며 사라짐
     public float leaveDistance = 1f;
     public Color angryColor = new Color(0.85f, 0.15f, 0.1f);
@@ -77,6 +80,34 @@ public class Customer : MonoBehaviour
         }
 
         if (WaitLeft <= 0f) TimeUp();
+    }
+
+    // 봉투가 차는 프레임에 결제한다. BagBox의 트리거(물리)는 Update보다 먼저 돈다
+    void LateUpdate()
+    {
+        if (Shop.Phase != ShopPhase.Business) return;
+        if (IsPresent && !IsLeaving && Order > 0 && bag.Count >= Order) Pay();
+    }
+
+    // 결제: 완벽 수 × P + 덜 익음 수 × 0.4P (P = Shop.PerfectPrice, 만 원)
+    void Pay()
+    {
+        int p = Shop.PerfectPrice;
+        int amount = bag.PerfectCount * p + Mathf.RoundToInt(bag.RawCount * rawRate * p);
+        Shop.AddMoney(amount, bubble.transform.position);
+        Shop.SoldPerfect += bag.PerfectCount;
+        Shop.SoldRaw += bag.RawCount;
+        bubble.ShowMoney(amount);
+        voice.PlayOneShot(coin);
+        StartCoroutine(LeaveAfter(payShowSeconds));
+    }
+
+    IEnumerator LeaveAfter(float seconds)
+    {
+        IsLeaving = true;
+        tapping.Stop();
+        yield return new WaitForSeconds(seconds);
+        yield return Leave();
     }
 
     // 30초 끝: 0원, 봉투 속 붕어빵은 버림(다음 손님 때 봉투가 비어 시작), 놓친 손님 +1, 콤보는 그대로
