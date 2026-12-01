@@ -17,13 +17,13 @@
 | 기능 | 담당 | 브랜치 | 폴더 | 테스트 씬 |
 |---|---|---|---|---|
 | S 공통 준비 (S-01~S-12) | 은지 | `main` | `Assets/_Project/Shared/` | `Base_Stall` |
-| F2 판매 | 미정 | `feature/sales` | `Assets/_Project/Sales/` | `Test_<이름>_Sales` |
+| F2 판매 | 아현 | `feature/sales` | `Assets/_Project/Sales/` | `Test_Ahyeon_Sales` |
 | F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
 | F3 지은 지나가기 + F4 전화 | 미정 | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_<이름>_Jieun` |
 | F5 시작 안내·프롤로그 | 미정 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_<이름>_Prologue` |
 | F6 결과·엔딩 + F7 타이머·동전 | 미정 | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_<이름>_Ending` |
 
-확정된 것: 공통 준비와 굽기(F1)는 은지. 나머지는 미정이고, 정해지면 이 표와 각 기능 제목의 담당을 고친다. 담당이 정해지지 않아도 브랜치·폴더 이름은 이대로 쓴다.
+확정된 것: 공통 준비와 굽기(F1)는 은지, 판매(F2)는 아현. 나머지는 미정이고, 정해지면 이 표와 각 기능 제목의 담당을 고친다. 담당이 정해지지 않아도 브랜치·폴더 이름은 이대로 쓴다.
 
 공용 파일(`Shop`, `Fish`, `Mold`)은 공통 준비 담당(은지)이 `main`에서만 고친다. 다른 기능은 이 값을 읽거나 정해진 함수만 불러서, 공용 파일에서 컨플릭트가 나지 않게 한다.
 
@@ -102,7 +102,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F2. 판매 — 미정 · `feature/sales`
+## F2. 판매 — 아현 · `feature/sales`
 
 설계서: p14~16(판매, 손님 규칙, 가격), p23~24(숫자 표)
 완료 기준: 주문 수만큼 봉투에 넣으면 결제, 30초 지나면 손님 떠남.
