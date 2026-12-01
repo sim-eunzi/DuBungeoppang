@@ -149,7 +149,8 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [x] F1-10 `INT_Baking` 프리팹
 
 테스트: 주전자를 G로 잡아 기울이기(마우스로 회전), 주걱 대기, 다이얼 색 변화, 틀 잡고 회전해서 상태 3가지 확인.
-스크린샷: `F1_Dial_Green.png`, `F1_Flip_Result.png`, `F1_Combo.png`
+스크린샷: `F1_Dial_Green.png`, `F1_Flip_Result.png`, `F1_Combo.png`, GIF `F1_Baking_v2.gif`
+상태: PR #1로 `main`에 합침. 주전자·팥 주걱·붕어빵은 팀 모델로 교체, 틀은 2구 큐브(닫힌 틀 모델 요청 중). 남은 것: 시뮬레이터 손 조작·소리·헤드셋 확인, 불꽃 아이콘·동전·연기 표시
 
 ---
 
@@ -203,7 +204,8 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [x] F5-07 페이드 2초 → 화면이 검을 때 XR Origin을 포장마차 `StandPoint`로(카메라 방향 맞춤) → `Phase = Tutorial`
 - [x] F5-08 `INT_Prologue` 프리팹
 
-스크린샷: `F5_TV_On.png`, `F5_Balance.png`, `F5_Decision.png`
+스크린샷: `F5_TV_On.png`, `F5_Balance.png`, `F5_Decision.png`, GIF `F5_Prologue.gif`
+상태: PR #2로 `main`에 합침(글자 화면 버전). 남은 것: 손으로 리모컨 트리거, 키 범위 밖 다시 재기, 헤드셋, 영상·그림으로 교체(F15)
 
 ---
 
