@@ -86,7 +86,7 @@
 완료 기준: 대기 화면 → TV → 잔고 → 뉴스 → 결심 → 포장마차. 글자 화면으로 먼저.
 - [ ] `Prologue.cs` 하나로 단계 진행, 조작 단계는 8초 뒤 자동
 - [ ] 리모컨으로 TV 켜기, 폰 집어 잔고 보기 (5,000만 → 1,500만)
-- [ ] 뉴스·인터뷰는 영상 대신 `Art/Reuse/스토리_news/balance/interview.png` 차례로
+- [ ] 뉴스·인터뷰는 영상 대신 `Art/Reuse/Story_News`, `Story_Balance`, `Story_Interview.png` 차례로 (원본 이름: 스토리_news 등)
 - [ ] 결심 메시지 4초 + 페이드 2초 → 포장마차로 옮기기 (화면이 검을 때 XR Origin 이동)
 - [ ] `INT_Prologue` 프리팹
 
@@ -95,14 +95,13 @@
 - 붕어빵 틀: 설계서는 2구 틀 2개 + 손목 뒤집기, 에셋 문서는 실물 원형 10구 기계 추천 → 정해질 때까지 설계서대로
 - F7 타이머·동전 카운터를 은지·아현이 어떻게 나눌지
 - 포장마차 모델 상판 높이와 설계서 매대 높이(1.00m)가 다르면 어느 쪽에 맞출지
-- `Art/Reuse/` 한글 파일 이름 (팀 규칙은 영어 이름)
 
 ## 진행 기록
 
 | 날짜 | 한 일 | 남은 것·메모 |
 |---|---|---|
 | 12/1 | 폴더 이름 변경, MCP 연결, 이 문서 작성. 에셋 배치 세션 시작 | Unity Hub 목록에 예전 경로가 남아 있으면 Add로 다시 추가 |
-| 12/1 | glTFast 6.21.0 설치, 에셋 1,387개 `Assets/_Team/`로 복사, 문서 이름 영어로, git 시작(첫 커밋 `0ada0e2`) | `Art/Reuse/` 그림 7장은 아직 한글 이름. `manifest.json`의 MCP 경로가 내 맥 기준이라 팀원은 경로 수정 필요 |
+| 12/1 | glTFast 6.21.0 설치, 에셋 1,387개 `Assets/_Team/`로 복사, 문서 이름 영어로, git 시작(첫 커밋 `0ada0e2`) | `Art/Reuse/` 그림 7장도 영어 이름으로 바꿈(Story_News, Story_Balance, Story_Interview, Story_Hide, Story_Caught, Outro_BungeoppangShop_v3, Cover_Pojangmacha). `manifest.json`의 MCP 경로가 내 맥 기준이라 팀원은 경로 수정 필요 |
 
 ## 다음 할 일
 
