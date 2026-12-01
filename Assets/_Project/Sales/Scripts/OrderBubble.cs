@@ -1,22 +1,30 @@
 using UnityEngine;
 
 // 손님 머리 위 말풍선(설계서 p15). 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "봉투 0/n".
+// 재촉(p29): 1단계 노란 링·땀방울, 2단계 빨간 링·느낌표·"빨리요!".
 // 시작할 때 자식들을 코드로 만든다. 늘 사람(카메라) 쪽으로 돌아선다(좌우로만).
 public class OrderBubble : MonoBehaviour
 {
     public Font font;
     public Texture2D fishIcon;      // 팀 아이콘(텍스처). 실행 중에 Sprite로 만든다
+    public Texture2D sweatIcon;
+    public Texture2D exclamationIcon;
     public float radius = 0.2f;     // 링 반지름(m)
     public float iconSize = 0.1f;
     public int maxIcons = 3;
     public Color panel = new Color(1f, 1f, 1f, 0.92f);
     public Color ringColor = new Color(0.2f, 0.8f, 0.3f);
+    public Color hurryColor = new Color(1f, 0.8f, 0.1f);
+    public Color urgentColor = new Color(0.9f, 0.15f, 0.1f);
     public Color textColor = new Color(0.2f, 0.12f, 0.05f);
 
     SpriteRenderer[] icons;
     TextMesh countText;
     TextMesh bagText;
     LineRenderer ring;
+    SpriteRenderer sweat;
+    SpriteRenderer exclamation;
+    TextMesh hurryText;
     int order;
     bool built;
 
@@ -37,7 +45,7 @@ public class OrderBubble : MonoBehaviour
         countText.text = "×" + count;
         SetBagCount(0);
         SetTimeLeft(1f);
-        SetRingColor(ringColor);
+        SetUrgency(0);
         gameObject.SetActive(true);
     }
 
@@ -63,10 +71,15 @@ public class OrderBubble : MonoBehaviour
         }
     }
 
-    public void SetRingColor(Color c)
+    // 0 보통, 1 남은 15초, 2 남은 7초
+    public void SetUrgency(int level)
     {
+        Color c = level == 2 ? urgentColor : level == 1 ? hurryColor : ringColor;
         ring.startColor = c;
         ring.endColor = c;
+        sweat.gameObject.SetActive(level == 1);
+        exclamation.gameObject.SetActive(level == 2);
+        hurryText.gameObject.SetActive(level == 2);
     }
 
     void LateUpdate()
@@ -91,7 +104,7 @@ public class OrderBubble : MonoBehaviour
         bg.sortingOrder = -1; // 투명끼리는 거리로 순서가 바뀌므로 판은 늘 뒤, 그림·링·글자는 앞
         bg.transform.localScale = Vector3.one * radius * 2f;
 
-        var fish = Sprite.Create(fishIcon, new Rect(0, 0, fishIcon.width, fishIcon.height), new Vector2(0.5f, 0.5f), fishIcon.width / iconSize);
+        var fish = MakeSprite(fishIcon, iconSize);
         icons = new SpriteRenderer[maxIcons];
         for (int i = 0; i < maxIcons; i++)
         {
@@ -101,8 +114,15 @@ public class OrderBubble : MonoBehaviour
             icons[i].sortingOrder = 1;
         }
 
-        countText = MakeText("Count", new Vector3(0f, -0.005f, -0.005f), 0.014f);
-        bagText = MakeText("Bag", new Vector3(0f, -0.095f, -0.005f), 0.01f);
+        // 글자 높이: 1.5m 거리라 6cm 이상(설계서 p27 "1m마다 4cm")
+        countText = MakeText("Count", new Vector3(0f, -0.01f, -0.005f), 0.016f);
+        bagText = MakeText("Bag", new Vector3(0f, -0.105f, -0.005f), 0.013f);
+        hurryText = MakeText("Hurry", new Vector3(0f, radius + 0.08f, -0.005f), 0.016f);
+        hurryText.text = "빨리요!";
+        hurryText.color = urgentColor;
+
+        sweat = MakeIcon("Sweat", sweatIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));
+        exclamation = MakeIcon("Exclamation", exclamationIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));
 
         ring = new GameObject("Ring").AddComponent<LineRenderer>();
         ring.transform.SetParent(transform, false);
@@ -111,6 +131,22 @@ public class OrderBubble : MonoBehaviour
         ring.widthMultiplier = 0.02f;
         ring.material = new Material(Shader.Find("Sprites/Default"));
         ring.sortingOrder = 1;
+    }
+
+    SpriteRenderer MakeIcon(string name, Texture2D tex, Vector3 pos)
+    {
+        var sr = new GameObject(name).AddComponent<SpriteRenderer>();
+        sr.transform.SetParent(transform, false);
+        sr.transform.localPosition = pos;
+        sr.sprite = MakeSprite(tex, iconSize);
+        sr.sortingOrder = 2;
+        sr.gameObject.SetActive(false);
+        return sr;
+    }
+
+    static Sprite MakeSprite(Texture2D tex, float meters)
+    {
+        return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), tex.width / meters);
     }
 
     TextMesh MakeText(string name, Vector3 pos, float size)

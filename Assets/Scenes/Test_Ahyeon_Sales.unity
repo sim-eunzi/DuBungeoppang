@@ -1351,6 +1351,14 @@ MonoBehaviour:
   bubble: {fileID: 1318719293}
   arriveDelay: 3
   popSeconds: 0.3
+  waitSeconds: 30
+  hurryAt: 15
+  urgentAt: 7
+  arriveVoices:
+  - {fileID: 8300000, guid: 21344aec690b243569774f7355dffd92, type: 3}
+  - {fileID: 8300000, guid: e9e34633782ca428697b80fdcc1349ca, type: 3}
+  - {fileID: 8300000, guid: 916311704ce114b14a0aeaaa57b6e55a, type: 3}
+  footTapping: {fileID: 8300000, guid: 947e31e981ab047ef972da1db3af4623, type: 3}
 --- !u!1 &230969485
 GameObject:
   m_ObjectHideFlags: 0
@@ -16021,11 +16029,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   font: {fileID: 12800000, guid: ef1f26ddb37294c85a73234555ce95a0, type: 3}
   fishIcon: {fileID: 2800000, guid: 9d8ac69e38f7944b793824132037779d, type: 3}
+  sweatIcon: {fileID: 2800000, guid: 0b16c72f799994f219eebdadcc1d6bef, type: 3}
+  exclamationIcon: {fileID: 2800000, guid: 1a79e33f584444b9b92f52fe6d9a61bf, type: 3}
   radius: 0.2
   iconSize: 0.1
   maxIcons: 3
   panel: {r: 1, g: 1, b: 1, a: 0.92}
   ringColor: {r: 0.2, g: 0.8, b: 0.3, a: 1}
+  hurryColor: {r: 1, g: 0.8, b: 0.1, a: 1}
+  urgentColor: {r: 0.9, g: 0.15, b: 0.1, a: 1}
   textColor: {r: 0.2, g: 0.12, b: 0.05, a: 1}
 --- !u!1001 &1257436961
 PrefabInstance:
@@ -16324,11 +16336,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   font: {fileID: 12800000, guid: ef1f26ddb37294c85a73234555ce95a0, type: 3}
   fishIcon: {fileID: 2800000, guid: 9d8ac69e38f7944b793824132037779d, type: 3}
+  sweatIcon: {fileID: 2800000, guid: 0b16c72f799994f219eebdadcc1d6bef, type: 3}
+  exclamationIcon: {fileID: 2800000, guid: 1a79e33f584444b9b92f52fe6d9a61bf, type: 3}
   radius: 0.2
   iconSize: 0.1
   maxIcons: 3
   panel: {r: 1, g: 1, b: 1, a: 0.92}
   ringColor: {r: 0.2, g: 0.8, b: 0.3, a: 1}
+  hurryColor: {r: 1, g: 0.8, b: 0.1, a: 1}
+  urgentColor: {r: 0.9, g: 0.15, b: 0.1, a: 1}
   textColor: {r: 0.2, g: 0.12, b: 0.05, a: 1}
 --- !u!4 &1318719294
 Transform:
@@ -17353,6 +17369,14 @@ MonoBehaviour:
   bubble: {fileID: 1256460102}
   arriveDelay: 3
   popSeconds: 0.3
+  waitSeconds: 30
+  hurryAt: 15
+  urgentAt: 7
+  arriveVoices:
+  - {fileID: 8300000, guid: 21344aec690b243569774f7355dffd92, type: 3}
+  - {fileID: 8300000, guid: e9e34633782ca428697b80fdcc1349ca, type: 3}
+  - {fileID: 8300000, guid: 916311704ce114b14a0aeaaa57b6e55a, type: 3}
+  footTapping: {fileID: 8300000, guid: 947e31e981ab047ef972da1db3af4623, type: 3}
 --- !u!1001 &1657826149
 PrefabInstance:
   m_ObjectHideFlags: 0
