@@ -1,0 +1,148 @@
+using UnityEngine;
+
+// 손님 머리 위 말풍선(설계서 p15). 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "봉투 0/n".
+// 시작할 때 자식들을 코드로 만든다. 늘 사람(카메라) 쪽으로 돌아선다(좌우로만).
+public class OrderBubble : MonoBehaviour
+{
+    public Font font;
+    public Texture2D fishIcon;      // 팀 아이콘(텍스처). 실행 중에 Sprite로 만든다
+    public float radius = 0.2f;     // 링 반지름(m)
+    public float iconSize = 0.1f;
+    public int maxIcons = 3;
+    public Color panel = new Color(1f, 1f, 1f, 0.92f);
+    public Color ringColor = new Color(0.2f, 0.8f, 0.3f);
+    public Color textColor = new Color(0.2f, 0.12f, 0.05f);
+
+    SpriteRenderer[] icons;
+    TextMesh countText;
+    TextMesh bagText;
+    LineRenderer ring;
+    int order;
+    bool built;
+
+    // 숨기기는 Customer가 한다(꺼진 채 시작하면 Awake가 Show 뒤에 불리기 때문)
+    void Awake()
+    {
+        Build();
+    }
+
+    public void Show(int count)
+    {
+        Build();
+        order = count;
+        for (int i = 0; i < icons.Length; i++) icons[i].gameObject.SetActive(i < count);
+        float left = -(Mathf.Min(count, maxIcons) - 1) * iconSize * 0.55f;
+        for (int i = 0; i < icons.Length; i++)
+            icons[i].transform.localPosition = new Vector3(left + i * iconSize * 1.1f, 0.075f, 0f);
+        countText.text = "×" + count;
+        SetBagCount(0);
+        SetTimeLeft(1f);
+        SetRingColor(ringColor);
+        gameObject.SetActive(true);
+    }
+
+    public void Hide()
+    {
+        gameObject.SetActive(false);
+    }
+
+    public void SetBagCount(int n)
+    {
+        bagText.text = "봉투 " + n + "/" + order;
+    }
+
+    // fraction: 남은 시간 비율 1→0. 링이 맨 위에서 시계 방향으로 줄어든다
+    public void SetTimeLeft(float fraction)
+    {
+        fraction = Mathf.Clamp01(fraction);
+        int n = ring.positionCount;
+        for (int i = 0; i < n; i++)
+        {
+            float a = fraction * 2f * Mathf.PI * i / (n - 1);
+            ring.SetPosition(i, new Vector3(Mathf.Sin(a), Mathf.Cos(a), 0f) * radius);
+        }
+    }
+
+    public void SetRingColor(Color c)
+    {
+        ring.startColor = c;
+        ring.endColor = c;
+    }
+
+    void LateUpdate()
+    {
+        var cam = Camera.main;
+        if (cam == null) return;
+        Vector3 away = transform.position - cam.transform.position;
+        away.y = 0f;
+        if (away.sqrMagnitude > 0.0001f) transform.rotation = Quaternion.LookRotation(away);
+    }
+
+    void Build()
+    {
+        if (built) return;
+        built = true;
+
+        var bg = new GameObject("Panel").AddComponent<SpriteRenderer>();
+        bg.transform.SetParent(transform, false);
+        bg.transform.localPosition = new Vector3(0f, 0f, 0.01f);
+        bg.sprite = Disc(64);
+        bg.color = panel;
+        bg.sortingOrder = -1; // 투명끼리는 거리로 순서가 바뀌므로 판은 늘 뒤, 그림·링·글자는 앞
+        bg.transform.localScale = Vector3.one * radius * 2f;
+
+        var fish = Sprite.Create(fishIcon, new Rect(0, 0, fishIcon.width, fishIcon.height), new Vector2(0.5f, 0.5f), fishIcon.width / iconSize);
+        icons = new SpriteRenderer[maxIcons];
+        for (int i = 0; i < maxIcons; i++)
+        {
+            icons[i] = new GameObject("Fish" + i).AddComponent<SpriteRenderer>();
+            icons[i].transform.SetParent(transform, false);
+            icons[i].sprite = fish;
+            icons[i].sortingOrder = 1;
+        }
+
+        countText = MakeText("Count", new Vector3(0f, -0.005f, -0.005f), 0.014f);
+        bagText = MakeText("Bag", new Vector3(0f, -0.095f, -0.005f), 0.01f);
+
+        ring = new GameObject("Ring").AddComponent<LineRenderer>();
+        ring.transform.SetParent(transform, false);
+        ring.useWorldSpace = false;
+        ring.positionCount = 49;
+        ring.widthMultiplier = 0.02f;
+        ring.material = new Material(Shader.Find("Sprites/Default"));
+        ring.sortingOrder = 1;
+    }
+
+    TextMesh MakeText(string name, Vector3 pos, float size)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(transform, false);
+        go.transform.localPosition = pos;
+        var tm = go.AddComponent<TextMesh>();
+        tm.font = font;
+        var mr = go.GetComponent<MeshRenderer>();
+        mr.sharedMaterial = font.material;
+        mr.sortingOrder = 2;
+        tm.fontSize = 64;
+        tm.characterSize = size;
+        tm.anchor = TextAnchor.MiddleCenter;
+        tm.alignment = TextAlignment.Center;
+        tm.color = textColor;
+        return tm;
+    }
+
+    // 지름 1m 흰 원
+    static Sprite Disc(int size)
+    {
+        var tex = new Texture2D(size, size) { wrapMode = TextureWrapMode.Clamp };
+        float c = (size - 1) * 0.5f;
+        for (int y = 0; y < size; y++)
+        for (int x = 0; x < size; x++)
+        {
+            float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c;
+            tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01((1f - d) * c)));
+        }
+        tex.Apply();
+        return Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
+    }
+}
