@@ -6,16 +6,16 @@
 
 ## 한눈에 보기
 
-- 지금 단계: **굽기(F1) 끝, `main`에 합침(PR #1, 팀 모델로 교체 포함)** → 은지는 `feature/prologue`에서 시작 안내·프롤로그(F5)
+- 지금 단계: **프롤로그(F5) 글자 화면 버전 끝** (`feature/prologue`, 아직 `main`에 합치기 전). 손으로 리모컨 누르기·헤드셋 확인 남음
 - 다음 마감: **12/6(일) 1차** — 각자 `INT_` 프리팹 + 단톡 "OO 올림"
-- P0 전체 진행률: **22 / 67 (33%)**
+- P0 전체 진행률: **30 / 67 (45%)**
 - 분담: 확정된 것은 **은지 = 공통 준비 + 굽기 + 프롤로그**, **아현 = 판매**, 나머지(지은·전화·엔딩·타이머)는 미정. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
 
 ## 사람별 진행률
 
 | 사람 | 맡은 작업 | 완료 / 전체 | 진행률 |
 |---|---|---|---|
-| 심은지 | 공통 준비 S, 굽기 F1, 프롤로그 F5 | 22 / 30 | 73% |
+| 심은지 | 공통 준비 S, 굽기 F1, 프롤로그 F5 | 30 / 30 | 100% |
 | 송아현 | 판매 F2 | 0 / 16 | 0% |
 | 미정 | 지은 지나가기 F3, 전화 F4, 엔딩 F6, 타이머·동전 F7 | 0 / 21 | 0% |
 | 배진혁 (PM) | 모델·소리 F11, 녹음 대사 F12, 결정 F13, 숫자 F16, 빌드 F17 | 이 저장소 밖 | 단톡으로 확인 |
@@ -32,7 +32,7 @@
 | F1 | 굽기 | 은지 | `feature/baking` | ✅ 큐브 | 10 / 10 | [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) |
 | F3 | 지은 지나가기·숨기 | 미정 | `feature/jieun` | ⬜ | 0 / 8 | |
 | F4 | 지은 전화 | 미정 | `feature/jieun` | ⬜ | 0 / 6 | |
-| F5 | 시작 안내·프롤로그 | 은지 | `feature/prologue` | 🟨 | 0 / 8 | |
+| F5 | 시작 안내·프롤로그 | 은지 | `feature/prologue` | ✅ 글자 화면 | 8 / 8 | [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
 | F6 | 결과와 엔딩 3개 | 미정 | `feature/ending-hud` | ⬜ | 0 / 5 | |
 | F7 | 타이머·동전 카운터 | 미정 | `feature/ending-hud` | ⬜ | 0 / 2 | |
 | F14~F17 | 통합 이후 (12/7~8) | 두원·진혁·전원 | `main` | ⬜ | 0 / 4 | |
@@ -78,6 +78,10 @@
 | 확인 | 자리 숫자를 겹치지 않게 옮긴 것(틀 앞 21cm, 쟁반 앞 54cm, 손님 앞 150cm) 그대로 써도 되는지 | | |
 
 있는데 아직 안 놓은 것: 쓰레기통(`Models/TrashBin`, 탄 붕어빵용), 가스 버너 2구, 아이콘·조작 그림·전화 화면·엔딩 그림·가격표(`Art/`), 소리(`Audio/`, 아직 아무도 안 들어 봄).
+| XR Origin Tracking Origin Mode | `Base_Stall`이 `NotSpecified`. 설계서는 Floor. 이대로면 헤드셋에서 키 측정이 틀릴 수 있음 → `main`에서 Floor로 바꾸기 | 은지(공통) |
+| `Shop.BaseEyeHeight` 비교 방법 | 프롤로그가 실제 잰 눈높이를 넣음. 지은 숨기 판정은 `CameraInOriginSpaceHeight`와 이 값을 비교(또는 월드 카메라 높이와 1.60m) | 지은 담당 |
+| `Shop.StartTutorial()` | 설계서에는 있지만 `Shop.cs`에 없음. 프롤로그는 `Shop.Phase = ShopPhase.Tutorial`을 직접 넣음. 함수로 만들지 | 은지(공통) |
+| 프롤로그가 `Locomotion`을 끔 | 설계서 p7대로 시작할 때 XR Origin의 `Locomotion`을 꺼서 중력도 같이 꺼짐 | 확인만 |
 
 ## 진행 기록
 
@@ -95,13 +99,15 @@
 | 12/1 | 은지 | 공통 준비 끝: `main` push, `feature/baking` 브랜치 만들고 GitHub에 올림 | 진행 문서(PROGRESS·DEV_PLAN)는 `main`에서 고치고 기능 브랜치는 `git merge main`으로 받음 |
 | 12/1 | 은지 | 굽기(F1-01~10) 큐브 버전: 틀 2개·다이얼·주전자·주걱·뒤집기 3상태·쟁반/쓰레기통·콤보·연습 8초 멈춤, `INT_Baking`. Play에서 코드로 확인, 콘솔 에러 0 (`feature/baking` 4bba685) | 시뮬레이터 손 조작, 소리·진동, 헤드셋은 아직 확인 안 함 |
 | 12/1 | 아현 | 판매(F2) 담당을 아현으로 정함(은지와 합의), Unity MCP 연결 | 테스트 씬 `Test_Ahyeon_Sales` |
+| 12/1 | 은지 | 시작 안내·프롤로그(F5-01~08) 글자 화면 버전: 대기 화면 → 키 측정 → 조작 그림 → 거실 4단계(TV·잔고·뉴스·결심, 4초 안내 빛·8초 자동) → 페이드 중 포장마차로, `Phase = Tutorial`, `INT_Prologue`. Play에서 전체 흐름 확인, 콘솔 에러 0 (`feature/prologue` 7901d6e) | 손으로 리모컨 트리거, 키 범위 밖 다시 재기, 헤드셋은 확인 안 함 |
 
 ## 다음 할 일
 
-1. (은지) `Test_Eunji_Baking`을 Play해서 손으로 직접 굽기 확인: 키보드 1 연습 / 2 장사 / 3 끝, Y로 주전자 잡고 Ctrl+마우스로 기울이기, T로 주걱, 초록일 때 틀 잡고 Ctrl+마우스로 75° 돌리기
-2. (은지) 확인되면 `feature/baking` push → PR → `main`에 합치기. (아현) `feature/sales` → 판매(F2): F2-01 손님 자리부터
-3. (팀) 지은·전화·프롤로그·엔딩·타이머 담당 정하기 → 이 표와 DEV_PLAN 담당 고치기
-4. 팀원을 GitHub Collaborator로 초대하고 브랜치 규칙 공유
+1. (은지) `Test_Eunji_Prologue`를 Play해서 손으로 확인: 마우스 왼쪽(트리거)으로 시작, T/Y로 손 고르고 G로 리모컨·폰 잡기, Enter 단계 넘기기, P 거실 건너뛰기
+2. (은지) 확인되면 `feature/prologue` push → PR → `main`에 합치기
+3. (은지, `main`) `Base_Stall` XR Origin의 Tracking Origin Mode를 Floor로 (헤드셋 키 측정용)
+4. (아현) `feature/sales` → 판매(F2): F2-01 손님 자리부터
+5. (팀) 지은·전화·엔딩·타이머 담당 정하기, 헤드셋으로 굽기·프롤로그 확인
 
 ## 지난 개발일지
 

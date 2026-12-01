@@ -192,16 +192,16 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 설계서: p4~8(프롤로그), p26~27(숫자 표)
 완료 기준: 대기 화면 → TV → 잔고 → 뉴스 → 결심 → 포장마차. 글자 화면으로 먼저.
-만들 파일(`Prologue/`): `Prologue.cs`, `HeightCalibration.cs`, `ScreenFader.cs`, `INT_Prologue.prefab`. `Shop.BaseEyeHeight`, `Shop.Phase`만 쓴다
+만들 파일(`Prologue/`): `Prologue.cs`, `HeightCalibration.cs`, `ScreenFader.cs`(다른 기능은 `yield return ScreenFader.FadeOut(1f)`/`FadeIn(1f)`, `SetColor`만 부름), `INT_Prologue.prefab`. 테스트 키: Enter 단계 넘기기, P 거실 건너뛰기. `Shop.BaseEyeHeight`, `Shop.Phase`만 쓴다
 
-- [ ] F5-01 대기 화면: 트리거로 시작(`Phase = Intro`)
-- [ ] F5-02 시작 안내 15초: 안내 2초 → "똑바로 서서 앞의 TV를 보세요" 동안 키 측정 → 조작 그림 8초(`Art/Tutorial/Tutorial_Controller.png`)
-- [ ] F5-03 키 측정: 그동안 카메라 높이 최댓값 → `Shop.BaseEyeHeight`. 1.0~2.0m 밖이면 다시
-- [ ] F5-04 페이드 판: 메인 카메라 앞 1개(검은 판, 알파 0↔1). 엔딩 전환도 같이 씀
-- [ ] F5-05 가상 눈높이 1.60m: 페이드 중 XR Origin을 (1.60 - 잰 눈높이)m 옮김
-- [ ] F5-06 거실 4단계(`Prologue.cs`): 조작 없이 4초면 물건 빛·화살표, 8초면 자동 진행. 리모컨으로 TV 켜기 → 폰 집어 잔고(5,000만 → 1,500만, 6초) → 뉴스·인터뷰(`Art/Reuse/Story_News`, `Story_Balance`, `Story_Interview`) → 결심 "잔금일 60일 남았다♥" 4초
-- [ ] F5-07 페이드 2초 → 화면이 검을 때 XR Origin을 포장마차 `StandPoint`로(카메라 방향 맞춤) → `Phase = Tutorial`
-- [ ] F5-08 `INT_Prologue` 프리팹
+- [x] F5-01 대기 화면: 트리거로 시작(`Phase = Intro`)
+- [x] F5-02 시작 안내 15초: 안내 2초 → "똑바로 서서 앞의 TV를 보세요" 동안 키 측정 → 조작 그림 8초(`Art/Tutorial/Tutorial_Controller.png`)
+- [x] F5-03 키 측정: 그동안 카메라 높이 최댓값 → `Shop.BaseEyeHeight`. 1.0~2.0m 밖이면 다시
+- [x] F5-04 페이드 판: 메인 카메라 앞 1개(검은 판, 알파 0↔1). 엔딩 전환도 같이 씀
+- [x] F5-05 가상 눈높이 1.60m: 페이드 중 XR Origin을 (1.60 - 잰 눈높이)m 옮김
+- [x] F5-06 거실 4단계(`Prologue.cs`): 조작 없이 4초면 물건 빛·화살표, 8초면 자동 진행. 리모컨으로 TV 켜기 → 폰 집어 잔고(5,000만 → 1,500만, 6초) → 뉴스·인터뷰(`Art/Reuse/Story_News`, `Story_Balance`, `Story_Interview`) → 결심 "잔금일 60일 남았다♥" 4초
+- [x] F5-07 페이드 2초 → 화면이 검을 때 XR Origin을 포장마차 `StandPoint`로(카메라 방향 맞춤) → `Phase = Tutorial`
+- [x] F5-08 `INT_Prologue` 프리팹
 
 스크린샷: `F5_TV_On.png`, `F5_Balance.png`, `F5_Decision.png`
 
