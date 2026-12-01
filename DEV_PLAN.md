@@ -1,0 +1,214 @@
+# DEV_PLAN — 작업 순서와 상세 (AI가 보고 작업하는 문서)
+
+사람이 보는 진행표와 개발일지는 [PROGRESS.md](PROGRESS.md). 이 문서는 무엇을 어떤 순서로, 어떤 숫자로 만드는지 적는다.
+
+## 쓰는 법
+
+1. 작업을 시작하기 전에 이 문서에서 해당 작업 ID(예: `F2-05`)와 설계서 쪽수를 확인한다.
+2. 설계서 숫자를 그대로 쓴다. 숫자를 바꿔야 하면 PROGRESS.md "같이 정할 것"에 적고 사용자에게 알린다.
+3. 체크박스는 이 문서에서 고친다(`- [x]`). 고친 뒤 PROGRESS.md의 진행률 표도 같이 고친다.
+4. 작업 묶음이 끝나면 `unity-screenshot` 스킬로 스크린샷을 찍고(이름은 각 묶음의 "스크린샷"), 커밋한다.
+5. 담당이 "미정"인 작업은 사용자에게 담당을 확인한 뒤 시작한다.
+
+## 규칙
+
+- 씬: 각자 테스트 씬에서만 작업 (`Assets/Scenes/Test_Eunji_*.unity`, `Test_Ahyeon_*.unity`). 메인 씬은 선두원만 저장.
+- 결과물: 기능마다 `INT_이름` 프리팹 (`Assets/_Project/Prefabs/INT_*.prefab`).
+- 스크립트: `Assets/_Project/Scripts/`. 같이 쓰는 값 이름은 바꾸지 않는다(아래 표).
+- 고칠 숫자는 인스펙터 public 필드로 둔다. 다른 사람이 읽을 값은 `Awake`에서 static으로 옮기고, static은 `Awake`에서 처음 값으로 돌린다.
+- 판정은 거리, 각도, 트리거 상자, 타이머로만. 물리·유체 시뮬레이션, 음성 인식, 무작위는 쓰지 않는다.
+- 모든 순간에 소리와 화면 표시를 같이 낸다(설계서 p27~29).
+- 큐브로 먼저 돌아가게 만들고, 모델 교체는 12/7 이후(F15).
+- 테스트: XR Device Simulator. 손 선택 T(왼)/Y(오), 잡기 G, 트리거 마우스 왼쪽, Primary B, Secondary N.
+
+## 같이 쓰는 값
+
+| 값 | 형태 | 쓰는 쪽 | 읽는 쪽 |
+|---|---|---|---|
+| `Fish.state` | enum `BakeState { Raw, Perfect, Burnt }` | 굽기 (뒤집는 순간 한 번) | 판매 (결제값, 손님 반응) |
+| 태그 `"Fish"` | Tag | 굽기 (프리팹에 미리) | 판매 (봉투 상자) |
+| `Mold.Combo`, `Mold.BurntCount`, `Mold.Tray` | static | 굽기 | 결과 카드 |
+| `Shop.Phase` | enum `Intro, Tutorial, Business, Result` | 판매·엔딩 | 전원 |
+| `Shop.Money`, `Shop.AddMoney(int 만원, Vector3 위치)` | static | 판매 (콤보 보너스는 굽기가 호출) | 전원 |
+| `Shop.PerfectPrice` | static int (인스펙터 `perfectPrice` 기본 500) | 판매 | 굽기 |
+| `Shop.EventActive` | static bool | 지은 | 판매 (손님 멈춤) |
+| `Shop.OrderIndex`, `Shop.Missed`, `Shop.SoldPerfect`, `Shop.SoldRaw` | static int | 판매 | 결과 카드 |
+| `Shop.Caught(string 이유)` | static 함수 | 지은 | 엔딩 |
+| `Shop.BaseEyeHeight` | static float (m) | 시작 안내 (키 측정) | 지은 (숨기 판정) |
+
+## 작업 순서
+
+```
+S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ─────────┐
+               └─ S-11 Fish/Mold 뼈대 ── F1 굽기 ────────┤
+                  F5 시작 안내·프롤로그 (S 다음 아무 때나) ┤
+                  F3 지은 지나가기 → F4 전화 (Shop 뼈대 뒤) ┤
+                  F7 타이머·동전 (Shop 뼈대 뒤)            ├─ F6 결과·엔딩 ── P1 통합
+```
+
+뼈대(S-10, S-11)를 먼저 올리면 F1·F2·F3·F5는 서로 기다리지 않고 동시에 만들 수 있다.
+
+---
+
+## S. 공통 준비 — 은지
+
+설계서: p2~3(범위), 개발안내 p6~7(배치)
+
+- [x] S-01 프로젝트 폴더 `~/DuBungeoppang`, git, GitHub `sim-eunzi/DuBungeoppang`
+- [x] S-02 MCP for Unity(OpenUPM 10.3.0), glTFast 6.21.0
+- [x] S-03 에셋을 `Assets/_Team/`로 복사, 파일 이름 영어로
+- [x] S-04 테스트 씬 `Test_Eunji_Layout`: Living·Stall·Street 계층, `Spot_*` 자리, 모델 배치
+- [x] S-05 굽는 화면 설계: 눈높이 1.6m, 38° 내려다볼 때 틀·다이얼·주전자·주걱·쟁반·봉투·벨·글자판·손님이 한 화면, 모두 60cm 안
+- [ ] S-06 공용 기본 씬으로 정리: `Test_Eunji_Layout`을 `Assets/Scenes/Base_Stall.unity`로 복사, 각자 `Test_Eunji_Sales` / `Test_Ahyeon_*`로 복사해서 작업
+- [ ] S-07 XR 패키지: XRI 3.1.3, OpenXR 1.16.1, XR Management 4.5.4, Oculus 4.5.4. XRI Samples "Starter Assets", "XR Device Simulator" 임포트 (설치 전 사용자 OK)
+- [ ] S-08 Android 빌드 타깃, Min SDK 32, ARM64, IL2CPP, Input System. XR Plug-in Management: Android → OpenXR(Meta Quest Support, Oculus Touch Controller Profile), Mac/PC → OpenXR(Oculus Touch Controller Profile)
+- [ ] S-09 XR Origin(XRI 기본 프리셋)을 `StandPoint`에 두고 Locomotion(Move, Turn, Teleportation, Climb, Jump) 끄기. 잡기는 Near-Far Interactor. 직접 추가한 Ray Interactor가 있으면 Select/Activate/UI Press 입력이 비어 있지 않은지 확인
+- [ ] S-10 `Shop.cs` 빈 뼈대: 위 표의 이름과 형태 그대로, 내용은 비워도 됨 (판매 담당 = 은지)
+- [ ] S-11 `Fish.cs`, `Mold.cs` 빈 뼈대: 위 표 그대로 (굽기 담당 = 미정)
+
+완료 기준: 시뮬레이터로 Play 했을 때 서는 자리에서 손으로 큐브를 잡을 수 있고, 걷기·회전은 안 되고, 콘솔 에러 0.
+스크린샷: `S-05_BakingView_Down38.png`, `S-05_Stall_CustomerSide.png`, `S-09_XR_Play.png`
+
+---
+
+## F2. 판매 — 은지
+
+설계서: p14~16(판매, 손님 규칙, 가격), p23~24(숫자 표)
+완료 기준: 주문 수만큼 봉투에 넣으면 결제, 30초 지나면 손님 떠남.
+먼저 할 것: 굽기를 기다리지 않는다. 상태를 인스펙터로 정한 큐브 붕어빵(태그 Fish, `Fish` 컴포넌트, XR Grab Interactable) 몇 개를 쟁반에 두고 시작한다.
+만들 파일: `Shop.cs`(S-10 채우기), `Customer.cs`, `BagBox.cs`, `INT_Sales.prefab`
+
+- [ ] F2-01 손님 자리 2곳(`CustomerSpot_L/R`)에 `Customer.cs` 1개씩. 위치는 테스트 씬 값(좌우 45cm, 앞 150cm. 설계서 35·100cm에서 바뀜, PM 확인 중)
+- [ ] F2-02 등장: 자리가 빈 뒤 3초, 0.3초 동안 크기 0→1(걷지 않음). 장사 시작 때는 두 자리 모두 3초 뒤
+- [ ] F2-03 주문: `Shop.OrderIndex`로 목록 `{2,1,3,2,2,1,3,2}`를 차례로, 끝나면 처음부터. 동시에 오면 왼쪽 먼저
+- [ ] F2-04 말풍선(World Space): 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "0/n"
+- [ ] F2-05 기다림 30초: 매 프레임 `Time.deltaTime`만큼 감소. 남은 15초 노란 링·땀방울, 남은 7초 빨간 링·느낌표·"빨리요!"
+- [ ] F2-06 시간 끝: "흥!" 하고 떠남, 0원, 봉투 속 붕어빵 버림, `Shop.Missed++`, 콤보는 그대로
+- [ ] F2-07 봉투 상자: 손님마다 1개, 20×20×20cm 트리거, `Spot_Bag_L/R`. `OnTriggerStay`에서 태그 "Fish"이고 `XRGrabInteractable.isSelected`인 것만 담음 → 값 합계에 더하고 Destroy, 숫자 오름, 바스락 소리, 짧은 진동. 쟁반 위·꺼내는 중인 붕어빵은 안 담음
+- [ ] F2-08 덤 없음: 주문 수를 넘으면 안 담음. 손님이 없거나 주문이 차면 상자를 끔
+- [ ] F2-09 결제: 봉투 수 = 주문 수가 된 프레임에 `Shop.AddMoney(완벽 수 × P + 덜 익음 수 × 0.4P, 손님 머리 위)`. P = `Shop.PerfectPrice`(500). 머리 위 "+900만" 1초, 동전 소리. `SoldPerfect/SoldRaw` 더하기
+- [ ] F2-10 반응: 모두 완벽이면 "와!"·하트·큰 동전 소리, 덜 익음이 있으면 시무룩 "덜 익었네…" 1초
+- [ ] F2-11 떠남: 봉투가 손님 쪽으로 0.5초, 손님이 1초 동안 뒤로 1m(`Vector3.MoveTowards`) 미끄러지며 사라짐, 자리 빔
+- [ ] F2-12 지은 이벤트 중(`Shop.EventActive`): 기다림과 다음 손님 3초가 멈추고 말풍선 "…". 담기·결제는 됨
+- [ ] F2-13 연습 손님(`Phase == Tutorial`): 왼쪽 1곳, 2마리, 재촉 없음. 첫 판매 또는 60초에 `Phase = Business`. 60초면 "다음에 올게요"(0원)
+- [ ] F2-14 `Shop`: Phase가 Result면 `AddMoney` 무시. 장사 120초 끝은 `LateUpdate`에서 확인(같은 프레임 결제가 먼저)
+- [ ] F2-15 장사 끝: 기다리던 손님은 놓친 손님 아님(멈췄다가 결과 카드와 함께 사라짐), 덜 찬 봉투·쟁반·손의 붕어빵은 0원
+- [ ] F2-16 `INT_Sales` 프리팹으로 묶고 단톡 "은지 올림"
+
+테스트: 인스펙터에서 붕어빵 상태를 Perfect/Raw로 바꿔 두고, G로 잡아 봉투에 넣어 금액(완벽 2 = 1,000만, 덜 익음 2 + 완벽 1 = 900만) 확인. 30초 기다려 떠나는지, `Missed` 증가 확인.
+스크린샷: `F2_Customer_Order.png`(말풍선·링·0/n), `F2_Payment.png`(+금액 글자), `F2_Leave_Angry.png`(빨간 링·흥)
+
+---
+
+## F1. 굽기 — 미정
+
+설계서: p8~11(굽기, 다이얼, 콤보), p21~23(숫자 표)
+완료 기준: 기울이면 반죽, 팥 넣으면 다이얼, 손목 돌려 뒤집으면 상태 결정.
+만들 파일: `Fish.cs`, `Mold.cs`(S-11 채우기), `Kettle.cs`, `BeanScoop.cs`, `INT_Baking.prefab`
+
+- [ ] F1-01 2구 틀 1개를 프리팹으로 만들어 2개 복사(틀 A, B → `Spot_MoldA/B`, 테스트 씬 기준 좌우 17cm·앞 21cm·높이 1.09m)
+- [ ] F1-02 반죽: 주전자 주둥이 끝(spout)과 칸의 거리 12cm 안 + 45° 넘게 기울임이 0.8초 누적
+- [ ] F1-03 팥: 주걱 끝과 칸 거리만, 0.3초 누적. 반죽 뒤 5초 지나면 주걱이 빛남(벌칙 없음)
+- [ ] F1-04 뚜껑 자동 닫힘 0.3초. 팥이 들어간 순간이 굽기 0초
+- [ ] F1-05 다이얼(`Spot_DialA/B`): 0~6초 흰색(144°), 6~10초 초록(96°, 6초에 김·빛·"띵"·진동), 8.5초부터 손잡이 주황 깜빡임·지글 소리 커짐, 10초부터 빨강(120°)·검은 연기, 15초 자동 버림(탄 채 뒤집혀 쓰레기통, 콤보 0)
+- [ ] F1-06 뒤집기: 틀을 잡은 순간 대비 컨트롤러 회전 75°. 잡은 동안 틀이 손목을 따라 돎. 그 순간 `Fish.state` 결정(6초 전 Raw, 6~10초 Perfect, 10초 뒤 Burnt)
+- [ ] F1-07 판정 표시 1초(허연 붕어빵 / 체크·빛 / 엑스·연기). 뒤집고 1초 뒤 0.5초 동안 쟁반으로 이동(탐은 쓰레기통). 쟁반이 꽉 차면 쓰레기통. 빈 칸은 그 칸 붕어빵이 null인지로 셈
+- [ ] F1-08 콤보: 완벽이 이어진 횟수(틀 구분 없이). 덜 익음·탐이면 0. 완벽으로 뒤집는 순간 `Shop.AddMoney(100 × (n-1), 틀 위치)` 최대 400, "콤보 3! +200만" 1초, 효과음 한 음씩 높아짐(5단계)
+- [ ] F1-09 연습 손님 동안: 바늘이 8초(초록 가운데)에서 멈춤, 6초 전에는 돌려도 안 뒤집힘 + "초록이 되면 돌려요". 장사 시작하면 8초부터 다시 움직임
+- [ ] F1-10 `INT_Baking` 프리팹
+
+테스트: 주전자를 G로 잡아 기울이기(마우스로 회전), 주걱 대기, 다이얼 색 변화, 틀 잡고 회전해서 상태 3가지 확인.
+스크린샷: `F1_Dial_Green.png`, `F1_Flip_Result.png`, `F1_Combo.png`
+
+---
+
+## F3. 지은 지나가기·숨기 — 미정
+
+설계서: p17~19, p25(숫자 표)
+완료 기준: 20cm 숙이면 숨음, 안 숨은 채 1초면 들킴.
+만들 파일: `Jieun.cs`(전화와 같이), `INT_Jieun.prefab`
+
+- [ ] F3-01 시각표: 장사 30초(경고 5초, 보는 구간 35~38초, 끝 41초), 92초(경고 3초, 95~98초, 끝 101초)
+- [ ] F3-02 경고: 왼쪽 끝에서 가운데(앞 5m)까지 `Vector3.MoveTowards`(속도 = 4m ÷ 경고 초), 머리 위 빨간 경고 링·느낌표, 메뉴판 테두리 빛, 글자판 안내 + 3·2·1, 하이힐 발소리·경고음·양손 진동 0.3초
+- [ ] F3-03 숨음 판정(둘 중 하나): 머리 높이 `XROrigin.CameraInOriginSpaceHeight ≤ Shop.BaseEyeHeight - 0.20`, 또는 메뉴판(`isSelected`, 머리에서 30cm 안, 거리 쪽 방향에서 60° 안). 숨으면 화면 가장자리 어둡게 + "숨음" 아이콘
+- [ ] F3-04 보는 구간 3초: 매 프레임 판정, 안 숨은 시간 1.0초 연속이면 `Shop.Caught("숨지 않았어요")`. 다시 숨으면 0. 안 숨는 순간 "어…?"·심장 소리·빨간 테두리·강한 진동
+- [ ] F3-05 떠남 3초: 오른쪽으로 걸어 나감, "휴~", 초록 체크, "지나갔다!"
+- [ ] F3-06 `Shop.EventActive`: 경고 시작부터 떠남 끝까지 true
+- [ ] F3-07 메뉴판을 보는 구간에 놓으면 1초 뒤 고리로 돌아감
+- [ ] F3-08 `INT_Jieun` 프리팹
+
+스크린샷: `F3_Warning.png`, `F3_Hidden.png`, `F3_Caught.png`
+
+---
+
+## F4. 지은 전화 — 미정
+
+설계서: p19~20, p25~26(숫자 표)
+완료 기준: 귀에 대면 받기, 질문 뒤 탁상 벨 치면 성공.
+
+- [ ] F4-01 장사 55초 울림 8초(왼쪽 거치대 폰 흔들림, 화면 "지은", 벨소리, 왼손 진동 0.3초 ×2) → 못 받으면 "부재중 1"·문자 "왜 안 받아?" → 2초 뒤 다시 울림 8초 "마지막!" → 못 받으면 `Caught("전화를 안 받았어요")`
+- [ ] F4-02 받기: 폰 `isSelected` + 카메라까지 20cm 안이 0.3초
+- [ ] F4-03 통화 0~6초: 녹음 대사 2초씩(`Audio/Voice_Temp/voice_temp_jieun_01`, `du_01`, `jieun_02`). 폰을 놓거나 45cm 밖이 2.0초면 `Caught("폰을 귀에서 뗐어요")`, 떨어지는 순간 "여보세요? 자기야?"
+- [ ] F4-04 둘러대기: 질문 뒤 4초 동안만 두 컨트롤러와 벨 윗면 거리 8cm 안이면 성공 → "띵!", 두 "아, 탕비실 전자레인지야.", 지은 "고생해♥ 일찍 와.". 4초 안에 못 치면 `Caught("전자레인지 핑계를 못 댔어요")`. 남은 2초부터 벨 빨간 깜빡임
+- [ ] F4-05 끝: "통화 성공!", 폰이 1초 뒤 거치대로, `EventActive = false`, 늦어도 87초
+- [ ] F4-06 벨은 둘러대기 4초 밖에서는 소리 없음
+
+스크린샷: `F4_Ringing.png`, `F4_Bell.png`
+
+---
+
+## F5. 시작 안내·프롤로그 — 미정
+
+설계서: p4~8(프롤로그), p26~27(숫자 표)
+완료 기준: 대기 화면 → TV → 잔고 → 뉴스 → 결심 → 포장마차. 글자 화면으로 먼저.
+만들 파일: `Prologue.cs`, `HeightCalibration.cs`, `ScreenFader.cs`, `INT_Prologue.prefab`
+
+- [ ] F5-01 대기 화면: 트리거로 시작(`Phase = Intro`)
+- [ ] F5-02 시작 안내 15초: 안내 2초 → "똑바로 서서 앞의 TV를 보세요" 동안 키 측정 → 조작 그림 8초(`Art/Tutorial/Tutorial_Controller.png`)
+- [ ] F5-03 키 측정: 그동안 카메라 높이 최댓값 → `Shop.BaseEyeHeight`. 1.0~2.0m 밖이면 다시
+- [ ] F5-04 페이드 판: 메인 카메라 앞 1개(검은 판, 알파 0↔1). 엔딩 전환도 같이 씀
+- [ ] F5-05 가상 눈높이 1.60m: 페이드 중 XR Origin을 (1.60 - 잰 눈높이)m 옮김
+- [ ] F5-06 거실 4단계(`Prologue.cs`): 조작 없이 4초면 물건 빛·화살표, 8초면 자동 진행. 리모컨으로 TV 켜기 → 폰 집어 잔고(5,000만 → 1,500만, 6초) → 뉴스·인터뷰(`Art/Reuse/Story_News`, `Story_Balance`, `Story_Interview`) → 결심 "잔금일 60일 남았다♥" 4초
+- [ ] F5-07 페이드 2초 → 화면이 검을 때 XR Origin을 포장마차 `StandPoint`로(카메라 방향 맞춤) → `Phase = Tutorial`
+- [ ] F5-08 `INT_Prologue` 프리팹
+
+스크린샷: `F5_TV_On.png`, `F5_Balance.png`, `F5_Decision.png`
+
+---
+
+## F6. 결과와 엔딩 3개 — 미정
+
+설계서: p3~4(흐름·엔딩), p20(실패 순서)
+완료 기준: 120초 끝 결과 카드 → 엔딩, 들키면 바로 현행범.
+
+- [ ] F6-01 결과 카드 8초: 모은 돈과 %, 완벽·덜 익음 수, 최고 콤보, 놓친 손님
+- [ ] F6-02 엔딩 패널 프리팹 1개(매대 너머 World Space Canvas): 엔딩 이름, 그림 1장, 글자 2~3줄
+  - 본전 같은 소리: 안 들키고 3,500만 이상 (`Art/Ending/Ending_Clear.png`)
+  - 잔금 펑크: 안 들키고 3,500만 미만 (`Ending_Shortfall.png`)
+  - 현행범: 들킨 순간
+- [ ] F6-03 `Shop.Caught(이유)`: 그 프레임에 `Phase = Result`, 굽기·손님·통화·타이머 멈춤, 같은 프레임 결제가 있어도 현행범. 빨간 화면에 지은 대사 + 이유 2초 → 현행범 엔딩 15초(결과 카드 없음)
+- [ ] F6-04 정상 종료: 결과 카드 8초 → 엔딩 12초
+- [ ] F6-05 엔딩 끝나면 `SceneManager.LoadScene`으로 다시 불러 대기 화면(static 초기화)
+
+스크린샷: `F6_ResultCard.png`, `F6_Ending_Clear.png`, `F6_Ending_Caught.png`
+
+---
+
+## F7. 타이머·동전 카운터 — 미정
+
+- [ ] F7-01 기둥에 고정된 원형 타이머 120초 + "D-" 표시(120초 = 60일)
+- [ ] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신
+
+스크린샷: `F7_TimerMoney.png`
+
+---
+
+## P1. 통합 이후 (12/7~8)
+
+- [ ] F14 메인 씬 통합: 처음부터 엔딩까지 한 번에 — 선두원
+- [ ] F15 큐브 → 모델, 글자 화면 → 영상·그림 — 전원
+- [ ] F16 숫자 맞추기: 팀 밖 3명 중 2명 클리어, `perfectPrice`만 400~700 사이에서 — 배진혁
+- [ ] F17 빌드와 시연 영상 — 배진혁
+
+P2(PM이 고를 때만): F18 인증샷·지인 손님·영상통화, F19 지은이 줄에 섬·엔딩 2개·밤 3번.
+만들지 않는 것: 걷기·텔레포트 이동, 의심 게이지, 주식 재투자, 무작위 주문, 음성 인식, 글자 선택지.

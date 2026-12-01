@@ -1,0 +1,90 @@
+# 두의 붕어빵가게 (DuBungeoppang)
+
+3조 확장현실디자인 VR 기말 프로젝트. 결혼자금을 날린 두가 지은 몰래 붕어빵을 팔아 120초 안에 3,500만 원을 모으는 메타 퀘스트 게임.
+
+- Unity **6000.0.80f1**, URP, (XR 설정 예정: XRI 3.1.3 + OpenXR)
+- 체험: 이동 없이 제자리에서 손과 숙이기만. 시작 안내 → 거실 프롤로그 → 연습 손님 → 장사 120초 → 결과·엔딩
+
+## 문서 안내
+
+| 문서 | 누가 보나 | 내용 |
+|---|---|---|
+| [README.md](README.md) | 처음 받는 사람 | 여는 법, 파일 구조, 읽을 것 |
+| [PROGRESS.md](PROGRESS.md) | 팀원 (사람) | 사람별 진행률, 기능별 진행표, 개발일지 4항목, 같이 정할 것 |
+| [DEV_PLAN.md](DEV_PLAN.md) | AI (Claude) | 작업 순서, 작업 ID별 단계·숫자·완료 기준·스크린샷 이름 |
+| [CLAUDE.md](CLAUDE.md) | AI (Claude) | 작업 규칙 (자동으로 읽힘) |
+| `Assets/_Team/Asset_Sources.md` | 전원 | 에셋 출처·라이선스, 같은 물건 중 추천 모델 |
+| `Assets/_Team/Bungeoppang_RealReference.md` | 모델·배치 | 실제 붕어빵 노점 기준(모양, 크기, 색) |
+
+## 처음 여는 법
+
+1. Unity Hub에서 **6000.0.80f1** 설치(Android Build Support 포함 권장).
+2. 저장소 받기: `git clone https://github.com/sim-eunzi/DuBungeoppang.git`
+3. Hub → **Projects → Add** → 받은 폴더 선택 → 열기. 처음엔 패키지를 받느라 몇 분 걸려요.
+4. 씬: `Assets/Scenes/Test_Eunji_Layout.unity` (공용 기본 씬 `Base_Stall`이 생기면 그걸 복사해서 자기 테스트 씬으로)
+
+### 받았을 때 패키지 에러가 나면
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| `com.coplaydev.unity-mcp`를 못 찾음 / Scoped registry 에러 | Claude가 Unity를 조작할 때 쓰는 MCP for Unity 패키지예요. OpenUPM(`https://package.openupm.com`)에서 받는데, 네트워크가 막히면 실패해요 | 게임 실행에는 필요 없어요. `Packages/manifest.json`에서 `"com.coplaydev.unity-mcp"` 줄과 아래 `scopedRegistries` 블록을 지우고 다시 열면 돼요. **지운 manifest는 커밋하지 마세요** |
+| `file:/Users/sim-eunzi/...` 경로를 못 찾음 | 예전 커밋에서 MCP 패키지를 이 맥의 폴더로 연결했었어요 | 최신 `main`을 받으면 OpenUPM 방식으로 바뀌어 있어요. 그래도 남아 있으면 위처럼 그 줄을 지우세요 |
+| `.glb` 모델이 안 보임 | glTFast 패키지가 필요해요 | `com.unity.cloud.gltfast`가 manifest에 있는지 확인. 없으면 Package Manager → Unity Registry에서 glTFast 설치 |
+| Safe Mode로 열림 | 위 패키지 에러 또는 스크립트 컴파일 에러 | Ignore로 열고 Console의 첫 빨간 에러를 확인 |
+| Unity가 git 명령을 못 실행(`xcrun: error ... need 'x86_64'`) | Apple Silicon 맥에서 Unity 패키지 관리 프로그램이 Intel 모드로 돌아서 생기는 문제 | git URL 패키지는 터미널로 받아서 Package Manager → **Install package from disk**로 넣기 |
+
+## 파일 구조
+
+```
+DuBungeoppang/
+├─ README.md · PROGRESS.md · DEV_PLAN.md · CLAUDE.md
+├─ Docs/
+│  └─ Screenshots/            작업 스크린샷 (작업ID_보는곳.png, Unity가 임포트하지 않음)
+├─ .claude/skills/
+│  └─ unity-screenshot/       스크린샷 찍는 Claude 스킬
+├─ Assets/
+│  ├─ _Team/                  팀 에셋 (배진혁 1차, 원본은 바탕화면 잉어킹/assets)
+│  │  ├─ Models/              모델 (폴더마다 README.txt에 실제 크기 배율)
+│  │  ├─ Audio/               SFX · Loops(Loop 켜기) · BGM · Voice_Temp(임시 음성)
+│  │  ├─ Art/                 Concept · Signs · Reuse(발표 그림) · Ending · Tutorial · Phone · Particles · UI
+│  │  ├─ Fonts/               Jua, Do Hyeon, Noto Sans KR, 검은고딕, 나눔손글씨 펜 (SIL OFL)
+│  │  ├─ Asset_Sources.md
+│  │  └─ Bungeoppang_RealReference.md
+│  ├─ _Project/               (만들 예정) 우리가 만드는 것
+│  │  ├─ Scripts/             Shop.cs, Customer.cs, Fish.cs, Mold.cs, Jieun.cs, Prologue.cs …
+│  │  └─ Prefabs/             INT_Sales, INT_Baking, INT_Jieun, INT_Prologue …
+│  ├─ Scenes/
+│  │  ├─ Test_Eunji_Layout.unity   배치·굽는 화면 설계 씬
+│  │  └─ (Base_Stall, Test_Eunji_*, Test_Ahyeon_* 예정 · Main은 선두원)
+│  └─ Settings/               URP 설정
+├─ Packages/manifest.json     패키지 목록
+└─ ProjectSettings/
+```
+
+씬 안 계층(`Test_Eunji_Layout`): `Living`(거실, TV, `Spot_Remote`, `Spot_Phone`) · `Stall`(포장마차, `StandPoint`, `Spot_MoldA/B`, `Spot_DialA/B`, `Spot_Kettle`, `Spot_BeanScoop`, `Spot_Tray`, `Spot_Bag_L/R`, `Spot_PhoneStand`, `Spot_MenuBoardHook`, `Spot_DeskBell`, `TextBoard`) · `Street`(`CustomerSpot_L/R`, `JieunPath_Start/End`, 가로등, 배경). 물건은 `Spot_` 아래 자식으로 두어 자리만 옮기면 같이 움직인다.
+
+## 설계서에서 읽을 곳
+
+원본은 바탕화면 `잉어킹/` 폴더: `3조_두의붕어빵가게_개발명세서.pdf`(7쪽), `개발안내.pdf`(10쪽), `설계서.pdf`(41쪽, 숫자 기준).
+
+| 맡은 일 | 먼저 읽을 곳 (설계서 쪽) | 같이 볼 것 |
+|---|---|---|
+| 모두 | p1~3 범위·흐름·엔딩, p12~13 같이 쓰는 값 | 개발명세서 전체, 개발안내 p2~3 일정 |
+| 판매 (F2) | p14~16 판매·손님 규칙·가격, p23~24 숫자 | 개발안내 p9 판매 장면 |
+| 굽기 (F1) | p8~11 굽기·다이얼·콤보, p21~23 숫자 | `Bungeoppang_RealReference.md` |
+| 지은 지나가기 (F3) | p17~19, p25 숫자 | 개발안내 p10 경고 글자판 |
+| 전화 (F4) | p19~20 전화·실패, p25~26 숫자 | `Audio/Voice_Temp/lines.txt` |
+| 시작 안내·프롤로그 (F5) | p4~8, p26~27 숫자 | 개발안내 p9 프롤로그 장면 |
+| 결과·엔딩 (F6) | p3~4, p20 실패 순서 | 개발안내 p10 결과 카드·현행범 |
+| 소리·진동·화면 표시 | p27~29 | `Audio/` 파일 이름 |
+| 공간 배치 | 개발안내 p6~7, p23~26 위치 숫자 | `Docs/Screenshots/S-05_*` |
+
+세부 작업 순서와 숫자는 [DEV_PLAN.md](DEV_PLAN.md)에 옮겨 두었다. 설계서와 다르게 정한 것은 [PROGRESS.md](PROGRESS.md) "같이 정할 것"에 있다.
+
+## 팀 규칙 (개발안내 기준)
+
+- 각자 자기 테스트 씬에서 작업, 메인 씬은 선두원만 저장
+- 다 되면 `INT_이름` 프리팹 + 단톡 "OO 올림"
+- 안 정한 건 설계서 추천안대로, 막히면 24시간 안에 단톡
+- 파일 이름은 영어로만
+- 12/6 1차 마감, 12/7 통합, 12/9 발표. 12/6 이후 새 기능 없음
