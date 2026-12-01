@@ -87,11 +87,11 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [x] S-03 에셋을 `Assets/_Team/`로 복사, 파일 이름 영어로
 - [x] S-04 테스트 씬 `Test_Eunji_Layout`: Living·Stall·Street 계층, `Spot_*` 자리, 모델 배치
 - [x] S-05 굽는 화면 설계: 눈높이 1.6m, 38° 내려다볼 때 틀·다이얼·주전자·주걱·쟁반·봉투·벨·글자판·손님이 한 화면, 모두 60cm 안
-- [ ] S-06 공용 기본 씬으로 정리: `Test_Eunji_Layout`을 `Assets/Scenes/Base_Stall.unity`로 복사, 각자 `Test_<이름>_<기능>`으로 복사해서 작업(은지는 `Test_Eunji_Baking`)
-- [ ] S-07 XR 패키지: XRI 3.1.3, OpenXR 1.16.1, XR Management 4.5.4, Oculus 4.5.4. XRI Samples "Starter Assets", "XR Device Simulator" 임포트 (설치 전 사용자 OK)
-- [ ] S-08 Android 빌드 타깃, Min SDK 32, ARM64, IL2CPP, Input System. XR Plug-in Management: Android → OpenXR(Meta Quest Support, Oculus Touch Controller Profile), Mac/PC → OpenXR(Oculus Touch Controller Profile)
-- [ ] S-09 XR Origin(XRI 기본 프리셋)을 `StandPoint`에 두고 Locomotion(Move, Turn, Teleportation, Climb, Jump) 끄기. 잡기는 Near-Far Interactor. 직접 추가한 Ray Interactor가 있으면 Select/Activate/UI Press 입력이 비어 있지 않은지 확인
-- [ ] S-10 `Assets/_Project/Shared/Scripts/Shop.cs` 뼈대: 위 표의 이름과 형태 그대로(`TimeLeft`, `OnEnded` 포함). 장사 120초 타이머(`TimeLeft`)와 `Caught`/120초 끝에 `Phase = Result` + `OnEnded` 한 번 부르기까지만. 태그 `Fish` 추가
+- [x] S-06 공용 기본 씬으로 정리: `Test_Eunji_Layout`을 `Assets/Scenes/Base_Stall.unity`로 복사, 각자 `Test_<이름>_<기능>`으로 복사해서 작업(은지는 `Test_Eunji_Baking`)
+- [x] S-07 XR 패키지: XRI 3.1.3, OpenXR 1.16.1, XR Management 4.5.4, Oculus 4.5.4. XRI Samples "Starter Assets", "XR Device Simulator" 임포트 (설치 전 사용자 OK)
+- [x] S-08 Android 빌드 타깃, Min SDK 32, ARM64, IL2CPP, Input System. XR Plug-in Management: Android → OpenXR(Meta Quest Support, Oculus Touch Controller Profile), Mac/PC → OpenXR(Oculus Touch Controller Profile)
+- [x] S-09 XR Origin(XRI 기본 프리셋)을 `StandPoint`에 두고 Locomotion(Move, Turn, Teleportation, Climb, Jump) 끄기. 잡기는 Near-Far Interactor. 직접 추가한 Ray Interactor가 있으면 Select/Activate/UI Press 입력이 비어 있지 않은지 확인
+- [x] S-10 `Assets/_Project/Shared/Scripts/Shop.cs` 뼈대: 위 표의 이름과 형태 그대로(`TimeLeft`, `OnEnded` 포함). 장사 120초 타이머(`TimeLeft`)와 `Caught`/120초 끝에 `Phase = Result` + `OnEnded` 한 번 부르기까지만. 태그 `Fish` 추가
 - [ ] S-11 `Assets/_Project/Shared/Scripts/Fish.cs`(`BakeState` enum, `state`), `Mold.cs`(static `Combo`, `BurntCount`, `Tray`) 뼈대
 - [ ] S-12 기능 폴더 6개(`Shared`, `Sales`, `Baking`, `Jieun`, `Prologue`, `EndingHUD`, 각 `Scripts/`·`Prefabs/`) 만들고 `main`에 push → 기능 브랜치 따기
 
