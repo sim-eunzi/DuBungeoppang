@@ -61,9 +61,11 @@ public class MoldStation : MonoBehaviour
     public Color rimRed = new Color(0.8f, 0.1f, 0.1f);
     public Color handleHeld = new Color(1f, 1f, 0.8f);
     public Color handleWarn = new Color(1f, 0.5f, 0f);
-    public Color rawColor = new Color(0.95f, 0.9f, 0.8f);
-    public Color perfectColor = new Color(0.85f, 0.55f, 0.2f);
-    public Color burntColor = new Color(0.1f, 0.08f, 0.08f);
+
+    [Header("붕어빵 겉모습 (상태별 머티리얼)")]
+    public Material rawMaterial;
+    public Material perfectMaterial;
+    public Material burntMaterial;
 
     [Header("소리 (없으면 건너뜀)")]
     public AudioSource sfx;
@@ -255,8 +257,8 @@ public class MoldStation : MonoBehaviour
         {
             fish[i] = Instantiate(fishPrefab, cells[i].position + Vector3.up * 0.08f, Quaternion.identity, transform.parent);
             fish[i].state = result;
-            fish[i].GetComponent<Renderer>().material.color =
-                result == BakeState.Raw ? rawColor : result == BakeState.Perfect ? perfectColor : burntColor;
+            fish[i].GetComponentInChildren<Renderer>().sharedMaterial =
+                result == BakeState.Raw ? rawMaterial : result == BakeState.Perfect ? perfectMaterial : burntMaterial;
             fish[i].GetComponent<XRGrabInteractable>().enabled = false;  // 쟁반에 닿기 전에는 못 잡는다
         }
 
