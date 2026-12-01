@@ -2,6 +2,8 @@
 
 사람이 보는 진행표와 개발일지는 [PROGRESS.md](PROGRESS.md). 이 문서는 무엇을 어떤 순서로, 어떤 숫자로 만드는지 적는다.
 
+기준 문서(`Docs/Design/`): [개발명세서 DevSpec.pdf](Docs/Design/DevSpec.pdf), [개발안내 DevGuide.pdf](Docs/Design/DevGuide.pdf), [설계서 DesignDoc.pdf](Docs/Design/DesignDoc.pdf). 아래 "설계서: pN"은 DesignDoc.pdf의 쪽, "개발안내 pN"은 DevGuide.pdf의 쪽이다. PDF를 읽을 때는 `uvx --from pypdf`로 글자를 뽑아 읽는다.
+
 ## 쓰는 법
 
 1. 작업을 시작하기 전에 이 문서에서 해당 작업 ID(예: `F2-05`)와 설계서 쪽수를 확인한다.

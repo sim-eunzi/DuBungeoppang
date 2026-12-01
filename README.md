@@ -13,8 +13,13 @@
 | [PROGRESS.md](PROGRESS.md) | 팀원 (사람) | 사람별 진행률, 기능별 진행표, 개발일지 4항목, 같이 정할 것 |
 | [DEV_PLAN.md](DEV_PLAN.md) | AI (Claude) | 작업 순서, 작업 ID별 단계·숫자·완료 기준·스크린샷 이름 |
 | [CLAUDE.md](CLAUDE.md) | AI (Claude) | 작업 규칙 (자동으로 읽힘) |
-| `Assets/_Team/Asset_Sources.md` | 전원 | 에셋 출처·라이선스, 같은 물건 중 추천 모델 |
-| `Assets/_Team/Bungeoppang_RealReference.md` | 모델·배치 | 실제 붕어빵 노점 기준(모양, 크기, 색) |
+| [Docs/Design/DevSpec.pdf](Docs/Design/DevSpec.pdf) | 전원 | 개발명세서(7쪽): 기능 F1~F19, 범위, 같이 쓰는 값 |
+| [Docs/Design/DevGuide.pdf](Docs/Design/DevGuide.pdf) | 전원 | 개발안내(10쪽): 일정, 담당, 예상 결과물, 화면 예시 |
+| [Docs/Design/DesignDoc.pdf](Docs/Design/DesignDoc.pdf) | 전원 | 설계서 초안(41쪽): 판정과 숫자의 기준 |
+| [Docs/Design/AssetSources.pdf](Docs/Design/AssetSources.pdf) | 전원 | 에셋출처(4쪽) |
+| [Docs/Design/PlanningPresentation.pptx](Docs/Design/PlanningPresentation.pptx) | 전원 | 기획발표 슬라이드 |
+| [Assets/_Team/Asset_Sources.md](Assets/_Team/Asset_Sources.md) | 전원 | 에셋 출처·라이선스, 같은 물건 중 추천 모델 |
+| [Assets/_Team/Bungeoppang_RealReference.md](Assets/_Team/Bungeoppang_RealReference.md) | 모델·배치 | 실제 붕어빵 노점 기준(모양, 크기, 색) |
 
 ## 처음 여는 법
 
@@ -39,11 +44,12 @@
 DuBungeoppang/
 ├─ README.md · PROGRESS.md · DEV_PLAN.md · CLAUDE.md
 ├─ Docs/
+│  ├─ Design/                 팀 기획 문서 (DevSpec, DevGuide, DesignDoc, AssetSources .pdf, PlanningPresentation .pptx)
 │  └─ Screenshots/            작업 스크린샷 (작업ID_보는곳.png, Unity가 임포트하지 않음)
 ├─ .claude/skills/
 │  └─ unity-screenshot/       스크린샷 찍는 Claude 스킬
 ├─ Assets/
-│  ├─ _Team/                  팀 에셋 (배진혁 1차, 원본은 바탕화면 잉어킹/assets)
+│  ├─ _Team/                  팀 에셋 (배진혁 1차)
 │  │  ├─ Models/              모델 (폴더마다 README.txt에 실제 크기 배율)
 │  │  ├─ Audio/               SFX · Loops(Loop 켜기) · BGM · Voice_Temp(임시 음성)
 │  │  ├─ Art/                 Concept · Signs · Reuse(발표 그림) · Ending · Tutorial · Phone · Particles · UI
@@ -70,7 +76,7 @@ DuBungeoppang/
 
 ## 설계서에서 읽을 곳
 
-원본은 바탕화면 `잉어킹/` 폴더: `3조_두의붕어빵가게_개발명세서.pdf`(7쪽), `개발안내.pdf`(10쪽), `설계서.pdf`(41쪽, 숫자 기준).
+문서는 `Docs/Design/`에 있다: [개발명세서](Docs/Design/DevSpec.pdf)(7쪽), [개발안내](Docs/Design/DevGuide.pdf)(10쪽), [설계서](Docs/Design/DesignDoc.pdf)(41쪽, 숫자 기준), [에셋출처](Docs/Design/AssetSources.pdf), [기획발표](Docs/Design/PlanningPresentation.pptx). 아래 쪽수는 설계서 기준.
 
 | 맡은 일 | 먼저 읽을 곳 (설계서 쪽) | 같이 볼 것 |
 |---|---|---|
@@ -82,7 +88,7 @@ DuBungeoppang/
 | 시작 안내·프롤로그 (F5) | p4~8, p26~27 숫자 | 개발안내 p9 프롤로그 장면 |
 | 결과·엔딩 (F6) | p3~4, p20 실패 순서 | 개발안내 p10 결과 카드·현행범 |
 | 소리·진동·화면 표시 | p27~29 | `Audio/` 파일 이름 |
-| 공간 배치 | 개발안내 p6~7, p23~26 위치 숫자 | `Docs/Screenshots/S-05_*` |
+| 공간 배치 | 개발안내 p6~7, p23~26 위치 숫자 | [Docs/Screenshots/S-05_*](Docs/Screenshots/) |
 
 세부 작업 순서와 숫자는 [DEV_PLAN.md](DEV_PLAN.md)에 옮겨 두었다. 설계서와 다르게 정한 것은 [PROGRESS.md](PROGRESS.md) "같이 정할 것"에 있다.
 

@@ -25,6 +25,8 @@
 *.mp3  binary
 *.ogg  binary
 *.mp4  binary
+*.pdf  binary
+*.pptx binary
 *.ttf  binary
 *.otf  binary
 *.txt  -text

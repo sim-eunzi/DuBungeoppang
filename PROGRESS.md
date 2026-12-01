@@ -1,6 +1,6 @@
 # PROGRESS — 진행표와 개발일지 (사람이 보는 문서)
 
-두의 붕어빵가게 · 3조 VR 기말 프로젝트. 작업 순서와 상세는 [DEV_PLAN.md](DEV_PLAN.md), 프로젝트 안내는 [README.md](README.md).
+두의 붕어빵가게 · 3조 VR 기말 프로젝트. 작업 순서와 상세는 [DEV_PLAN.md](DEV_PLAN.md), 프로젝트 안내는 [README.md](README.md). 팀 기획 문서: [개발명세서](Docs/Design/DevSpec.pdf) · [개발안내](Docs/Design/DevGuide.pdf) · [설계서](Docs/Design/DesignDoc.pdf).
 
 진행률은 DEV_PLAN.md의 체크박스 수로 센다. 작업이 끝날 때마다 아래 표와 진행 기록을 고친다.
 
