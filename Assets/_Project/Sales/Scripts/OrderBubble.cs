@@ -3,6 +3,7 @@ using UnityEngine;
 // 손님 머리 위 말풍선(설계서 p15). 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "봉투 0/n".
 // 재촉(p29): 1단계 노란 링·땀방울, 2단계 빨간 링·느낌표·"빨리요!". Say는 주문 대신 한마디("흥!" 등)를 띄운다.
 // 결제 때 원 위에 "+900만"이 1초 떠오르고, 원 안은 반응(하트 "와!" / 시무룩 "덜 익었네…")으로 바뀐다.
+// 지은 이벤트 중에는 주문 대신 "…"(봉투 숫자는 그대로).
 // 시작할 때 자식들을 코드로 만든다. 늘 사람(카메라) 쪽으로 돌아선다(좌우로만).
 public class OrderBubble : MonoBehaviour
 {
@@ -37,6 +38,8 @@ public class OrderBubble : MonoBehaviour
     TextMesh moneyText;
     float moneyFor = -1f;
     int order;
+    int urgency;
+    bool paused;
     bool built;
 
     // 숨기기는 Customer가 한다(꺼진 채 시작하면 Awake가 Show 뒤에 불리기 때문)
@@ -49,6 +52,7 @@ public class OrderBubble : MonoBehaviour
     {
         Build();
         order = count;
+        paused = false;
         for (int i = 0; i < icons.Length; i++) icons[i].gameObject.SetActive(i < count);
         float left = -(Mathf.Min(count, maxIcons) - 1) * iconSize * 0.55f;
         for (int i = 0; i < icons.Length; i++)
@@ -139,12 +143,31 @@ public class OrderBubble : MonoBehaviour
     // 0 보통, 1 남은 15초, 2 남은 7초
     public void SetUrgency(int level)
     {
+        urgency = level;
         Color c = level == 2 ? urgentColor : level == 1 ? hurryColor : ringColor;
         ring.startColor = c;
         ring.endColor = c;
-        sweat.gameObject.SetActive(level == 1);
-        exclamation.gameObject.SetActive(level == 2);
-        hurryText.gameObject.SetActive(level == 2);
+        sweat.gameObject.SetActive(!paused && level == 1);
+        exclamation.gameObject.SetActive(!paused && level == 2);
+        hurryText.gameObject.SetActive(!paused && level == 2);
+    }
+
+    // 지은 이벤트 중: 주문 그림·링·재촉 표시를 숨기고 "…". 봉투 숫자는 두어서 담기·결제가 보인다
+    public void SetPaused(bool on)
+    {
+        paused = on;
+        for (int i = 0; i < icons.Length; i++) icons[i].gameObject.SetActive(!on && i < order);
+        countText.gameObject.SetActive(!on);
+        ring.gameObject.SetActive(!on);
+        sayText.gameObject.SetActive(on);
+        if (on)
+        {
+            sayText.text = "…";
+            sayText.color = textColor;
+            sayText.characterSize = 0.035f; // "…"는 글자 하나라 작아 보여서 크게
+            sayText.transform.localPosition = new Vector3(0f, 0.05f, -0.005f);
+        }
+        SetUrgency(urgency);
     }
 
     void LateUpdate()

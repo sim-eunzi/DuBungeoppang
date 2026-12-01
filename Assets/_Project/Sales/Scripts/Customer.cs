@@ -48,6 +48,7 @@ public class Customer : MonoBehaviour
     float emptyFor;
     float popFor;
     int urgency;
+    bool paused;
     int arrivals;
     int pouts;
     AudioSource voice;
@@ -72,18 +73,22 @@ public class Customer : MonoBehaviour
         if (Shop.Phase != ShopPhase.Business) return;
 
         // 기다림이 끝나면 SalesManager가 주문과 함께 Arrive를 부른다
+        // 지은 이벤트 중에는 다음 손님 3초와 기다림 30초가 멈춘다(담기·결제는 됨)
         if (!IsPresent)
         {
-            emptyFor += Time.deltaTime;
+            if (!Shop.EventActive) emptyFor += Time.deltaTime;
             return;
         }
         if (IsLeaving) return;
+        if (Shop.EventActive != paused) SetPaused(Shop.EventActive);
 
         if (popFor < popSeconds)
         {
             popFor += Time.deltaTime;
             model.localScale = modelScale * Mathf.Clamp01(popFor / popSeconds);
         }
+
+        if (paused) return;
 
         WaitLeft = Mathf.Max(0f, WaitLeft - Time.deltaTime);
         bubble.SetTimeLeft(WaitLeft / waitSeconds);
@@ -149,6 +154,14 @@ public class Customer : MonoBehaviour
         yield return Leave();
     }
 
+    void SetPaused(bool on)
+    {
+        paused = on;
+        bubble.SetPaused(on);
+        if (on) tapping.Pause();
+        else if (urgency == 2) tapping.UnPause();
+    }
+
     // 30초 끝: 0원, 봉투 속 붕어빵은 버림(다음 손님 때 봉투가 비어 시작), 놓친 손님 +1, 콤보는 그대로
     void TimeUp()
     {
@@ -184,6 +197,7 @@ public class Customer : MonoBehaviour
         popFor = 0f;
         WaitLeft = waitSeconds;
         urgency = 0;
+        paused = false;
         model.localScale = Vector3.zero;
         model.gameObject.SetActive(true);
         bag.Clear();
