@@ -20,7 +20,7 @@
 | F2 판매 | 아현 | `feature/sales` | `Assets/_Project/Sales/` | `Test_Ahyeon_Sales` |
 | F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
 | F3 지은 지나가기 + F4 전화 | 미정 | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_<이름>_Jieun` |
-| F5 시작 안내·프롤로그 | 미정 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_<이름>_Prologue` |
+| F5 시작 안내·프롤로그 | 은지 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_Eunji_Prologue` |
 | F6 결과·엔딩 + F7 타이머·동전 | 미정 | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_<이름>_Ending` |
 
 확정된 것: 공통 준비와 굽기(F1)는 은지, 판매(F2)는 아현. 나머지는 미정이고, 정해지면 이 표와 각 기능 제목의 담당을 고친다. 담당이 정해지지 않아도 브랜치·폴더 이름은 이대로 쓴다.
@@ -188,7 +188,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F5. 시작 안내·프롤로그 — 미정 · `feature/prologue`
+## F5. 시작 안내·프롤로그 — 은지 · `feature/prologue`
 
 설계서: p4~8(프롤로그), p26~27(숫자 표)
 완료 기준: 대기 화면 → TV → 잔고 → 뉴스 → 결심 → 포장마차. 글자 화면으로 먼저.
