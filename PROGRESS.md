@@ -6,16 +6,16 @@
 
 ## 한눈에 보기
 
-- 지금 단계: **공통 준비** (XR 설정, 공용 뼈대 `Shop`·`Fish`·`Mold`, 기능 폴더까지 끝. `main` push만 남음) → 끝나면 기능 브랜치로 나눠서 작업
+- 지금 단계: **공통 준비 끝** → 기능 브랜치로 나눠서 작업. 은지는 `feature/baking`에서 굽기(F1)
 - 다음 마감: **12/6(일) 1차** — 각자 `INT_` 프리팹 + 단톡 "OO 올림"
-- P0 전체 진행률: **11 / 67 (16%)**
+- P0 전체 진행률: **12 / 67 (18%)**
 - 분담: 확정된 것은 **은지 = 공통 준비 + 굽기**뿐, 나머지(판매·지은·전화·프롤로그·엔딩·타이머)는 미정. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
 
 ## 사람별 진행률
 
 | 사람 | 맡은 작업 | 완료 / 전체 | 진행률 |
 |---|---|---|---|
-| 심은지 | 공통 준비 S, 굽기 F1 | 11 / 22 | 50% |
+| 심은지 | 공통 준비 S, 굽기 F1 | 12 / 22 | 55% |
 | 미정 | 판매 F2, 지은 지나가기 F3, 전화 F4, 프롤로그 F5, 엔딩 F6, 타이머·동전 F7 | 0 / 45 | 0% |
 | 배진혁 (PM) | 모델·소리 F11, 녹음 대사 F12, 결정 F13, 숫자 F16, 빌드 F17 | 이 저장소 밖 | 단톡으로 확인 |
 | 선두원 | 그레이박스 F8, 자리 표시 F9, 헤드셋 확인 F10, 메인 씬 F14 | 이 저장소 밖 | 단톡으로 확인 |
@@ -26,7 +26,7 @@
 
 | ID | 기능 | 담당 | 브랜치 | 상태 | 완료 / 전체 | 스크린샷 |
 |---|---|---|---|---|---|---|
-| S | 공통 준비 | 은지 | `main` | 🟨 | 11 / 12 | [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽](Docs/Screenshots/S-05_Stall_CustomerSide.png), [XR Play](Docs/Screenshots/S-09_XR_Play.png) |
+| S | 공통 준비 | 은지 | `main` | ✅ | 12 / 12 | [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽](Docs/Screenshots/S-05_Stall_CustomerSide.png), [XR Play](Docs/Screenshots/S-09_XR_Play.png) |
 | F2 | 판매 | 미정 | `feature/sales` | ⬜ | 0 / 16 | |
 | F1 | 굽기 | 은지 | `feature/baking` | ⬜ | 0 / 10 | |
 | F3 | 지은 지나가기·숨기 | 미정 | `feature/jieun` | ⬜ | 0 / 8 | |
@@ -88,11 +88,11 @@
 | 12/1 | 은지 | 은지 = 공통 준비 + 굽기로 정함(나머지 미정). 기능별 브랜치·폴더·컨플릭트 규칙을 DEV_PLAN에 정리. `Shop`에 `TimeLeft`·`OnEnded` 추가하기로 | 공용 파일은 `main`에서만 고침 |
 | 12/1 | 은지 | 공용 씬 `Base_Stall` 만들고 XR 설정: XR 패키지 4개 + 샘플 2개, Android·OpenXR, XR Origin을 서는 자리에(걷기·회전 끔), 시뮬레이터. `Shop.cs` 뼈대와 태그 `Fish`. 내 작업 씬 `Test_Eunji_Baking` | Play에서 큐브 잡힘 확인(코드로 잡게 해서 확인, 키보드 조작은 직접 안 해 봄). Project Validation 경고 5개는 그대로 둠 |
 | 12/1 | 은지 | `Fish.cs`·`Mold.cs` 뼈대, 기능 폴더 6개(`Shared`, `Sales`, `Baking`, `Jieun`, `Prologue`, `EndingHUD`) | `Mold.Tray`는 쟁반 12칸 배열(빈 칸은 비어 있음)로 정함. push는 아직 |
+| 12/1 | 은지 | 공통 준비 끝: `main` push, `feature/baking` 브랜치 만들고 GitHub에 올림 | 진행 문서(PROGRESS·DEV_PLAN)는 `main`에서 고치고 기능 브랜치는 `git merge main`으로 받음 |
 
 ## 다음 할 일
 
-1. (은지) S-12 마무리: `main` push → 기능 브랜치 따기
-2. (은지) `feature/baking` → 굽기(F1)
+1. (은지) `feature/baking` → 굽기(F1): F1-01 틀 프리팹부터
 3. (팀) 판매·지은·전화·프롤로그·엔딩·타이머 담당 정하기 → 이 표와 DEV_PLAN 담당 고치기
 4. 팀원을 GitHub Collaborator로 초대하고 브랜치 규칙 공유
 
