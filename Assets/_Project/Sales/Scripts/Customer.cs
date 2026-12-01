@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // 손님 자리 하나(CustomerSpot_L/R)에 붙인다. 등장·주문·기다림·결제·떠남을 이 자리에서 처리한다(설계서 p14~16).
@@ -15,23 +16,31 @@ public class Customer : MonoBehaviour
     public float urgentAt = 7f;     // 남은 7초: 빨간 링·느낌표·"빨리요!"·발 구르는 소리
     public AudioClip[] arriveVoices; // 손님 목소리. 무작위 없이 차례로
     public AudioClip footTapping;    // 반복
+    public AudioClip[] poutVoices;   // 토라지는 소리. 차례로
+    public float leaveSeconds = 1f;  // 뒤로 1m 미끄러지며 사라짐
+    public float leaveDistance = 1f;
+    public Color angryColor = new Color(0.85f, 0.15f, 0.1f);
 
-    public bool IsPresent { get; private set; }
+    public bool IsPresent { get; private set; } // 떠나는 동안에도 true(자리는 사라진 뒤에 빈다)
+    public bool IsLeaving { get; private set; }
     public int Order { get; private set; } // 붕어빵 몇 마리
     public float WaitLeft { get; private set; }
     public bool ReadyToArrive => !IsPresent && emptyFor >= arriveDelay;
 
     Vector3 modelScale;
+    Vector3 modelPosition;
     float emptyFor;
     float popFor;
     int urgency;
     int arrivals;
+    int pouts;
     AudioSource voice;
     AudioSource tapping;
 
     void Awake()
     {
         modelScale = model.localScale;
+        modelPosition = model.localPosition;
         voice = MakeSource(false);
         tapping = MakeSource(true);
         tapping.clip = footTapping;
@@ -48,6 +57,7 @@ public class Customer : MonoBehaviour
             emptyFor += Time.deltaTime;
             return;
         }
+        if (IsLeaving) return;
 
         if (popFor < popSeconds)
         {
@@ -64,12 +74,42 @@ public class Customer : MonoBehaviour
             bubble.SetUrgency(level);
             if (level == 2) tapping.Play();
         }
+
+        if (WaitLeft <= 0f) TimeUp();
+    }
+
+    // 30초 끝: 0원, 봉투 속 붕어빵은 버림(다음 손님 때 봉투가 비어 시작), 놓친 손님 +1, 콤보는 그대로
+    void TimeUp()
+    {
+        Shop.Missed++;
+        bubble.Say("흥!", angryColor);
+        if (poutVoices.Length > 0) voice.PlayOneShot(poutVoices[pouts++ % poutVoices.Length]);
+        StartCoroutine(Leave());
+    }
+
+    // 손님에서 봉투 반대쪽(거리 쪽)으로 미끄러지며 사라진다
+    IEnumerator Leave()
+    {
+        IsLeaving = true;
+        tapping.Stop();
+        Vector3 away = model.position - bagSpot.position;
+        away.y = 0f;
+        Vector3 target = model.position + away.normalized * leaveDistance;
+        float speed = leaveDistance / leaveSeconds;
+        while (model.position != target)
+        {
+            model.position = Vector3.MoveTowards(model.position, target, speed * Time.deltaTime);
+            model.localScale = modelScale * Mathf.Clamp01(Vector3.Distance(model.position, target) / leaveDistance);
+            yield return null;
+        }
+        Hide();
     }
 
     public void Arrive(int order)
     {
         Order = order;
         IsPresent = true;
+        IsLeaving = false;
         popFor = 0f;
         WaitLeft = waitSeconds;
         urgency = 0;
@@ -82,8 +122,11 @@ public class Customer : MonoBehaviour
     // 떠난 뒤 부른다. 자리가 비고 arriveDelay 뒤 다음 손님이 온다.
     public void Hide()
     {
+        StopAllCoroutines();
         IsPresent = false;
+        IsLeaving = false;
         emptyFor = 0f;
+        model.localPosition = modelPosition;
         model.gameObject.SetActive(false);
         bubble.Hide();
         tapping.Stop();

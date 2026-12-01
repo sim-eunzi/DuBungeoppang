@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // 손님 머리 위 말풍선(설계서 p15). 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "봉투 0/n".
-// 재촉(p29): 1단계 노란 링·땀방울, 2단계 빨간 링·느낌표·"빨리요!".
+// 재촉(p29): 1단계 노란 링·땀방울, 2단계 빨간 링·느낌표·"빨리요!". Say는 주문 대신 한마디("흥!" 등)를 띄운다.
 // 시작할 때 자식들을 코드로 만든다. 늘 사람(카메라) 쪽으로 돌아선다(좌우로만).
 public class OrderBubble : MonoBehaviour
 {
@@ -25,6 +25,7 @@ public class OrderBubble : MonoBehaviour
     SpriteRenderer sweat;
     SpriteRenderer exclamation;
     TextMesh hurryText;
+    TextMesh sayText;
     int order;
     bool built;
 
@@ -46,12 +47,31 @@ public class OrderBubble : MonoBehaviour
         SetBagCount(0);
         SetTimeLeft(1f);
         SetUrgency(0);
+        SetOrderVisible(true);
         gameObject.SetActive(true);
     }
 
     public void Hide()
     {
         gameObject.SetActive(false);
+    }
+
+    public void Say(string text, Color color)
+    {
+        SetOrderVisible(false);
+        SetUrgency(0);
+        sayText.text = text;
+        sayText.color = color;
+        gameObject.SetActive(true);
+    }
+
+    void SetOrderVisible(bool on)
+    {
+        foreach (var icon in icons) if (!on) icon.gameObject.SetActive(false);
+        countText.gameObject.SetActive(on);
+        bagText.gameObject.SetActive(on);
+        ring.gameObject.SetActive(on);
+        sayText.gameObject.SetActive(!on);
     }
 
     public void SetBagCount(int n)
@@ -120,6 +140,7 @@ public class OrderBubble : MonoBehaviour
         hurryText = MakeText("Hurry", new Vector3(0f, radius + 0.08f, -0.005f), 0.016f);
         hurryText.text = "빨리요!";
         hurryText.color = urgentColor;
+        sayText = MakeText("Say", new Vector3(0f, 0f, -0.005f), 0.022f);
 
         sweat = MakeIcon("Sweat", sweatIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));
         exclamation = MakeIcon("Exclamation", exclamationIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));
