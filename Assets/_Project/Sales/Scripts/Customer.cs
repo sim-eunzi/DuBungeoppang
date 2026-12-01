@@ -8,6 +8,7 @@ public class Customer : MonoBehaviour
     public bool isLeft;       // 두 자리에 동시에 오면 왼쪽 먼저 주문을 받는다
     public Transform model;   // 손님 모습. 자리의 자식
     public Transform bagSpot; // 이 손님의 봉투 자리(Spot_Bag_L/R)
+    public BagBox bag;
     public OrderBubble bubble; // 머리 위 말풍선
     public float arriveDelay = 3f;  // 자리가 빈 뒤 다음 손님까지(장사 시작 때도 3초 뒤)
     public float popSeconds = 0.3f; // 크기 0→1
@@ -115,6 +116,7 @@ public class Customer : MonoBehaviour
         urgency = 0;
         model.localScale = Vector3.zero;
         model.gameObject.SetActive(true);
+        bag.Clear();
         bubble.Show(order);
         if (arriveVoices.Length > 0) voice.PlayOneShot(arriveVoices[arrivals++ % arriveVoices.Length]);
     }
@@ -129,6 +131,7 @@ public class Customer : MonoBehaviour
         model.localPosition = modelPosition;
         model.gameObject.SetActive(false);
         bubble.Hide();
+        bag.Clear();
         tapping.Stop();
     }
 
