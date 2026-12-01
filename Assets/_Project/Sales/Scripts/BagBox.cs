@@ -16,7 +16,9 @@ public class BagBox : MonoBehaviour
     public int Count { get; private set; }
     public int PerfectCount { get; private set; }
     public int RawCount { get; private set; }
-    public bool IsOpen => customer.IsPresent && !customer.IsLeaving && Count < customer.Order;
+    public bool IsOpen => Selling && customer.IsPresent && !customer.IsLeaving && Count < customer.Order;
+    // 장사가 끝나면(Result) 덜 찬 봉투는 그대로 0원
+    static bool Selling => Shop.Phase == ShopPhase.Business || Shop.Phase == ShopPhase.Tutorial;
 
     BoxCollider box;
     AudioSource sound;

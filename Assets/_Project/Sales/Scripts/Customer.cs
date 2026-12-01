@@ -170,6 +170,12 @@ public class Customer : MonoBehaviour
         else if (urgency == 2) tapping.UnPause();
     }
 
+    // 장사 끝: 그 자리에 멈춘다(기다림이 줄지 않아 놓친 손님이 아님). 사라지는 것은 SalesManager가 정한다
+    public void Freeze()
+    {
+        tapping.Stop();
+    }
+
     // 연습 손님 60초 끝: 0원으로 조용히 떠남(놓친 손님 아님)
     public void LeaveWithoutBuying(string text)
     {
