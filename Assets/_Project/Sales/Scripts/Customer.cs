@@ -7,4 +7,52 @@ public class Customer : MonoBehaviour
     public bool isLeft;       // 두 자리에 동시에 오면 왼쪽 먼저 주문을 받는다
     public Transform model;   // 손님 모습. 자리의 자식
     public Transform bagSpot; // 이 손님의 봉투 자리(Spot_Bag_L/R)
+    public float arriveDelay = 3f;  // 자리가 빈 뒤 다음 손님까지(장사 시작 때도 3초 뒤)
+    public float popSeconds = 0.3f; // 크기 0→1
+
+    public bool IsPresent { get; private set; }
+
+    Vector3 modelScale;
+    float emptyFor;
+    float popFor;
+
+    void Awake()
+    {
+        modelScale = model.localScale;
+        Hide();
+    }
+
+    void Update()
+    {
+        if (Shop.Phase != ShopPhase.Business) return;
+
+        if (!IsPresent)
+        {
+            emptyFor += Time.deltaTime;
+            if (emptyFor >= arriveDelay) Arrive();
+            return;
+        }
+
+        if (popFor < popSeconds)
+        {
+            popFor += Time.deltaTime;
+            model.localScale = modelScale * Mathf.Clamp01(popFor / popSeconds);
+        }
+    }
+
+    void Arrive()
+    {
+        IsPresent = true;
+        popFor = 0f;
+        model.localScale = Vector3.zero;
+        model.gameObject.SetActive(true);
+    }
+
+    // 떠난 뒤 부른다. 자리가 비고 arriveDelay 뒤 다음 손님이 온다.
+    public void Hide()
+    {
+        IsPresent = false;
+        emptyFor = 0f;
+        model.gameObject.SetActive(false);
+    }
 }
