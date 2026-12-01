@@ -36,6 +36,8 @@ public class Customer : MonoBehaviour
     public bool IsPresent { get; private set; } // 떠나는 동안에도 true(자리는 사라진 뒤에 빈다)
     public bool IsLeaving { get; private set; }
     public int Order { get; private set; } // 붕어빵 몇 마리
+    public bool IsPractice { get; private set; } // 연습 손님: 재촉 없음
+    public bool Paid { get; private set; }
     public float WaitLeft { get; private set; }
     public bool ReadyToArrive => !IsPresent && emptyFor >= arriveDelay;
 
@@ -70,7 +72,7 @@ public class Customer : MonoBehaviour
 
     void Update()
     {
-        if (Shop.Phase != ShopPhase.Business) return;
+        if (!IsOpen) return;
 
         // 기다림이 끝나면 SalesManager가 주문과 함께 Arrive를 부른다
         // 지은 이벤트 중에는 다음 손님 3초와 기다림 30초가 멈춘다(담기·결제는 됨)
@@ -88,7 +90,7 @@ public class Customer : MonoBehaviour
             model.localScale = modelScale * Mathf.Clamp01(popFor / popSeconds);
         }
 
-        if (paused) return;
+        if (paused || IsPractice) return;
 
         WaitLeft = Mathf.Max(0f, WaitLeft - Time.deltaTime);
         bubble.SetTimeLeft(WaitLeft / waitSeconds);
@@ -104,15 +106,19 @@ public class Customer : MonoBehaviour
     }
 
     // 봉투가 차는 프레임에 결제한다. BagBox의 트리거(물리)는 Update보다 먼저 돈다
+    // 연습(연습 손님)과 장사 중에만 손님이 돈다
+    static bool IsOpen => Shop.Phase == ShopPhase.Business || Shop.Phase == ShopPhase.Tutorial;
+
     void LateUpdate()
     {
-        if (Shop.Phase != ShopPhase.Business) return;
+        if (!IsOpen) return;
         if (IsPresent && !IsLeaving && Order > 0 && bag.Count >= Order) Pay();
     }
 
     // 결제: 완벽 수 × P + 덜 익음 수 × 0.4P (P = Shop.PerfectPrice, 만 원)
     void Pay()
     {
+        Paid = true;
         int p = Shop.PerfectPrice;
         int amount = bag.PerfectCount * p + Mathf.RoundToInt(bag.RawCount * rawRate * p);
         Shop.AddMoney(amount, bubble.transform.position);
@@ -162,6 +168,19 @@ public class Customer : MonoBehaviour
         else if (urgency == 2) tapping.UnPause();
     }
 
+    // 연습 손님 60초 끝: 0원으로 조용히 떠남(놓친 손님 아님)
+    public void LeaveWithoutBuying(string text)
+    {
+        bubble.Say(text, bubble.textColor);
+        StartCoroutine(Leave());
+    }
+
+    // 장사가 시작될 때 빈 자리는 그때부터 arriveDelay를 다시 센다
+    public void RestartArriveDelay()
+    {
+        if (!IsPresent) emptyFor = 0f;
+    }
+
     // 30초 끝: 0원, 봉투 속 붕어빵은 버림(다음 손님 때 봉투가 비어 시작), 놓친 손님 +1, 콤보는 그대로
     void TimeUp()
     {
@@ -189,9 +208,11 @@ public class Customer : MonoBehaviour
         Hide();
     }
 
-    public void Arrive(int order)
+    public void Arrive(int order, bool practice = false)
     {
         Order = order;
+        IsPractice = practice;
+        Paid = false;
         IsPresent = true;
         IsLeaving = false;
         popFor = 0f;
@@ -202,6 +223,7 @@ public class Customer : MonoBehaviour
         model.gameObject.SetActive(true);
         bag.Clear();
         bubble.Show(order);
+        if (practice) bubble.Headline("사장님, " + order + "개요!");
         if (arriveVoices.Length > 0) voice.PlayOneShot(arriveVoices[arrivals++ % arriveVoices.Length]);
     }
 

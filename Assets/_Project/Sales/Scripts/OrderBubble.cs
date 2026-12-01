@@ -149,7 +149,17 @@ public class OrderBubble : MonoBehaviour
         ring.endColor = c;
         sweat.gameObject.SetActive(!paused && level == 1);
         exclamation.gameObject.SetActive(!paused && level == 2);
+        hurryText.text = "빨리요!";
+        hurryText.color = urgentColor;
         hurryText.gameObject.SetActive(!paused && level == 2);
+    }
+
+    // 원 위의 한 줄(연습 손님 "사장님, 2개요!"). 재촉이 바뀌면 사라진다
+    public void Headline(string text)
+    {
+        hurryText.text = text;
+        hurryText.color = Color.white; // 원 밖(밤하늘)이라 흰 글자(p28)
+        hurryText.gameObject.SetActive(true);
     }
 
     // 지은 이벤트 중: 주문 그림·링·재촉 표시를 숨기고 "…". 봉투 숫자는 두어서 담기·결제가 보인다
