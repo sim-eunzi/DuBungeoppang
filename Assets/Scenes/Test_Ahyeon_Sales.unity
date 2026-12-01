@@ -1349,6 +1349,7 @@ MonoBehaviour:
   model: {fileID: 672850581}
   bagSpot: {fileID: 799353616}
   bag: {fileID: 561989933}
+  bagModel: {fileID: 677849836}
   bubble: {fileID: 1318719293}
   arriveDelay: 3
   popSeconds: 0.3
@@ -1371,6 +1372,8 @@ MonoBehaviour:
   sadColor: {r: 0.2, g: 0.25, b: 0.45, a: 1}
   rawRate: 0.4
   payShowSeconds: 1
+  bagSeconds: 0.5
+  bagHandHeight: 1
   leaveSeconds: 1
   leaveDistance: 1
   angryColor: {r: 0.85, g: 0.15, b: 0.1, a: 1}
@@ -17728,6 +17731,7 @@ MonoBehaviour:
   model: {fileID: 342936417}
   bagSpot: {fileID: 1315930162}
   bag: {fileID: 259515463}
+  bagModel: {fileID: 233297309}
   bubble: {fileID: 1256460102}
   arriveDelay: 3
   popSeconds: 0.3
@@ -17750,6 +17754,8 @@ MonoBehaviour:
   sadColor: {r: 0.2, g: 0.25, b: 0.45, a: 1}
   rawRate: 0.4
   payShowSeconds: 1
+  bagSeconds: 0.5
+  bagHandHeight: 1
   leaveSeconds: 1
   leaveDistance: 1
   angryColor: {r: 0.85, g: 0.15, b: 0.1, a: 1}

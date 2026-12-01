@@ -9,6 +9,7 @@ public class Customer : MonoBehaviour
     public Transform model;   // 손님 모습. 자리의 자식
     public Transform bagSpot; // 이 손님의 봉투 자리(Spot_Bag_L/R)
     public BagBox bag;
+    public Transform bagModel; // 매대 위 봉투 모양(PaperBag_L/R). 결제 뒤 손님에게 건너간다
     public OrderBubble bubble; // 머리 위 말풍선
     public float arriveDelay = 3f;  // 자리가 빈 뒤 다음 손님까지(장사 시작 때도 3초 뒤)
     public float popSeconds = 0.3f; // 크기 0→1
@@ -25,6 +26,9 @@ public class Customer : MonoBehaviour
     public Color sadColor = new Color(0.2f, 0.25f, 0.45f);
     public float rawRate = 0.4f;     // 덜 익음 값 = 0.4P
     public float payShowSeconds = 1f; // "+금액"을 보여 준 뒤 떠남
+    public float bagSeconds = 0.5f;   // 봉투가 손님 쪽으로 건너가는 시간
+    public float bagHandHeight = 1f;  // 손님 발에서 봉투를 받는 높이(m). 매대(1.0m) 위로 건너가게
+    public float bagHandForward = 0.2f; // 손님 앞(매대 쪽)으로 내민 손. 몸에 가려지지 않게
     public float leaveSeconds = 1f;  // 뒤로 1m 미끄러지며 사라짐
     public float leaveDistance = 1f;
     public Color angryColor = new Color(0.85f, 0.15f, 0.1f);
@@ -37,6 +41,10 @@ public class Customer : MonoBehaviour
 
     Vector3 modelScale;
     Vector3 modelPosition;
+    Transform bagParent;
+    Vector3 bagPosition;
+    Quaternion bagRotation;
+    Vector3 bagScale;
     float emptyFor;
     float popFor;
     int urgency;
@@ -49,6 +57,10 @@ public class Customer : MonoBehaviour
     {
         modelScale = model.localScale;
         modelPosition = model.localPosition;
+        bagParent = bagModel.parent;
+        bagPosition = bagModel.localPosition;
+        bagRotation = bagModel.localRotation;
+        bagScale = bagModel.localScale;
         voice = MakeSource(false);
         tapping = MakeSource(true);
         tapping.clip = footTapping;
@@ -115,14 +127,25 @@ public class Customer : MonoBehaviour
             bubble.React(false, "덜 익었네…", sadColor);
             voice.PlayOneShot(coin);
         }
-        StartCoroutine(LeaveAfter(payShowSeconds));
+        StartCoroutine(PaidLeave());
     }
 
-    IEnumerator LeaveAfter(float seconds)
+    // 결제 뒤: 봉투가 0.5초 동안 손님에게 건너가고, "+금액"·반응을 다 보여 준 뒤(1초) 봉투를 든 채 떠난다
+    IEnumerator PaidLeave()
     {
         IsLeaving = true;
         tapping.Stop();
-        yield return new WaitForSeconds(seconds);
+        Vector3 toStall = bagSpot.position - model.position;
+        toStall.y = 0f;
+        Vector3 target = model.position + Vector3.up * bagHandHeight + toStall.normalized * bagHandForward;
+        float speed = Vector3.Distance(bagModel.position, target) / bagSeconds;
+        while (bagModel.position != target)
+        {
+            bagModel.position = Vector3.MoveTowards(bagModel.position, target, speed * Time.deltaTime);
+            yield return null;
+        }
+        bagModel.SetParent(model, true);
+        if (payShowSeconds > bagSeconds) yield return new WaitForSeconds(payShowSeconds - bagSeconds);
         yield return Leave();
     }
 
@@ -177,6 +200,11 @@ public class Customer : MonoBehaviour
         emptyFor = 0f;
         model.localPosition = modelPosition;
         model.gameObject.SetActive(false);
+        // 건네준 봉투는 다음 손님을 위해 매대로 돌아온다
+        bagModel.SetParent(bagParent, false);
+        bagModel.localPosition = bagPosition;
+        bagModel.localRotation = bagRotation;
+        bagModel.localScale = bagScale;
         bubble.Hide();
         bag.Clear();
         tapping.Stop();
