@@ -6,7 +6,7 @@
 
 ## 한눈에 보기
 
-- 지금 단계: **프롤로그(F5) 글자 화면 버전 끝** (`feature/prologue`, 아직 `main`에 합치기 전). 손으로 리모컨 누르기·헤드셋 확인 남음
+- 지금 단계: **굽기(F1) `main`에 합침(PR #1)**, **프롤로그(F5) PR #2 리뷰 대기**. 손으로 직접 조작·헤드셋 확인 남음
 - 다음 마감: **12/6(일) 1차** — 각자 `INT_` 프리팹 + 단톡 "OO 올림"
 - P0 전체 진행률: **30 / 67 (45%)**
 - 분담: 확정된 것은 **은지 = 공통 준비 + 굽기 + 프롤로그**, **아현 = 판매**, 나머지(지은·전화·엔딩·타이머)는 미정. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
@@ -29,10 +29,10 @@
 |---|---|---|---|---|---|---|
 | S | 공통 준비 | 은지 | `main` | ✅ | 12 / 12 | [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽](Docs/Screenshots/S-05_Stall_CustomerSide.png), [XR Play](Docs/Screenshots/S-09_XR_Play.png) |
 | F2 | 판매 | 아현 | `feature/sales` | ⬜ | 0 / 16 | |
-| F1 | 굽기 | 은지 | `feature/baking` | ✅ 큐브 | 10 / 10 | [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) |
+| F1 | 굽기 | 은지 | `main`에 합침 ([PR #1](https://github.com/sim-eunzi/DuBungeoppang/pull/1)) | ✅ 팀 모델(주전자·주걱·붕어빵) | 10 / 10 | [굽기 과정 GIF](Docs/Screenshots/F1_Baking_v2.gif), [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) |
 | F3 | 지은 지나가기·숨기 | 미정 | `feature/jieun` | ⬜ | 0 / 8 | |
 | F4 | 지은 전화 | 미정 | `feature/jieun` | ⬜ | 0 / 6 | |
-| F5 | 시작 안내·프롤로그 | 은지 | `feature/prologue` | ✅ 글자 화면 | 8 / 8 | [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
+| F5 | 시작 안내·프롤로그 | 은지 | `feature/prologue` ([PR #2](https://github.com/sim-eunzi/DuBungeoppang/pull/2)) | ✅ 글자 화면 | 8 / 8 | [프롤로그 GIF](Docs/Screenshots/F5_Prologue.gif), [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
 | F6 | 결과와 엔딩 3개 | 미정 | `feature/ending-hud` | ⬜ | 0 / 5 | |
 | F7 | 타이머·동전 카운터 | 미정 | `feature/ending-hud` | ⬜ | 0 / 2 | |
 | F14~F17 | 통합 이후 (12/7~8) | 두원·진혁·전원 | `main` | ⬜ | 0 / 4 | |
@@ -100,11 +100,13 @@
 | 12/1 | 은지 | 굽기(F1-01~10) 큐브 버전: 틀 2개·다이얼·주전자·주걱·뒤집기 3상태·쟁반/쓰레기통·콤보·연습 8초 멈춤, `INT_Baking`. Play에서 코드로 확인, 콘솔 에러 0 (`feature/baking` 4bba685) | 시뮬레이터 손 조작, 소리·진동, 헤드셋은 아직 확인 안 함 |
 | 12/1 | 아현 | 판매(F2) 담당을 아현으로 정함(은지와 합의), Unity MCP 연결 | 테스트 씬 `Test_Ahyeon_Sales` |
 | 12/1 | 은지 | 시작 안내·프롤로그(F5-01~08) 글자 화면 버전: 대기 화면 → 키 측정 → 조작 그림 → 거실 4단계(TV·잔고·뉴스·결심, 4초 안내 빛·8초 자동) → 페이드 중 포장마차로, `Phase = Tutorial`, `INT_Prologue`. Play에서 전체 흐름 확인, 콘솔 에러 0 (`feature/prologue` 7901d6e) | 손으로 리모컨 트리거, 키 범위 밖 다시 재기, 헤드셋은 확인 안 함 |
+| 12/1 | 은지 | 굽기 주전자·팥 주걱·붕어빵을 팀 모델로 교체, 굽기 과정 GIF(`F1_Baking.gif`, `F1_Baking_v2.gif`), PR #1로 `main`에 합침 | 틀은 아직 2구 큐브(닫힌 틀 모델 요청 중) |
+| 12/1 | 은지 | 프롤로그 처음부터 끝까지 GIF(`F5_Prologue.gif`), `feature/prologue` push, PR #2 열기 | 합치기 전 손으로 확인 |
 
 ## 다음 할 일
 
 1. (은지) `Test_Eunji_Prologue`를 Play해서 손으로 확인: 마우스 왼쪽(트리거)으로 시작, T/Y로 손 고르고 G로 리모컨·폰 잡기, Enter 단계 넘기기, P 거실 건너뛰기
-2. (은지) 확인되면 `feature/prologue` push → PR → `main`에 합치기
+2. (은지) 확인되면 [PR #2](https://github.com/sim-eunzi/DuBungeoppang/pull/2) 합치기
 3. (은지, `main`) `Base_Stall` XR Origin의 Tracking Origin Mode를 Floor로 (헤드셋 키 측정용)
 4. (아현) `feature/sales` → 판매(F2): F2-01 손님 자리부터
 5. (팀) 지은·전화·엔딩·타이머 담당 정하기, 헤드셋으로 굽기·프롤로그 확인
