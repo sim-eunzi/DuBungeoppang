@@ -51,16 +51,16 @@ DuBungeoppang/
 │  │  ├─ Asset_Sources.md
 │  │  └─ Bungeoppang_RealReference.md
 │  ├─ _Project/               우리가 만드는 것 (기능마다 폴더, 각 폴더에 Scripts/ · Prefabs/)
-│  │  ├─ Shared/              Shop.cs, Fish.cs, Mold.cs — 같이 쓰는 값 (main에서만 고침, 은지)
-│  │  ├─ Sales/               판매: Customer, BagBox, INT_Sales (은지 · feature/sales)
+│  │  ├─ Shared/              Shop.cs, Fish.cs, Mold.cs — 같이 쓰는 값 (main에서만 고침, 공통 준비 담당 은지)
+│  │  ├─ Sales/               판매: Customer, BagBox, INT_Sales (미정 · feature/sales)
 │  │  ├─ Baking/              굽기: MoldStation, Kettle, Dial, INT_Baking (은지 · feature/baking)
-│  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (아현 · feature/jieun)
-│  │  ├─ Prologue/            시작 안내·프롤로그: INT_Prologue (아현 · feature/prologue)
-│  │  └─ EndingHUD/           결과·엔딩·타이머: INT_Ending, INT_HUD (아현 · feature/ending-hud)
+│  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (미정 · feature/jieun)
+│  │  ├─ Prologue/            시작 안내·프롤로그: INT_Prologue (미정 · feature/prologue)
+│  │  └─ EndingHUD/           결과·엔딩·타이머: INT_Ending, INT_HUD (미정 · feature/ending-hud)
 │  ├─ Scenes/
 │  │  ├─ Test_Eunji_Layout.unity   배치·굽는 화면 설계 씬
 │  │  ├─ Base_Stall.unity          공용 기본 씬 (main에서만 고침)
-│  │  └─ Test_Eunji_* / Test_Ahyeon_*  각자 Base_Stall을 복사한 테스트 씬 · Main은 선두원
+│  │  └─ Test_<이름>_<기능>  각자 Base_Stall을 복사한 테스트 씬 · Main은 선두원
 │  └─ Settings/               URP 설정
 ├─ Packages/manifest.json     패키지 목록
 └─ ProjectSettings/
@@ -90,8 +90,8 @@ DuBungeoppang/
 
 | 사람 | 기능 | 브랜치 |
 |---|---|---|
-| 심은지 | 공통 준비, 판매(F2), 굽기(F1) | `main`(공통), `feature/sales`, `feature/baking` |
-| 송아현 | 지은 지나가기(F3)·전화(F4), 프롤로그(F5), 엔딩(F6)·타이머(F7) | `feature/jieun`, `feature/prologue`, `feature/ending-hud` |
+| 심은지 | 공통 준비, 굽기(F1) | `main`(공통), `feature/baking` |
+| 미정 | 판매(F2), 지은 지나가기(F3)·전화(F4), 프롤로그(F5), 엔딩(F6)·타이머(F7) | `feature/sales`, `feature/jieun`, `feature/prologue`, `feature/ending-hud` |
 
 - 공용 파일(`_Project/Shared/`, `Packages/`, `ProjectSettings/`, `Base_Stall`)은 `main`에서만 고친다. 기능 브랜치에서는 자기 폴더와 자기 테스트 씬만.
 - 공용 값이 더 필요하면 작은 브랜치로 `main`에 먼저 합치고, 기능 브랜치에서 `git merge main`.

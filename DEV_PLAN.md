@@ -14,21 +14,23 @@
 
 | 기능 | 담당 | 브랜치 | 폴더 | 테스트 씬 |
 |---|---|---|---|---|
-| S 공통 준비 (S-01~S-11) | 은지 | `main` | `Assets/_Project/Shared/` | `Base_Stall` |
-| F2 판매 | 은지 | `feature/sales` | `Assets/_Project/Sales/` | `Test_Eunji_Sales` |
+| S 공통 준비 (S-01~S-12) | 은지 | `main` | `Assets/_Project/Shared/` | `Base_Stall` |
+| F2 판매 | 미정 | `feature/sales` | `Assets/_Project/Sales/` | `Test_<이름>_Sales` |
 | F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
-| F3 지은 지나가기 + F4 전화 | 아현 | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_Ahyeon_Jieun` |
-| F5 시작 안내·프롤로그 | 아현 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_Ahyeon_Prologue` |
-| F6 결과·엔딩 + F7 타이머·동전 | 아현 | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_Ahyeon_Ending` |
+| F3 지은 지나가기 + F4 전화 | 미정 | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_<이름>_Jieun` |
+| F5 시작 안내·프롤로그 | 미정 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_<이름>_Prologue` |
+| F6 결과·엔딩 + F7 타이머·동전 | 미정 | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_<이름>_Ending` |
 
-나눈 이유: 돈과 붕어빵 값을 쓰는 `Shop`, `Fish`, `Mold`를 은지 혼자 고치면 이 파일들에서 컨플릭트가 나지 않는다. 아현 기능은 이 값을 읽거나 정해진 함수만 부른다.
+확정된 것: 공통 준비와 굽기(F1)는 은지. 나머지는 미정이고, 정해지면 이 표와 각 기능 제목의 담당을 고친다. 담당이 정해지지 않아도 브랜치·폴더 이름은 이대로 쓴다.
+
+공용 파일(`Shop`, `Fish`, `Mold`)은 공통 준비 담당(은지)이 `main`에서만 고친다. 다른 기능은 이 값을 읽거나 정해진 함수만 불러서, 공용 파일에서 컨플릭트가 나지 않게 한다.
 
 ### 컨플릭트를 막는 규칙
 
 1. **공용 파일은 `main`에서만 고친다.** `Assets/_Project/Shared/`(Shop.cs, Fish.cs, Mold.cs), `Packages/`, `ProjectSettings/`(태그·레이어 포함), `Base_Stall.unity`. 기능 브랜치에서는 읽기만 한다.
 2. **브랜치는 S-01~S-12가 `main`에 올라간 뒤에 딴다.** 그 전에 딴 브랜치는 `git merge main`으로 받아 온다.
 3. **각 브랜치는 자기 폴더와 자기 테스트 씬만 만든다/고친다.** 테스트 씬은 `Base_Stall`을 복사해서 만든다. 메인 씬(`Main`)은 선두원만 저장한다.
-4. **공용 값이 더 필요하면** 은지에게 요청하거나 `chore/shared-<내용>` 작은 브랜치 → `main`에 먼저 합친 뒤, 각 기능 브랜치에서 `git merge main`.
+4. **공용 값이 더 필요하면** 공통 준비 담당(은지)에게 요청하거나 `chore/shared-<내용>` 작은 브랜치 → `main`에 먼저 합친 뒤, 각 기능 브랜치에서 `git merge main`.
 5. **작게 자주 합친다.** `INT_` 프리팹 하나가 돌아가면 PR → `main`. 12/6에 한꺼번에 합치지 않는다.
 6. 같은 에셋(머티리얼, 그림)을 두 브랜치에서 각자 새로 만들지 않는다. 둘 다 쓸 것은 `Shared/`에 `main`으로 먼저.
 
@@ -85,7 +87,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [x] S-03 에셋을 `Assets/_Team/`로 복사, 파일 이름 영어로
 - [x] S-04 테스트 씬 `Test_Eunji_Layout`: Living·Stall·Street 계층, `Spot_*` 자리, 모델 배치
 - [x] S-05 굽는 화면 설계: 눈높이 1.6m, 38° 내려다볼 때 틀·다이얼·주전자·주걱·쟁반·봉투·벨·글자판·손님이 한 화면, 모두 60cm 안
-- [ ] S-06 공용 기본 씬으로 정리: `Test_Eunji_Layout`을 `Assets/Scenes/Base_Stall.unity`로 복사, 각자 `Test_Eunji_Sales` / `Test_Ahyeon_*`로 복사해서 작업
+- [ ] S-06 공용 기본 씬으로 정리: `Test_Eunji_Layout`을 `Assets/Scenes/Base_Stall.unity`로 복사, 각자 `Test_<이름>_<기능>`으로 복사해서 작업(은지는 `Test_Eunji_Baking`)
 - [ ] S-07 XR 패키지: XRI 3.1.3, OpenXR 1.16.1, XR Management 4.5.4, Oculus 4.5.4. XRI Samples "Starter Assets", "XR Device Simulator" 임포트 (설치 전 사용자 OK)
 - [ ] S-08 Android 빌드 타깃, Min SDK 32, ARM64, IL2CPP, Input System. XR Plug-in Management: Android → OpenXR(Meta Quest Support, Oculus Touch Controller Profile), Mac/PC → OpenXR(Oculus Touch Controller Profile)
 - [ ] S-09 XR Origin(XRI 기본 프리셋)을 `StandPoint`에 두고 Locomotion(Move, Turn, Teleportation, Climb, Jump) 끄기. 잡기는 Near-Far Interactor. 직접 추가한 Ray Interactor가 있으면 Select/Activate/UI Press 입력이 비어 있지 않은지 확인
@@ -98,7 +100,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F2. 판매 — 은지 · `feature/sales`
+## F2. 판매 — 미정 · `feature/sales`
 
 설계서: p14~16(판매, 손님 규칙, 가격), p23~24(숫자 표)
 완료 기준: 주문 수만큼 봉투에 넣으면 결제, 30초 지나면 손님 떠남.
@@ -120,7 +122,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 - [ ] F2-13 연습 손님(`Phase == Tutorial`): 왼쪽 1곳, 2마리, 재촉 없음. 첫 판매 또는 60초에 `Phase = Business`. 60초면 "다음에 올게요"(0원)
 - [ ] F2-14 `Shop`: Phase가 Result면 `AddMoney` 무시. 장사 120초 끝은 `LateUpdate`에서 확인(같은 프레임 결제가 먼저)
 - [ ] F2-15 장사 끝: 기다리던 손님은 놓친 손님 아님(멈췄다가 결과 카드와 함께 사라짐), 덜 찬 봉투·쟁반·손의 붕어빵은 0원
-- [ ] F2-16 `INT_Sales` 프리팹으로 묶고 단톡 "은지 올림"
+- [ ] F2-16 `INT_Sales` 프리팹으로 묶고 단톡 "OO 올림"
 
 테스트: 인스펙터에서 붕어빵 상태를 Perfect/Raw로 바꿔 두고, G로 잡아 봉투에 넣어 금액(완벽 2 = 1,000만, 덜 익음 2 + 완벽 1 = 900만) 확인. 30초 기다려 떠나는지, `Missed` 증가 확인.
 스크린샷: `F2_Customer_Order.png`(말풍선·링·0/n), `F2_Payment.png`(+금액 글자), `F2_Leave_Angry.png`(빨간 링·흥)
@@ -149,7 +151,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F3. 지은 지나가기·숨기 — 아현 · `feature/jieun`
+## F3. 지은 지나가기·숨기 — 미정 · `feature/jieun`
 
 설계서: p17~19, p25(숫자 표)
 완료 기준: 20cm 숙이면 숨음, 안 숨은 채 1초면 들킴.
@@ -168,7 +170,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F4. 지은 전화 — 아현 · `feature/jieun`
+## F4. 지은 전화 — 미정 · `feature/jieun`
 
 설계서: p19~20, p25~26(숫자 표)
 완료 기준: 귀에 대면 받기, 질문 뒤 탁상 벨 치면 성공.
@@ -184,7 +186,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F5. 시작 안내·프롤로그 — 아현 · `feature/prologue`
+## F5. 시작 안내·프롤로그 — 미정 · `feature/prologue`
 
 설계서: p4~8(프롤로그), p26~27(숫자 표)
 완료 기준: 대기 화면 → TV → 잔고 → 뉴스 → 결심 → 포장마차. 글자 화면으로 먼저.
@@ -203,7 +205,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F6. 결과와 엔딩 3개 — 아현 · `feature/ending-hud`
+## F6. 결과와 엔딩 3개 — 미정 · `feature/ending-hud`
 
 설계서: p3~4(흐름·엔딩), p20(실패 순서)
 완료 기준: 120초 끝 결과 카드 → 엔딩, 들키면 바로 현행범.
@@ -223,7 +225,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F7. 타이머·동전 카운터 — 아현 · `feature/ending-hud`
+## F7. 타이머·동전 카운터 — 미정 · `feature/ending-hud`
 
 - [ ] F7-01 기둥에 고정된 원형 타이머 120초 + "D-" 표시(120초 = 60일)
 - [ ] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신
