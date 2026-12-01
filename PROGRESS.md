@@ -6,7 +6,7 @@
 
 ## 한눈에 보기
 
-- 지금 단계: **프롤로그(F5) 글자 화면 버전 끝** (`feature/prologue`, 아직 `main`에 합치기 전). 손으로 리모컨 누르기·헤드셋 확인 남음
+- 지금 단계: **굽기(F1)·프롤로그(F5) `main`에 합침(PR #1, #2)**. 은지 남은 것: 손으로 직접 조작·헤드셋 확인, `Base_Stall` Tracking Origin을 Floor로. 아현은 판매(F2) 진행 중
 - 다음 마감: **12/6(일) 1차** — 각자 `INT_` 프리팹 + 단톡 "OO 올림"
 - P0 전체 진행률: **31 / 67 (46%)**
 - 분담: 확정된 것은 **은지 = 공통 준비 + 굽기 + 프롤로그**, **아현 = 판매**, 나머지(지은·전화·엔딩·타이머)는 미정. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
@@ -29,10 +29,10 @@
 |---|---|---|---|---|---|---|
 | S | 공통 준비 | 은지 | `main` | ✅ | 12 / 12 | [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽](Docs/Screenshots/S-05_Stall_CustomerSide.png), [XR Play](Docs/Screenshots/S-09_XR_Play.png) |
 | F2 | 판매 | 아현 | `feature/sales` | 🟨 | 1 / 16 | |
-| F1 | 굽기 | 은지 | `feature/baking` | ✅ 큐브 | 10 / 10 | [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) |
+| F1 | 굽기 | 은지 | `main`에 합침 ([PR #1](https://github.com/sim-eunzi/DuBungeoppang/pull/1)) | ✅ 팀 모델(주전자·주걱·붕어빵) | 10 / 10 | [굽기 과정 GIF](Docs/Screenshots/F1_Baking_v2.gif), [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) |
 | F3 | 지은 지나가기·숨기 | 미정 | `feature/jieun` | ⬜ | 0 / 8 | |
 | F4 | 지은 전화 | 미정 | `feature/jieun` | ⬜ | 0 / 6 | |
-| F5 | 시작 안내·프롤로그 | 은지 | `feature/prologue` | ✅ 글자 화면 | 8 / 8 | [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
+| F5 | 시작 안내·프롤로그 | 은지 | `main`에 합침 ([PR #2](https://github.com/sim-eunzi/DuBungeoppang/pull/2)) | ✅ 글자 화면 | 8 / 8 | [프롤로그 GIF](Docs/Screenshots/F5_Prologue.gif), [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
 | F6 | 결과와 엔딩 3개 | 미정 | `feature/ending-hud` | ⬜ | 0 / 5 | |
 | F7 | 타이머·동전 카운터 | 미정 | `feature/ending-hud` | ⬜ | 0 / 2 | |
 | F14~F17 | 통합 이후 (12/7~8) | 두원·진혁·전원 | `main` | ⬜ | 0 / 4 | |
@@ -43,10 +43,10 @@
 
 ### 12/1 주 · 심은지
 
-1. **이번 주에 한 작업**: 프로젝트를 만들고 팀 에셋 1차를 넣었어요. 테스트 씬에 포장마차·거실·거리를 배치하고, 서는 자리에서 붕어빵 굽는 화면을 설계했어요(모든 물건 60cm 안).
-2. **진행률**: 50% (내 작업 22개 중 11개, 공통 준비 11/12)
-3. **작업 화면**: [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽에서 본 포장마차](Docs/Screenshots/S-05_Stall_CustomerSide.png)
-4. **막힌 점·같이 정할 것**: 포장마차 모델이 작아서 늘렸어요(상판 1.00m). 겹쳐서 설계서와 다르게 놓은 자리가 있어요. 저는 공통 준비와 굽기를 맡고, 나머지 담당은 정해야 해요. 기능별 브랜치로 나눠 작업할 예정이에요. 틀 2구 vs 원형 10구 결정이 필요해요(아래 표).
+1. **이번 주에 한 작업**: 프로젝트를 만들고 팀 에셋을 넣은 뒤 공용 씬과 XR 설정을 끝냈어요. 붕어빵 굽기(반죽·팥·다이얼·뒤집기·콤보)와 시작 안내·거실 프롤로그(TV·잔고·뉴스·결심 → 포장마차 이동)를 만들어 `main`에 합쳤어요(PR #1, #2).
+2. **진행률**: 100% (내 작업 30개 중 30개: 공통 준비 12, 굽기 10, 프롤로그 8). 굽기는 팀 모델, 프롤로그는 글자 화면 버전
+3. **작업 화면**: [굽기 과정 GIF](Docs/Screenshots/F1_Baking_v2.gif), [프롤로그 GIF](Docs/Screenshots/F5_Prologue.gif) (사진: [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [잔고](Docs/Screenshots/F5_Balance.png))
+4. **막힌 점·같이 정할 것**: 닫힌 2구 틀 모델이 아직 없어요(진혁 요청 중). 헤드셋에서 키를 제대로 재려면 공용 씬의 XR 높이 기준을 Floor로 바꿔야 해요. 지은·전화·엔딩·타이머 담당을 정해야 해요.
 
 ## 같이 정할 것
 
@@ -100,15 +100,18 @@
 | 12/1 | 은지 | 굽기(F1-01~10) 큐브 버전: 틀 2개·다이얼·주전자·주걱·뒤집기 3상태·쟁반/쓰레기통·콤보·연습 8초 멈춤, `INT_Baking`. Play에서 코드로 확인, 콘솔 에러 0 (`feature/baking` 4bba685) | 시뮬레이터 손 조작, 소리·진동, 헤드셋은 아직 확인 안 함 |
 | 12/1 | 아현 | 판매(F2) 담당을 아현으로 정함(은지와 합의), Unity MCP 연결 | 테스트 씬 `Test_Ahyeon_Sales` |
 | 12/1 | 은지 | 시작 안내·프롤로그(F5-01~08) 글자 화면 버전: 대기 화면 → 키 측정 → 조작 그림 → 거실 4단계(TV·잔고·뉴스·결심, 4초 안내 빛·8초 자동) → 페이드 중 포장마차로, `Phase = Tutorial`, `INT_Prologue`. Play에서 전체 흐름 확인, 콘솔 에러 0 (`feature/prologue` 7901d6e) | 손으로 리모컨 트리거, 키 범위 밖 다시 재기, 헤드셋은 확인 안 함 |
+| 12/1 | 은지 | 굽기 주전자·팥 주걱·붕어빵을 팀 모델로 교체, 굽기 과정 GIF(`F1_Baking.gif`, `F1_Baking_v2.gif`), PR #1로 `main`에 합침 | 틀은 아직 2구 큐브(닫힌 틀 모델 요청 중) |
+| 12/1 | 은지 | 프롤로그 처음부터 끝까지 GIF(`F5_Prologue.gif`), `feature/prologue` push, PR #2 열기 | 합치기 전 손으로 확인 |
+| 12/1 | 은지 | 진행표에 GIF·PR 링크 반영, PR #2(프롤로그) `main`에 합침, README·DEV_PLAN·PROGRESS 최신화 | `feature/prologue` 브랜치는 PR 본문 GIF 때문에 남겨 둠 |
 | 12/1 | 아현 | 판매 테스트 씬 `Test_Ahyeon_Sales`(Base_Stall 복사), F2-01 손님 자리 2곳에 `Customer` 붙임(봉투 자리 연결), 테스트 씬에 `Shop` 놓음 (`feature/sales` 714e26a) | 콘솔 에러 0 |
 
 ## 다음 할 일
 
-1. (은지) `Test_Eunji_Prologue`를 Play해서 손으로 확인: 마우스 왼쪽(트리거)으로 시작, T/Y로 손 고르고 G로 리모컨·폰 잡기, Enter 단계 넘기기, P 거실 건너뛰기
-2. (은지) 확인되면 `feature/prologue` push → PR → `main`에 합치기
-3. (은지, `main`) `Base_Stall` XR Origin의 Tracking Origin Mode를 Floor로 (헤드셋 키 측정용)
-4. (아현) `feature/sales` → 판매(F2): F2-02 손님 등장(3초 뒤, 0.3초 동안 커짐)
-5. (팀) 지은·전화·엔딩·타이머 담당 정하기, 헤드셋으로 굽기·프롤로그 확인
+1. (은지) 시뮬레이터로 손 조작 직접 확인: `Test_Eunji_Baking`(1 연습/2 장사/3 끝, Y 주전자, T 주걱, 초록일 때 틀 75° 돌리기), `Test_Eunji_Prologue`(트리거로 시작, G로 리모컨·폰, Enter 넘기기)
+2. (은지, `main`) `Base_Stall` XR Origin Tracking Origin Mode를 Floor로, 헤드셋으로 굽기·프롤로그 확인
+3. (아현) `feature/sales` → 판매(F2): F2-02 손님 등장(3초 뒤, 0.3초 동안 커짐)
+4. (팀) 지은·전화·엔딩·타이머 담당 정하기, 닫힌 2구 틀 모델 받기(진혁)
+5. 12/6 1차 마감 전 단톡에 "은지 올림" + 개발일지
 
 ## 지난 개발일지
 

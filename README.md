@@ -2,7 +2,8 @@
 
 3조 확장현실디자인 VR 기말 프로젝트. 결혼자금을 날린 두가 지은 몰래 붕어빵을 팔아 120초 안에 3,500만 원을 모으는 메타 퀘스트 게임.
 
-- Unity **6000.0.80f1**, URP, (XR 설정 예정: XRI 3.1.3 + OpenXR)
+- Unity **6000.0.80f1**, URP, XRI 3.1.3 + OpenXR(Meta Quest), 테스트는 XR Device Simulator
+- 지금 상태: 공통 준비·굽기(F1)·프롤로그(F5) `main`에 합침, 판매(F2) 진행 중. 자세한 건 [PROGRESS.md](PROGRESS.md)
 - 체험: 이동 없이 제자리에서 손과 숙이기만. 시작 안내 → 거실 프롤로그 → 연습 손님 → 장사 120초 → 결과·엔딩
 
 ## 문서 안내
@@ -26,7 +27,7 @@
 1. Unity Hub에서 **6000.0.80f1** 설치(Android Build Support 포함 권장).
 2. 저장소 받기: `git clone https://github.com/sim-eunzi/DuBungeoppang.git`
 3. Hub → **Projects → Add** → 받은 폴더 선택 → 열기. 처음엔 패키지를 받느라 몇 분 걸려요.
-4. 씬: `Assets/Scenes/Test_Eunji_Layout.unity` (공용 기본 씬 `Base_Stall`이 생기면 그걸 복사해서 자기 테스트 씬으로)
+4. 씬: 공용 기본 씬 `Assets/Scenes/Base_Stall.unity`(XR 설정 끝남). 새 기능은 이걸 복사해서 `Test_<이름>_<기능>.unity`로 작업. 굽기는 `Test_Eunji_Baking`, 프롤로그는 `Test_Eunji_Prologue`를 Play
 
 ### 받았을 때 패키지 에러가 나면
 
@@ -45,7 +46,7 @@ DuBungeoppang/
 ├─ README.md · PROGRESS.md · DEV_PLAN.md · CLAUDE.md
 ├─ Docs/
 │  ├─ Design/                 팀 기획 문서 (DevSpec, DevGuide, DesignDoc, AssetSources .pdf, PlanningPresentation .pptx)
-│  └─ Screenshots/            작업 스크린샷 (작업ID_보는곳.png, Unity가 임포트하지 않음)
+│  └─ Screenshots/            작업 스크린샷·GIF (작업ID_보는곳.png/.gif, Unity가 임포트하지 않음)
 ├─ .claude/skills/
 │  └─ unity-screenshot/       스크린샷 찍는 Claude 스킬
 ├─ Assets/
@@ -59,13 +60,15 @@ DuBungeoppang/
 │  ├─ _Project/               우리가 만드는 것 (기능마다 폴더, 각 폴더에 Scripts/ · Prefabs/)
 │  │  ├─ Shared/              Shop.cs, Fish.cs, Mold.cs — 같이 쓰는 값 (main에서만 고침, 공통 준비 담당 은지)
 │  │  ├─ Sales/               판매: Customer, BagBox, INT_Sales (아현 · feature/sales)
-│  │  ├─ Baking/              굽기: MoldStation, Kettle, Dial, INT_Baking (은지 · feature/baking)
+│  │  ├─ Baking/              굽기: MoldStation, Kettle, BeanScoop, Dial, ReturnHome, BakingTestPhase, Fish·INT_Baking 프리팹 (은지 · PR #1 합침)
 │  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (미정 · feature/jieun)
-│  │  ├─ Prologue/            시작 안내·프롤로그: INT_Prologue (은지 · feature/prologue)
+│  │  ├─ Prologue/            시작 안내·프롤로그: Prologue, HeightCalibration, ScreenFader, INT_Prologue (은지 · PR #2 합침)
 │  │  └─ EndingHUD/           결과·엔딩·타이머: INT_Ending, INT_HUD (미정 · feature/ending-hud)
 │  ├─ Scenes/
-│  │  ├─ Test_Eunji_Layout.unity   배치·굽는 화면 설계 씬
-│  │  ├─ Base_Stall.unity          공용 기본 씬 (main에서만 고침)
+│  │  ├─ Base_Stall.unity          공용 기본 씬, XR 설정 포함 (main에서만 고침)
+│  │  ├─ Test_Eunji_Layout.unity   배치·굽는 화면 설계 씬 (XR 없음)
+│  │  ├─ Test_Eunji_Baking.unity   굽기 테스트 (키보드 1 연습 / 2 장사 / 3 끝)
+│  │  ├─ Test_Eunji_Prologue.unity 프롤로그 테스트 (Enter 단계 넘기기, P 거실 건너뛰기)
 │  │  └─ Test_<이름>_<기능>  각자 Base_Stall을 복사한 테스트 씬 · Main은 선두원
 │  └─ Settings/               URP 설정
 ├─ Packages/manifest.json     패키지 목록
