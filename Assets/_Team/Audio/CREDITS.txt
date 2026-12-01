@@ -1,0 +1,78 @@
+Audio credits / licenses  (generated 2026-11-30)
+
+All third-party clips are CC0 or CC BY (commercial use OK). CC BY items MUST be credited in the game's credits screen.
+Edits applied to every clip: trimmed, silence removed, loudness-normalized, resampled to 44.1 kHz 16-bit; some pitch-shifted/looped.
+
+Unity notes: loop_* files -> AudioSource.loop = true (they are cut/crossfaded to loop). One-shots/loops are mono (good for 3D spatial);
+ambience and BGM are stereo. BGM is .mp3, mono (Unity imports it; set Load Type = Streaming).
+
+FILE | SOURCE | TITLE | AUTHOR | LICENSE | URL
+----------------------------------------------------------------------------------------------------
+SFX/sfx_countdown_beep.wav | Freesound (via Openverse) | Beep Short | florianreichelt | CC0 1.0 | https://freesound.org/people/florianreichelt/sounds/459992
+Loops/loop_livingroom_ambience.wav | Freesound (via Openverse) | Quiet room tone captured from a small sized kitchen | jmbphilmes | CC0 1.0 | https://freesound.org/people/jmbphilmes/sounds/129443
+SFX/sfx_tv_remote_click.wav | Freesound (via Openverse) | MECHClik_Plastic Button on off remote_SonicAgency.wav | afectos.de.sonido | CC0 1.0 | https://freesound.org/people/afectos.de.sonido/sounds/615059
+SFX/sfx_tv_news_sting.wav | Freesound (via Openverse) | jingle breaking news radio.wav | Thejack288 | CC0 1.0 | https://freesound.org/people/Thejack288/sounds/156060
+Loops/loop_phone_vibrate.wav | Freesound (via Openverse) | cell phone vibrate glass_loopable.wav | mobaudio | CC0 1.0 | https://freesound.org/people/mobaudio/sounds/384487
+SFX/sfx_message_notify.wav | Freesound (via Openverse) | Notification Sound | yfjesse | CC0 1.0 | https://freesound.org/people/yfjesse/sounds/235911
+SFX/sfx_customer_blip_01.wav | Freesound (via Openverse) | Hm Mouse Squirrel Cartoon | dersuperanton | CC BY 4.0 | https://freesound.org/people/dersuperanton/sounds/436158
+SFX/sfx_customer_blip_02.wav | Freesound (via Openverse) | Hm Mouse Squirrel Cartoon | dersuperanton | CC BY 4.0 | https://freesound.org/people/dersuperanton/sounds/436158
+SFX/sfx_customer_blip_03.wav | Freesound (via Openverse) | E-oh.wav | davidou | CC0 1.0 | https://freesound.org/people/davidou/sounds/88460
+SFX/sfx_business_start_jingle.wav | Freesound (via Openverse) | 8-bit Level Start Tune.wav | EVRetro | CC0 1.0 | https://freesound.org/people/EVRetro/sounds/583627
+Loops/loop_batter_pour.wav | Freesound (via Openverse) | Pour liquid - bottle - close - gloup - bubbles - alcohol.wav | ValentinPetiteau | CC0 1.0 | https://freesound.org/people/ValentinPetiteau/sounds/610390
+SFX/sfx_redbean_plop.wav | Freesound (via Openverse) | Plop Effect | marokki | CC0 1.0 | https://freesound.org/people/marokki/sounds/569679
+SFX/sfx_mold_lid_shut.wav | Freesound (via Openverse) | Metal Lid Close | LordForklift | CC0 1.0 | https://freesound.org/people/LordForklift/sounds/448392
+Loops/loop_sizzle_small.wav | Freesound (via Openverse) | Frying food | katfolker | CC0 1.0 | https://freesound.org/people/katfolker/sounds/426870
+Loops/loop_sizzle_loud.wav | Freesound (via Openverse) | Frying Bacon | Urkki69 | CC0 1.0 | https://freesound.org/people/Urkki69/sounds/633804
+SFX/sfx_perfect_window_ding.wav | Freesound (via Openverse) | Ding 1 | greenvwbeetle | CC0 1.0 | https://freesound.org/people/greenvwbeetle/sounds/241288
+SFX/sfx_burn_hiss.wav | Freesound (via Openverse) | Steam/hiss | wubitog | CC0 1.0 | https://freesound.org/people/wubitog/sounds/234782
+SFX/sfx_flip_clank.wav | Freesound (via Openverse) | Metal Clank 4 | JustInvoke | CC BY 4.0 | https://freesound.org/people/JustInvoke/sounds/446128
+SFX/sfx_perfect_1.wav | Freesound (via Openverse) | Toy Piano Key (G#) | Sirkoto51 | CC0 1.0 | https://freesound.org/people/Sirkoto51/sounds/363161
+SFX/sfx_perfect_2.wav | Freesound (via Openverse) | Toy Piano Key (G#) | Sirkoto51 | CC0 1.0 | https://freesound.org/people/Sirkoto51/sounds/363161
+SFX/sfx_perfect_3.wav | Freesound (via Openverse) | Toy Piano Key (G#) | Sirkoto51 | CC0 1.0 | https://freesound.org/people/Sirkoto51/sounds/363161
+SFX/sfx_perfect_4.wav | Freesound (via Openverse) | Toy Piano Key (G#) | Sirkoto51 | CC0 1.0 | https://freesound.org/people/Sirkoto51/sounds/363161
+SFX/sfx_perfect_5.wav | Freesound (via Openverse) | Toy Piano Key (G#) | Sirkoto51 | CC0 1.0 | https://freesound.org/people/Sirkoto51/sounds/363161
+SFX/sfx_fail.wav | Freesound (via Openverse) | fail down | jugraf | CC0 1.0 | https://freesound.org/people/jugraf/sounds/370209
+SFX/sfx_coin_single.wav | Freesound (via Openverse) | Coin GET! | plasterbrain | CC0 1.0 | https://freesound.org/people/plasterbrain/sounds/242857
+SFX/sfx_coin_payout.wav | Freesound (via Openverse) | Rain of coins | Sadiquecat | CC0 1.0 | https://freesound.org/people/Sadiquecat/sounds/728429
+SFX/sfx_crowd_cheer.wav | Freesound (via Openverse) | Crowd Cheering | SoundBiterSFX | CC0 1.0 | https://freesound.org/people/SoundBiterSFX/sounds/730908
+SFX/sfx_tray_plop.wav | Freesound (via Openverse) | Placing tray on the table | MilanKovanda | CC0 1.0 | https://freesound.org/people/MilanKovanda/sounds/377051
+SFX/sfx_trash_drop.wav | Freesound (via Openverse) | Umbrella Hit in Trash Can | evanmack01 | CC0 1.0 | https://freesound.org/people/evanmack01/sounds/216419
+Loops/loop_foot_tapping.wav | Freesound (via Openverse) | Foottap_Fast.wav | jaredpass24 | CC0 1.0 | https://freesound.org/people/jaredpass24/sounds/235239
+SFX/sfx_paper_bag_rustle.wav | Freesound (via Openverse) | Paper bag | srar9800 | CC0 1.0 | https://freesound.org/people/srar9800/sounds/241034
+SFX/sfx_customer_pout_01.wav | Higgsfield AI (Mirelo Text-to-Audio), generated for this project | - | AI-generated | project-owned output (Higgsfield ToS) | -
+SFX/sfx_customer_pout_02.wav | Higgsfield AI (Mirelo Text-to-Audio), generated for this project | - | AI-generated | project-owned output (Higgsfield ToS) | -
+SFX/sfx_customer_pout_03.wav | Freesound (via Openverse) | complain1 | Alivvie | CC0 1.0 | https://freesound.org/people/Alivvie/sounds/323190
+Loops/loop_clock_tick.wav | Freesound (via Openverse) | Kitchen wall clock ticking | giddster | CC0 1.0 | https://freesound.org/people/giddster/sounds/414470
+SFX/sfx_stamp_thump.wav | Freesound (via Openverse) | es-stamp.wav | eddies2000 | CC0 1.0 | https://freesound.org/people/eddies2000/sounds/448474
+Loops/loop_heels_footsteps.wav | Freesound (via Openverse) | Walking in High Heels | NachtmahrTV | CC0 1.0 | https://freesound.org/people/NachtmahrTV/sounds/571801
+SFX/sfx_warning_alarm.wav | Freesound (via Openverse) | Beep warning | SamsterBirdies | CC0 1.0 | https://freesound.org/people/SamsterBirdies/sounds/467882
+Loops/loop_heartbeat.wav | Freesound (via Openverse) | heartbeat-120bpm.wav | loudernoises | CC0 1.0 | https://freesound.org/people/loudernoises/sounds/332806
+SFX/sfx_relieved_sigh.wav | Freesound (via Openverse) | relieved sigh.wav | Reitanna | CC0 1.0 | https://freesound.org/people/Reitanna/sounds/242909
+SFX/sfx_heart_shatter.wav | Freesound (via Openverse) | Glass Break 1.wav | mccormick_iain | CC0 1.0 | https://freesound.org/people/mccormick_iain/sounds/371094
+Loops/loop_phone_ringtone.wav | synthesized from scratch (python, sine tones) | - | this team | own work | -
+SFX/sfx_sms_alert.wav | Freesound (via Openverse) | Notification 01 | rhodesmas | CC BY 4.0 | https://freesound.org/people/rhodesmas/sounds/342749
+SFX/sfx_desk_bell.wav | Freesound (via Openverse) | service bell ring | AlaskaRobotics | CC0 1.0 | https://freesound.org/people/AlaskaRobotics/sounds/221515
+SFX/sfx_success_jingle.wav | Freesound (via Openverse) | success 1 | Leszek_Szary | CC0 1.0 | https://freesound.org/people/Leszek_Szary/sounds/171671
+SFX/sfx_business_end_bell.wav | Freesound (via Openverse) | Bell ringing once.wav | Fenodyrie | CC0 1.0 | https://freesound.org/people/Fenodyrie/sounds/583949
+BGM/bgm_ending_bittersweet.mp3 | Freesound (via Openverse) | acoustic guitar chords simple sad | Garuda1982 | CC BY 4.0 | https://freesound.org/people/Garuda1982/sounds/547451
+Voice_Temp/voice_temp_jieun_01.wav | Higgsfield AI (Qwen Audio TTS, female voice 'Hana'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+Voice_Temp/voice_temp_jieun_02.wav | Higgsfield AI (Qwen Audio TTS, female voice 'Hana'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+Voice_Temp/voice_temp_jieun_03.wav | Higgsfield AI (Qwen Audio TTS, female voice 'Hana'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+Voice_Temp/voice_temp_jieun_04.wav | Higgsfield AI (Qwen Audio TTS, female voice 'Hana'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+Voice_Temp/voice_temp_jieun_05.wav | Higgsfield AI (Qwen Audio TTS, female voice 'Hana'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+Voice_Temp/voice_temp_jieun_06.wav | Higgsfield AI (Qwen Audio TTS, female voice 'Hana'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+Voice_Temp/voice_temp_du_01.wav | Higgsfield AI (Qwen Audio TTS, male voice 'Leo'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+Voice_Temp/voice_temp_du_02.wav | Higgsfield AI (Qwen Audio TTS, male voice 'Leo'), TEMP placeholder | - | AI-generated | project-owned output (Higgsfield ToS) | -
+
+Required CC BY attributions (paste into in-game credits):
+"Hm Mouse Squirrel Cartoon" by dersuperanton (https://freesound.org/s/436158/) is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Edited (trimmed, pitch-shifted).
+"Metal Clank 4" by JustInvoke (https://freesound.org/s/446128/) is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+"Notification 01" by rhodesmas (https://freesound.org/s/342749/) is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/.
+"acoustic guitar chords simple sad" by Garuda1982 (https://freesound.org/s/547451/) is licensed under CC BY 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by/4.0/. Edited (fades, loudness).
+
+Licenses re-checked on the live Freesound pages 2026-11-30. Two earlier picks (NicholasJudy567 desk bell, guitarman213 BGM) were deleted from Freesound, so they were replaced.
+
+Added 2026-11-30 (2nd batch), all CC0 1.0:
+"Chiang Mai - Sunday Night Market Sounds" by IN-NO-V8 (https://freesound.org/people/IN-NO-V8/sounds/681857) -> Loops/loop_street_nightmarket.wav (0-60 s, loudness -30 LUFS)
+"Blue Sky.mp3" by Sergmusic (https://freesound.org/people/Sergmusic/sounds/639933) -> BGM/bgm_business_bluesky.mp3 (loudness -20 LUFS)
+"Stepper - Piano Music with drums and a cow" by supervanz (https://freesound.org/people/supervanz/sounds/434164) -> BGM/bgm_business_stepper.mp3 (loudness -20 LUFS)

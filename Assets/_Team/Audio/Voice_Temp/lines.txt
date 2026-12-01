@@ -1,0 +1,9 @@
+TEMP placeholder voice lines (AI TTS, Higgsfield Qwen Audio TTS). Replace with teammates' recordings, same file names.
+voice_temp_jieun_01.wav	지은	자기 어디야?
+voice_temp_jieun_02.wav	지은	근데 지글지글 무슨 소리야?
+voice_temp_jieun_03.wav	지은	고생해♥ 일찍 와.
+voice_temp_jieun_04.wav	지은	여보세요? 자기야?
+voice_temp_jieun_05.wav	지은	…자기?
+voice_temp_jieun_06.wav	지은	어…?
+voice_temp_du_01.wav	두	응, 회사. 오늘도 야근이야.
+voice_temp_du_02.wav	두	아, 탕비실 전자레인지야.

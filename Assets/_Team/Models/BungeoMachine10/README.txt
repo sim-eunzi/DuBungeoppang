@@ -1,0 +1,5 @@
+BungeoMachine10 - made from real Korean bungeoppang stall photos (see 붕어빵집_실물기준.md): Codex concept image (Art/Concept/) -> Hunyuan3D v3 image-to-3D LowPoly (Higgsfield), iron recolored to real near-black. Team-made asset. License: team-owned (generated through a paid Higgsfield account).
+- BungeoMachine10.obj + .mtl + PNG imports with no extra package; BungeoMachine10.glb needs glTFast (com.unity.cloud.gltfast).
+- Scale: about 0.36 (diameter 61 cm, plate about 18 cm thick plus the valve pipes) for real size.
+- Triangles: 14501. Single mesh, single material, no rig, no separate moving parts.
+- Real street machine: round LPG turntable with 10 one-fish clamshell molds arranged like clock numbers (9 closed, 1 opened with batter), flat center hub (the kettle rests here), flame glow in the gaps, two red-lever valves and an orange hose on the vendor side. Because it is one mesh, the plate does not spin and the molds do not open; for gameplay put a separate BungeoMold (or cube) over each of the 10 seats and spin a parent object in 36-degree steps.
