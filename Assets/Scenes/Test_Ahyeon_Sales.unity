@@ -1364,7 +1364,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: ebd440b7848584904927ea9ed67d8f0b, type: 3}
   - {fileID: 8300000, guid: 79404ae29a12f4aef9625f693720dc5e, type: 3}
   - {fileID: 8300000, guid: fa0c5b05ee92d44c6a4ef5b404558c97, type: 3}
-  coin: {fileID: 8300000, guid: 356f7921b198e4274ae41bdafe0d101b, type: 3}
+  coin: {fileID: 8300000, guid: 61dbab454bd7341c0b0d27a28362e85a, type: 3}
+  bigCoin: {fileID: 8300000, guid: 356f7921b198e4274ae41bdafe0d101b, type: 3}
+  cheer: {fileID: 8300000, guid: 6eccfc257187e43e0bee93235c5e8079, type: 3}
+  happyColor: {r: 0.9, g: 0.3, b: 0.45, a: 1}
+  sadColor: {r: 0.2, g: 0.25, b: 0.45, a: 1}
   rawRate: 0.4
   payShowSeconds: 1
   leaveSeconds: 1
@@ -16377,6 +16381,8 @@ MonoBehaviour:
   fishIcon: {fileID: 2800000, guid: 9d8ac69e38f7944b793824132037779d, type: 3}
   sweatIcon: {fileID: 2800000, guid: 0b16c72f799994f219eebdadcc1d6bef, type: 3}
   exclamationIcon: {fileID: 2800000, guid: 1a79e33f584444b9b92f52fe6d9a61bf, type: 3}
+  heartIcon: {fileID: 2800000, guid: 87511923fa9c14dc9ac6efd4ce056967, type: 3}
+  sadIcon: {fileID: 2800000, guid: 61e62c7dda6294b25a59471f38732b02, type: 3}
   radius: 0.2
   iconSize: 0.1
   maxIcons: 3
@@ -16688,6 +16694,8 @@ MonoBehaviour:
   fishIcon: {fileID: 2800000, guid: 9d8ac69e38f7944b793824132037779d, type: 3}
   sweatIcon: {fileID: 2800000, guid: 0b16c72f799994f219eebdadcc1d6bef, type: 3}
   exclamationIcon: {fileID: 2800000, guid: 1a79e33f584444b9b92f52fe6d9a61bf, type: 3}
+  heartIcon: {fileID: 2800000, guid: 87511923fa9c14dc9ac6efd4ce056967, type: 3}
+  sadIcon: {fileID: 2800000, guid: 61e62c7dda6294b25a59471f38732b02, type: 3}
   radius: 0.2
   iconSize: 0.1
   maxIcons: 3
@@ -17735,7 +17743,11 @@ MonoBehaviour:
   - {fileID: 8300000, guid: ebd440b7848584904927ea9ed67d8f0b, type: 3}
   - {fileID: 8300000, guid: 79404ae29a12f4aef9625f693720dc5e, type: 3}
   - {fileID: 8300000, guid: fa0c5b05ee92d44c6a4ef5b404558c97, type: 3}
-  coin: {fileID: 8300000, guid: 356f7921b198e4274ae41bdafe0d101b, type: 3}
+  coin: {fileID: 8300000, guid: 61dbab454bd7341c0b0d27a28362e85a, type: 3}
+  bigCoin: {fileID: 8300000, guid: 356f7921b198e4274ae41bdafe0d101b, type: 3}
+  cheer: {fileID: 8300000, guid: 6eccfc257187e43e0bee93235c5e8079, type: 3}
+  happyColor: {r: 0.9, g: 0.3, b: 0.45, a: 1}
+  sadColor: {r: 0.2, g: 0.25, b: 0.45, a: 1}
   rawRate: 0.4
   payShowSeconds: 1
   leaveSeconds: 1

@@ -18,7 +18,11 @@ public class Customer : MonoBehaviour
     public AudioClip[] arriveVoices; // 손님 목소리. 무작위 없이 차례로
     public AudioClip footTapping;    // 반복
     public AudioClip[] poutVoices;   // 토라지는 소리. 차례로
-    public AudioClip coin;           // 결제 동전 소리
+    public AudioClip coin;           // 결제 동전 소리(덜 익음이 섞였을 때)
+    public AudioClip bigCoin;        // 모두 완벽: 큰 동전 소리
+    public AudioClip cheer;          // 모두 완벽: 환호
+    public Color happyColor = new Color(0.9f, 0.3f, 0.45f);
+    public Color sadColor = new Color(0.2f, 0.25f, 0.45f);
     public float rawRate = 0.4f;     // 덜 익음 값 = 0.4P
     public float payShowSeconds = 1f; // "+금액"을 보여 준 뒤 떠남
     public float leaveSeconds = 1f;  // 뒤로 1m 미끄러지며 사라짐
@@ -98,7 +102,19 @@ public class Customer : MonoBehaviour
         Shop.SoldPerfect += bag.PerfectCount;
         Shop.SoldRaw += bag.RawCount;
         bubble.ShowMoney(amount);
-        voice.PlayOneShot(coin);
+        // 모두 완벽이면 기뻐하고, 덜 익음(또는 탄 것)이 섞이면 시무룩(p29)
+        bool happy = bag.PerfectCount == bag.Count;
+        if (happy)
+        {
+            bubble.React(true, "와!", happyColor);
+            voice.PlayOneShot(bigCoin);
+            voice.PlayOneShot(cheer);
+        }
+        else
+        {
+            bubble.React(false, "덜 익었네…", sadColor);
+            voice.PlayOneShot(coin);
+        }
         StartCoroutine(LeaveAfter(payShowSeconds));
     }
 

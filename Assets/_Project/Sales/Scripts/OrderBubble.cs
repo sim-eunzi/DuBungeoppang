@@ -2,7 +2,7 @@ using UnityEngine;
 
 // 손님 머리 위 말풍선(설계서 p15). 붕어빵 그림 n개 + "×n", 둘레 링(남은 시간), 봉투 숫자 "봉투 0/n".
 // 재촉(p29): 1단계 노란 링·땀방울, 2단계 빨간 링·느낌표·"빨리요!". Say는 주문 대신 한마디("흥!" 등)를 띄운다.
-// 결제 때 원 위에 "+900만"이 1초 떠오른다.
+// 결제 때 원 위에 "+900만"이 1초 떠오르고, 원 안은 반응(하트 "와!" / 시무룩 "덜 익었네…")으로 바뀐다.
 // 시작할 때 자식들을 코드로 만든다. 늘 사람(카메라) 쪽으로 돌아선다(좌우로만).
 public class OrderBubble : MonoBehaviour
 {
@@ -10,6 +10,8 @@ public class OrderBubble : MonoBehaviour
     public Texture2D fishIcon;      // 팀 아이콘(텍스처). 실행 중에 Sprite로 만든다
     public Texture2D sweatIcon;
     public Texture2D exclamationIcon;
+    public Texture2D heartIcon;
+    public Texture2D sadIcon;
     public float radius = 0.2f;     // 링 반지름(m)
     public float iconSize = 0.1f;
     public int maxIcons = 3;
@@ -30,6 +32,8 @@ public class OrderBubble : MonoBehaviour
     SpriteRenderer exclamation;
     TextMesh hurryText;
     TextMesh sayText;
+    SpriteRenderer heart;
+    SpriteRenderer sad;
     TextMesh moneyText;
     float moneyFor = -1f;
     int order;
@@ -69,7 +73,18 @@ public class OrderBubble : MonoBehaviour
         SetUrgency(0);
         sayText.text = text;
         sayText.color = color;
+        sayText.characterSize = text.Length > 3 ? 0.012f : 0.022f; // 긴 말은 원 안에 들어가게
+        sayText.transform.localPosition = new Vector3(0f, 0f, -0.005f);
         gameObject.SetActive(true);
+    }
+
+    // 결제 반응. 그림을 위에, 말을 아래에
+    public void React(bool happy, string text, Color color)
+    {
+        Say(text, color);
+        sayText.transform.localPosition = new Vector3(0f, -0.055f, -0.005f);
+        heart.gameObject.SetActive(happy);
+        sad.gameObject.SetActive(!happy);
     }
 
     // amount: 만 원
@@ -100,6 +115,8 @@ public class OrderBubble : MonoBehaviour
         bagText.gameObject.SetActive(on);
         ring.gameObject.SetActive(on);
         sayText.gameObject.SetActive(!on);
+        heart.gameObject.SetActive(false);
+        sad.gameObject.SetActive(false);
     }
 
     public void SetBagCount(int n)
@@ -175,6 +192,8 @@ public class OrderBubble : MonoBehaviour
 
         sweat = MakeIcon("Sweat", sweatIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));
         exclamation = MakeIcon("Exclamation", exclamationIcon, new Vector3(radius * 0.85f, radius * 0.85f, -0.005f));
+        heart = MakeIcon("Heart", heartIcon, new Vector3(0f, 0.06f, -0.005f));
+        sad = MakeIcon("Sad", sadIcon, new Vector3(0f, 0.06f, -0.005f));
 
         ring = new GameObject("Ring").AddComponent<LineRenderer>();
         ring.transform.SetParent(transform, false);
