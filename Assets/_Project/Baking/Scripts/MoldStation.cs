@@ -51,6 +51,7 @@ public class MoldStation : MonoBehaviour
     public float flipSeconds = 0.5f;
     public float judgeSeconds = 1f;
     public float moveSeconds = 0.5f;
+    public float liftSeconds = 0.2f;    // 홈에서 붕어빵이 들리는 시간
 
     [Header("콤보 (만 원)")]
     public int comboBonus = 100;
@@ -87,6 +88,7 @@ public class MoldStation : MonoBehaviour
     XRBaseInputInteractor handHaptic;
     Quaternion grabRotation;
     bool flippedThisGrab;
+    bool lidOpening;                    // 꺼낼 때 뚜껑을 연다
     XRBaseInputInteractor[] hands;
     Vector3[] batterScale;
 
@@ -213,7 +215,7 @@ public class MoldStation : MonoBehaviour
         StartCoroutine(FlipOut(result, handHaptic));
     }
 
-    // 뒤집는 순간 상태를 한 번 정하고, 1초 뒤 쟁반(탐·쟁반 꽉 참은 쓰레기통)으로 보낸다.
+    // 뒤집는 순간 상태를 정한다. 1초 뒤 틀을 바로 놓고 뚜껑을 열어 홈에서 꺼내 쟁반(탐·쟁반 꽉 참은 쓰레기통)으로 보낸다.
     IEnumerator FlipOut(BakeState result, XRBaseInputInteractor flipper)
     {
         step = Step.Out;
@@ -255,24 +257,42 @@ public class MoldStation : MonoBehaviour
         }
         Say(text, judgeSeconds);
 
+        // 뒤집기: 틀이 반 바퀴 돈다
+        Quaternion from = flipPivot.localRotation, flipped = Quaternion.Euler(0f, 0f, 180f);
+        for (float t = 0f; t < flipSeconds; t += Time.deltaTime)
+        {
+            flipPivot.localRotation = Quaternion.Slerp(from, flipped, t / flipSeconds);
+            yield return null;
+        }
+        flipPivot.localRotation = flipped;
+        yield return new WaitForSeconds(Mathf.Max(0f, judgeSeconds - flipSeconds));
+
+        // 다시 바로 놓고 뚜껑을 연 뒤, 홈 안의 반죽이 붕어빵이 되어 위로 들린다
+        for (float t = 0f; t < flipSeconds; t += Time.deltaTime)
+        {
+            flipPivot.localRotation = Quaternion.Slerp(flipped, Quaternion.identity, t / flipSeconds);
+            yield return null;
+        }
+        flipPivot.localRotation = Quaternion.identity;
+        lidOpening = true;
+        yield return new WaitForSeconds(lidSeconds);
+
+        ShowFilling(false, false);
         var fish = new Fish[cells.Length];
         for (int i = 0; i < cells.Length; i++)
         {
-            fish[i] = Instantiate(fishPrefab, cells[i].position + Vector3.up * 0.08f, Quaternion.identity, transform.parent);
+            fish[i] = Instantiate(fishPrefab, cells[i].position, transform.rotation * Quaternion.Euler(0f, 90f, 0f), transform.parent);  // 홈 방향(머리가 안쪽)
             fish[i].state = result;
             fish[i].GetComponentInChildren<Renderer>().sharedMaterial =
                 result == BakeState.Raw ? rawMaterial : result == BakeState.Perfect ? perfectMaterial : burntMaterial;
             fish[i].GetComponent<XRGrabInteractable>().enabled = false;  // 쟁반에 닿기 전에는 못 잡는다
         }
-
-        Quaternion from = flipPivot.localRotation, to = Quaternion.Euler(0f, 0f, 180f);
-        for (float t = 0f; t < flipSeconds; t += Time.deltaTime)
+        for (float t = 0f; t < liftSeconds; t += Time.deltaTime)
         {
-            flipPivot.localRotation = Quaternion.Slerp(from, to, t / flipSeconds);
+            for (int i = 0; i < fish.Length; i++)
+                fish[i].transform.position = cells[i].position + Vector3.up * (0.08f * t / liftSeconds);
             yield return null;
         }
-        flipPivot.localRotation = to;
-        yield return new WaitForSeconds(judgeSeconds - flipSeconds);
 
         // 갈 곳: 빈 칸은 Mold.Tray[i]가 null인지로 센다. 칸은 떠나는 순간 잡아 둔다(여러 틀이 같은 칸을 고르지 않게).
         var target = new Transform[fish.Length];
@@ -294,11 +314,12 @@ public class MoldStation : MonoBehaviour
         if (full) Say("쟁반이 꽉 찼어요", 1f);
 
         var start = new Vector3[fish.Length];
-        for (int i = 0; i < fish.Length; i++) start[i] = fish[i].transform.position;
+        var startRot = new Quaternion[fish.Length];
+        for (int i = 0; i < fish.Length; i++) { start[i] = fish[i].transform.position; startRot[i] = fish[i].transform.rotation; }
         for (float t = 0f; t < moveSeconds; t += Time.deltaTime)
         {
             for (int i = 0; i < fish.Length; i++)
-                fish[i].transform.position = Vector3.Lerp(start[i], target[i].position, t / moveSeconds);
+                fish[i].transform.SetPositionAndRotation(Vector3.Lerp(start[i], target[i].position, t / moveSeconds), Quaternion.Slerp(startRot[i], target[i].rotation, t / moveSeconds));
             yield return null;
         }
 
@@ -318,8 +339,7 @@ public class MoldStation : MonoBehaviour
         Play(toTrash ? trashClip : trayClip);
 
         // 꺼내기가 끝나야 빈 틀
-        flipPivot.localRotation = Quaternion.identity;
-        ShowFilling(false, false);
+        lidOpening = false;
         dial.Show(0f);
         pourTime = 0f;
         step = Step.Empty;
@@ -345,7 +365,7 @@ public class MoldStation : MonoBehaviour
 
     void ShowLid()
     {
-        float target = step == Step.Baking || step == Step.Out ? 0f : lidOpenAngle;
+        float target = step == Step.Baking || (step == Step.Out && !lidOpening) ? 0f : lidOpenAngle;
         lidAngle = Mathf.MoveTowards(lidAngle, target, Mathf.Abs(lidOpenAngle) / lidSeconds * Time.deltaTime);
         lidPivot.localRotation = Quaternion.Euler(lidAngle, 0f, 0f);
     }
