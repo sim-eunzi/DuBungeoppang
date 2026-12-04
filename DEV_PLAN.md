@@ -233,29 +233,31 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 설계서: p3~4(흐름·엔딩), p20(실패 순서)
 완료 기준: 120초 끝 결과 카드 → 엔딩, 들키면 바로 현행범.
 
-- [ ] F6-01 결과 카드 8초: 모은 돈과 목표 대비 %, 완벽·덜 익음·탄 수, 최고 콤보, 놓친 손님. 탄 수는 `Mold.BurntCount`(마리 수). 지금 2구 틀이면 판 수는 `/ 2`지만, 1구 틀 8개로 바뀌면(F1-11) 마리 수 = 판 수라 그대로 씀
-- [ ] F6-02 엔딩 패널 프리팹 1개(매대 너머 World Space Canvas): 엔딩 이름, 그림 1장, 글자 2~3줄
+- [x] F6-01 결과 카드 8초: 모은 돈과 목표 대비 %, 완벽·덜 익음·탄 수, 최고 콤보, 놓친 손님. 탄 수는 `Mold.BurntCount`(마리 수). 지금 2구 틀이면 판 수는 `/ 2`지만, 1구 틀 8개로 바뀌면(F1-11) 마리 수 = 판 수라 그대로 씀
+- [x] F6-02 엔딩 패널 프리팹 1개(매대 너머 World Space Canvas): 엔딩 이름, 그림 1장, 글자 2~3줄
   - 본전 같은 소리: 안 들키고 3,500만 이상 (`Art/Ending/Ending_Clear.png`)
   - 잔금 펑크: 안 들키고 3,500만 미만 (`Ending_Shortfall.png`)
   - 현행범: 들킨 순간
-- [ ] F6-03 `Shop.Caught(이유)`: 그 프레임에 `Phase = Result`, 굽기·손님·통화·타이머 멈춤, 같은 프레임 결제가 있어도 현행범. 빨간 화면에 지은 대사 + 이유 2초 → 현행범 엔딩 15초(결과 카드 없음)
-- [ ] F6-04 정상 종료: 결과 카드 8초 → 엔딩 12초
-- [ ] F6-05 엔딩 끝나면 `SceneManager.LoadScene`으로 다시 불러 대기 화면(static 초기화)
+- [x] F6-03 `Shop.Caught(이유)`: 그 프레임에 `Phase = Result`, 굽기·손님·통화·타이머 멈춤, 같은 프레임 결제가 있어도 현행범. 빨간 화면에 지은 대사 + 이유 2초 → 현행범 엔딩 15초(결과 카드 없음)
+- [x] F6-04 정상 종료: 결과 카드 8초 → 엔딩 12초
+- [x] F6-05 엔딩 끝나면 `SceneManager.LoadScene`으로 다시 불러 대기 화면(static 초기화)
 
 만들 파일(`EndingHUD/`): `ResultCard.cs`, `EndingPanel.cs`, `INT_Ending.prefab`. `Shop.OnEnded`를 구독하고 `Shop.Money`·`SoldPerfect`·`SoldRaw`·`Missed`, `Mold.Combo`를 읽기만 한다.
 
 스크린샷: `F6_ResultCard.png`, `F6_Ending_Clear.png`, `F6_Ending_Caught.png`
+상태: PR #6으로 `main`에 합침. 최고 콤보는 같이 쓰는 값에 없어(설계서 p31의 `Mold.MaxCombo`) `ResultCard`가 `Mold.Combo` 최댓값을 직접 센다. 들킨 이유가 "숨지 않았어요"면 지나가기 대사, 나머지는 전화 대사. 테스트 키(`Test_Ending`): 1 완벽, 2 덜 익음+탄, 3 놓침, 0 목표 채우기, 4 D-11, 5 시간 끝, 6 들킴(지나가기), 7 들킴(전화). 남은 것: 헤드셋 확인(글자 크기·자리, 소리), 판매·지은과 한 씬에서 같이, Main 씬을 Build Settings에 넣기(다시 불러오기가 빌드 번호를 씀)
 
 ---
 
 ## F7. 타이머·동전 카운터 — 은지(B) · `feature/ending-hud`
 
-- [ ] F7-01 기둥에 고정된 원형 타이머 + 잔금일까지 남은 날 "D-": 장사 120초 동안 D-60 → D-0(2초에 하루). `Shop.TimeLeft`를 읽기만
-- [ ] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신
+- [x] F7-01 기둥에 고정된 원형 타이머 + 잔금일까지 남은 날 "D-": 장사 120초 동안 D-60 → D-0(2초에 하루). `Shop.TimeLeft`를 읽기만
+- [x] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신
 
 만들 파일(`EndingHUD/`): `TimerHUD.cs`(`Shop.TimeLeft`, `Shop.Money`를 읽기만), `INT_HUD.prefab`.
 
 스크린샷: `F7_TimerMoney.png`
+상태: PR #6으로 `main`에 합침. 기둥 안쪽 자리 `TimerAnchor` (-0.8, 1.5, 0.7), `MoneyAnchor` (0.8, 1.5, 0.7). D-10부터 빨강·째깍, 목표 넘으면 금색·"잔금 OK" 도장
 
 ---
 
