@@ -72,9 +72,12 @@ public class Jieun : MonoBehaviour
     public Color okGreen = new Color(0.33f, 0.78f, 0.45f);
 
     [Header("타이머 배지")]
-    [Tooltip("안내 카드 오른쪽 위 모서리에 걸침(오른쪽 봉투에 가리지 않게)")]
-    public Vector3 timerPosition = new Vector3(0.25f, 1.215f, 0.683f);
-    public float timerRadius = 0.042f;
+    public float timerRadius = 0.03f;
+
+    [Header("숨기 그림 카드")]
+    [Tooltip("안내 띠 가운데에서 그림 카드 2장 가운데까지")]
+    public Vector3 pictoOffset = new Vector3(0f, 0.14f, 0f);
+    public float pictoScale = 1.4f;
 
     [Header("진동")]
     public float midAmplitude = 0.5f;
@@ -118,12 +121,14 @@ public class Jieun : MonoBehaviour
     Renderer bellRenderer;
 
     AudioSource sfx, loop, walk, ring, voice;
-    TextMesh boardTitle, boardBody, headText, hiddenIcon, phoneText, phoneArrow;
+    TextMesh boardTitle, boardIconText, headText, hiddenIcon;
     LineRenderer headRing, boardGlow, phoneRing, bellRing;
     string hint;                        // 통화 중 글자판 안내(벨 치기 등)
     Bubble[] chat;
-    Transform timerRoot, boardCard;
-    MeshRenderer boardPill;
+    Transform timerRoot, boardCard, picto;
+    MeshRenderer boardIcon;
+    LineRenderer boardCheck;
+    Tag phoneTag, bellTag;
     LineRenderer timerArc;
     TextMesh timerText;
     int timerShown = -1;
@@ -166,18 +171,24 @@ public class Jieun : MonoBehaviour
         loop = MakeSource(transform, true, 0f);
         walk = MakeSource(jieun, true, 1f);
 
-        // 글자판: 앞 가림판 안쪽 면. 서 있을 때나 숨었을 때나 정면에 보인다.
-        // 안내 카드: 어두운 둥근 카드 + 색 알약 제목 + 크림색 설명. 글자판(TextBoard) 위에 겹친다
-        boardCard = new GameObject("JieunBoardCard").transform;
+        // 안내 띠: 프롤로그 자막처럼 어두운 한 줄 띠 + 왼쪽 동그라미 아이콘(! 경고, i 안내, 체크 성공). 글자판(TextBoard) 위에 겹친다
+        boardCard = new GameObject("JieunBoardStrip").transform;
         boardCard.SetParent(transform, false);
         boardCard.position = textBoard.position - Vector3.forward * 0.008f;
-        var card = MakeQuad("Card", boardCard, new Material(overlayMaterial) { mainTexture = RoundedRect(256, 96, 28), renderQueue = 2997, color = new Color(0.17f, 0.15f, 0.22f, 0.97f) });
-        card.transform.localScale = new Vector3(0.52f, 0.19f, 1f);
-        boardPill = MakeQuad("Pill", boardCard, new Material(overlayMaterial) { mainTexture = RoundedRect(256, 48, 24), renderQueue = 2998 });
-        boardPill.transform.localScale = new Vector3(0.34f, 0.062f, 1f);
-        boardPill.sortingOrder = 1;
-        boardTitle = MakeText("Title", boardCard, Vector3.zero, 0.0052f, Color.white);
-        boardBody = MakeText("Body", boardCard, Vector3.zero, 0.0049f, Color.white);
+        var strip = MakeQuad("Strip", boardCard, Mat(RoundedRect(256, 40, 20), new Color(0.08f, 0.07f, 0.11f, 0.95f)));
+        strip.transform.localScale = new Vector3(0.5f, 0.075f, 1f);
+        boardIcon = MakeQuad("Icon", boardCard, Mat(RoundedRect(64, 64, 32), Color.white));
+        boardIcon.transform.localPosition = new Vector3(-0.215f, 0f, -0.001f);
+        boardIcon.transform.localScale = Vector3.one * 0.05f;
+        boardIcon.sortingOrder = 1;
+        boardIconText = MakeText("IconText", boardCard, Vector3.zero, 0.0055f, Color.white);
+        boardIconText.transform.localPosition = new Vector3(-0.215f, 0.002f, -0.003f);
+        boardCheck = MakePoly("IconCheck", boardCard, 0.006f, Color.white, new Vector3(-0.227f, 0f, -0.003f), new Vector3(-0.218f, -0.01f, -0.003f), new Vector3(-0.202f, 0.011f, -0.003f));
+        boardCheck.sortingOrder = 2;
+        boardTitle = MakeText("Title", boardCard, Vector3.zero, 0.0058f, Color.white);
+        boardTitle.anchor = TextAnchor.MiddleLeft;
+        boardTitle.transform.localPosition = new Vector3(-0.178f, 0.002f, -0.003f);
+        picto = MakePicto();
         // 지은 머리 위: 경고 링·느낌표·눈·체크
         headText = MakeText("JieunHeadText", transform, Vector3.zero, 0.02f, Color.red);
         headRing = MakeLine("JieunHeadRing", transform, 40, true, 0.025f, Color.red);
@@ -187,16 +198,14 @@ public class Jieun : MonoBehaviour
         boardGlow.useWorldSpace = false;
         boardGlow.SetPositions(new[] { new Vector3(0, -hy, -hz), new Vector3(0, hy, -hz), new Vector3(0, hy, hz), new Vector3(0, -hy, hz) });
 
-        // 폰: 화면 글자, 위 화살표, 줄어드는 링. 탁상 벨: 빛나는 링
-        // 폰 화면 글자는 폰 위에 떠서 늘 나를 본다(거치대 폰 화면이 플레이어 쪽을 보지 않음)
-        phoneText = MakeText("PhoneScreenText", transform, Vector3.zero, 0.003f, Color.white);
-        phoneArrow = MakeText("PhoneArrow", transform, phoneHomePos + Vector3.up * 0.17f, 0.006f, Color.yellow);
-        phoneArrow.text = "▼";
+        // 폰·탁상 벨: 숨 쉬듯 빛나는 링 + 바로 위 할 일 태그("잡아서 귀에!", "톡! 쳐요")
+        phoneTag = MakeTag("PhoneTag", phoneHomePos + Vector3.up * 0.15f);
         phoneRing = MakeLine("PhoneRing", transform, 40, true, 0.008f, Color.yellow);
         phoneRing.transform.position = phoneHomePos;
         bellRing = MakeLine("DeskBellRing", transform, 40, true, 0.008f, Color.yellow);
         bellRing.transform.SetPositionAndRotation(BellTop(), Quaternion.Euler(90f, 0f, 0f));
         bellRing.transform.localScale = Vector3.one * 0.5f;   // 반지름 0.15 × 0.5 = 7.5cm
+        bellTag = MakeTag("BellTag", BellTop() + Vector3.up * 0.12f);
 
         // 통화 말풍선: 글자판 위, 앞 가림판 안쪽에 메신저처럼 쌓인다
         var bubbleMat = new Material(overlayMaterial) { mainTexture = RoundedRect(256, 64, 26), renderQueue = 2999 }; // 글자(3000)보다 먼저
@@ -205,13 +214,12 @@ public class Jieun : MonoBehaviour
         // 타이머 배지: 어두운 원판 + 줄어드는 링 + 큰 숫자
         timerRoot = new GameObject("TimerBadge").transform;
         timerRoot.SetParent(transform, false);
-        timerRoot.position = timerPosition;
-        var disc = MakeQuad("Disc", timerRoot, new Material(overlayMaterial) { mainTexture = RoundedRect(128, 128, 64), renderQueue = 2999, color = new Color(0.08f, 0.08f, 0.1f, 0.9f) });
+        var disc = MakeQuad("Disc", timerRoot, Mat(RoundedRect(128, 128, 64), new Color(0.08f, 0.08f, 0.1f, 0.95f)));
         disc.transform.localScale = Vector3.one * timerRadius * 2.5f;
         timerArc = MakeLine("Arc", timerRoot, 2, false, 0.012f, Color.yellow);
         timerArc.transform.localPosition = new Vector3(0f, 0f, -0.002f);
         timerArc.sortingOrder = 1;
-        timerText = MakeText("Number", timerRoot, Vector3.zero, 0.009f, Color.yellow);
+        timerText = MakeText("Number", timerRoot, Vector3.zero, 0.0065f, Color.yellow);
         timerText.transform.localPosition = new Vector3(0f, 0f, -0.004f);
 
         // 화면 가장자리(숨음 = 어둡게, 들킬 듯 = 빨갛게)와 "숨음" 아이콘
@@ -247,11 +255,9 @@ public class Jieun : MonoBehaviour
             boardReleasedAt = -1f;
         }
 
-        if (phoneText.text != "")
-        {
-            Vector3 p = phone.position + Vector3.up * 0.11f;
-            phoneText.transform.SetPositionAndRotation(p, Quaternion.LookRotation(p - cam.position));
-        }
+        // 폰·벨 태그와 타이머는 옆에서 봐도 읽히게 늘 나를 본다
+        foreach (var face in new[] { phoneTag.root, bellTag.root, timerRoot })
+            if (face.gameObject.activeSelf) face.rotation = Quaternion.LookRotation(face.position - cam.position);
 
         if (Shop.Phase != ShopPhase.Business)
         {
@@ -262,8 +268,8 @@ public class Jieun : MonoBehaviour
 
         // 시각을 지나는 순간 한 번 시작한다. 1초 넘게 건너뛴 시각(테스트 키)은 시작하지 않는다.
         float t = businessSeconds - Shop.TimeLeft;
-        if (Crossed(pass1At, t)) Begin(PassBy(pass1Warn, true));
-        if (Crossed(pass2At, t)) Begin(PassBy(pass2Warn, false));
+        if (Crossed(pass1At, t)) Begin(PassBy(pass1Warn));
+        if (Crossed(pass2At, t)) Begin(PassBy(pass2Warn));
         if (Crossed(callAt, t)) Begin(Call());
         prevElapsed = t;
     }
@@ -292,10 +298,11 @@ public class Jieun : MonoBehaviour
         headRing.enabled = false;
         ring.Stop();
         voice.Stop();
-        phoneText.text = "";
-        phoneArrow.gameObject.SetActive(false);
         phoneRing.enabled = false;
         bellRing.enabled = false;
+        ShowTag(phoneTag, "");
+        ShowTag(bellTag, "");
+        picto.gameObject.SetActive(false);
         ClearChat();
         HideTimer();
         boardGlow.enabled = false;
@@ -311,7 +318,7 @@ public class Jieun : MonoBehaviour
 
     // ── 지나가기 ──────────────────────────────────────
 
-    IEnumerator PassBy(float warn, bool first)
+    IEnumerator PassBy(float warn)
     {
         Shop.EventActive = true;
         Vector3 center = (pathStart.position + pathEnd.position) * 0.5f;
@@ -320,8 +327,7 @@ public class Jieun : MonoBehaviour
         jieun.rotation = Quaternion.LookRotation(dir);
         jieun.gameObject.SetActive(true);
 
-        // 1. 경고: 걸어옴, 경고 링·느낌표, 메뉴판 테두리 빛, 3·2·1, 발소리·경고음·양손 진동
-        string guide = first ? "지은이다!\n무릎을 굽혀 몸을 낮추거나\n메뉴판으로 얼굴을 가려요" : "지은이다!\n몸을 낮춰!";
+        // 1. 경고: 걸어옴, 경고 링·느낌표, 메뉴판 테두리 빛, 숨는 법 그림 2장, 3·2·1, 발소리·경고음·양손 진동
         walk.clip = heels; walk.Play();
         sfx.PlayOneShot(alarm);
         Buzz(leftHand, midAmplitude); Buzz(rightHand, midAmplitude);
@@ -335,7 +341,8 @@ public class Jieun : MonoBehaviour
             jieun.position = Vector3.MoveTowards(jieun.position, center, speed * Time.deltaTime);
             int count = Mathf.CeilToInt(warn - e);
             if (count <= 3 && count != lastCount) { sfx.PlayOneShot(beep); lastCount = count; }
-            Board(guide, warnRed);
+            Board("지은이 온다! 숨어!", warnRed);
+            picto.gameObject.SetActive(true);
             if (count <= 3) ShowTimer(warn - e, 3f, warnRed); else HideTimer();
             Head("!", Color.red);
             ShowHidden(Hidden(), false);
@@ -365,7 +372,8 @@ public class Jieun : MonoBehaviour
             exposed = hidden ? 0f : exposed + Time.deltaTime;
             if (exposed >= caughtAfter) { Caught("숨지 않았어요"); yield break; }
 
-            Board(hidden ? "지은이 보고 있어요\n그대로 숨어 있어요" : "어…? 들킨다!\n얼른 숨어요", hidden ? infoWhite : warnRed);
+            Board(hidden ? "그대로! 움직이지 마" : "보인다! 빨리 숨어!", hidden ? infoWhite : warnRed);
+            picto.gameObject.SetActive(!hidden);
             ShowTimer(lookSeconds - e, lookSeconds, hidden ? infoWhite : warnRed);
             Head("●", Color.black);
             ShowHidden(hidden, !hidden);
@@ -383,11 +391,12 @@ public class Jieun : MonoBehaviour
         boardGlow.enabled = false;
         vignette.enabled = false;
         hiddenIcon.gameObject.SetActive(false);
-        Board("√ 지나갔다!\n휴~ 계속 구워요", okGreen);
+        picto.gameObject.SetActive(false);
+        headText.text = "";
+        Board("휴, 지나갔다", okGreen);
         for (float e = 0f; e < leaveSeconds; e += Time.deltaTime)
         {
             jieun.position = Vector3.MoveTowards(jieun.position, pathEnd.position, walkMeters / leaveSeconds * Time.deltaTime);
-            Head("√", Color.green);
             yield return null;
         }
         running = null;
@@ -407,11 +416,9 @@ public class Jieun : MonoBehaviour
             ring.clip = ringtone;
             ring.volume = n == 0 ? 0.7f : 1f;
             ring.Play();
-            phoneArrow.gameObject.SetActive(true);
             phoneRing.enabled = true;
-            phoneText.color = Color.white;
-            phoneText.text = n == 0 ? "♥\n지은\n받기  끊기" : "♥\n지은\n마지막!";
-            Board(n == 0 ? "♥ 지은 전화!\n왼쪽 폰을 잡아 귀에 대요" : "마지막 전화!\n지금 안 받으면 들켜요", warnRed);
+            ShowTag(phoneTag, "잡아서 귀에!");
+            Board(n == 0 ? "지은 전화! 받아!" : "또 왔다! 이번엔 받아!", warnRed);
             Buzz(leftHand, midAmplitude);
             bool buzzed2 = false;
             float held = 0f;
@@ -421,28 +428,25 @@ public class Jieun : MonoBehaviour
                 if (!phoneGrab.isSelected)
                     phone.rotation = phoneHomeRot * Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 50f) * 8f);
                 phoneRing.transform.rotation = Quaternion.LookRotation(phoneHomePos - cam.position);
-                phoneRing.transform.localScale = Vector3.one * Mathf.Lerp(0.1f, 0.8f, 1f - e / ringSeconds);
-                phoneArrow.transform.rotation = Quaternion.LookRotation(phoneArrow.transform.position - cam.position);
+                Glow(phoneRing, 0.55f, new Color(1f, 0.5f, 0.68f));
                 held = PhoneNear(answerDistance) ? held + Time.deltaTime : 0f;
                 if (held >= answerHold) { answered = true; break; }
                 yield return null;
             }
             ring.Stop();
-            phoneArrow.gameObject.SetActive(false);
             phoneRing.enabled = false;
+            ShowTag(phoneTag, "");
             if (!phoneGrab.isSelected) phone.rotation = phoneHomeRot;
             if (answered || n == 1) break;
 
             sfx.PlayOneShot(sms);
-            phoneText.text = "부재중 1\n지은:\n왜 안 받아?";
-            Board("부재중 1\n곧 다시 걸려 와요", infoWhite);
+            Board("못 받았다! 곧 또 올 거야", infoWhite);
             Say(true, "(문자) 왜 안 받아?", jieunColor);
             yield return new WaitForSeconds(missedGap);
         }
         if (!answered) { Caught("전화를 안 받았어요"); yield break; }
 
         // 3. 통화 0~6초: 녹음 대사 2초씩. 통화 끝까지 귀에서 45cm 밖 2.0초면 들킴
-        phoneText.text = "";
         earAway = 0f;
         atEar = true;
         ClearChat();
@@ -453,35 +457,36 @@ public class Jieun : MonoBehaviour
 
         // 4. 둘러대기: 질문 뒤 4초 동안만 두 컨트롤러와 벨 윗면 거리를 본다
         bellRing.enabled = true;
+        ShowTag(bellTag, "톡! 쳐요");
+        timerRoot.position = bellTag.root.position + new Vector3(0.125f, 0f, -0.002f);
         bool hit = false, honey = false;
         for (float e = 0f; e < bellWindow && Shop.Phase == ShopPhase.Business; e += Time.deltaTime)
         {
             float left = bellWindow - e;
-            if (left <= bellBlinkFrom && !honey) { voice.PlayOneShot(vHoney); Say(true, "…자기?", jieunColor); honey = true; }
-            bool red = left <= bellBlinkFrom && Mathf.Repeat(Time.time, 0.3f) < 0.15f;
-            bellRing.startColor = bellRing.endColor = red ? Color.red : Color.yellow;
-            hint = "탁상 벨을 쳐요!\n전자레인지 소리로 둘러대요";
+            if (left <= bellBlinkFrom && !honey) { voice.PlayOneShot(vHoney); Say(true, "자기? 듣고 있어?", jieunColor); honey = true; }
+            Glow(bellRing, 0.5f, warnRed);
+            hint = "벨 쳐! 전자레인지인 척!";
             ShowTimer(left, bellWindow, warnRed);
             ShowTalk();
             if (BellHit()) { hit = true; break; }
             yield return null;
         }
         bellRing.enabled = false;
+        ShowTag(bellTag, "");
         HideTimer();
         if (Shop.Phase != ShopPhase.Business) yield break;
         if (!hit) { Caught("전자레인지 핑계를 못 댔어요"); yield break; }
 
         voice.Stop();
         AudioSource.PlayClipAtPoint(bell, deskBell.position);
-        hint = "띵!\n전자레인지 소리 성공";
+        hint = "띵! 넘어갔다";
         yield return Talk(vMicrowave, false, "아, 탕비실 전자레인지야.", lineSeconds);
         hint = "";
         yield return Talk(vBye, true, "고생해♥ 일찍 와.", lineSeconds);
 
         // 5. 끝: "통화 성공!", 1초 뒤 폰이 거치대로, EventActive = false
         sfx.PlayOneShot(success);
-        phoneText.text = "";
-        Board("√ 통화 성공!\n들키지 않았어요", okGreen);
+        Board("휴, 안 들켰다", okGreen);
         yield return new WaitForSeconds(phoneReturnDelay);
         if (phoneGrab.isSelected) phoneGrab.interactionManager.CancelInteractableSelection((UnityEngine.XR.Interaction.Toolkit.Interactables.IXRSelectInteractable)phoneGrab);
         phone.SetPositionAndRotation(phoneHomePos, phoneHomeRot);
@@ -512,10 +517,8 @@ public class Jieun : MonoBehaviour
         atEar = near;
         earAway = near ? 0f : earAway + Time.deltaTime;
         if (earAway >= earAwayLimit) { Caught("폰을 귀에서 뗐어요"); return; }
-        phoneText.color = Color.red;
-        phoneText.text = near ? "" : "여보세요?\n자기야?";
         if (near) Board(hint, hint.StartsWith("띵") ? okGreen : warnRed);
-        else Board("폰을 귀에 대요!\n2초 넘게 떼면 들켜요", warnRed);
+        else Board("폰 귀에서 떼지 마!", warnRed);
     }
 
     bool PhoneNear(float meters) => phoneGrab.isSelected && Vector3.Distance(phone.position, cam.position) <= meters;
@@ -574,25 +577,136 @@ public class Jieun : MonoBehaviour
 
     // ── 안내 카드 ──────────────────────────────────
 
-    // 첫 줄 = 알약 제목, 나머지 = 설명. 빈 글이면 카드를 숨긴다
+    // 한 줄 띠. 아이콘은 색으로 정한다: 빨강 = !, 흰색 = i, 초록 = 체크. 빈 글이면 띠를 숨긴다
     void Board(string text, Color accent)
     {
         if (boardCard == null) return;
         boardCard.gameObject.SetActive(!string.IsNullOrEmpty(text));
         if (string.IsNullOrEmpty(text)) return;
-        int cut = text.IndexOf('\n');
-        string title = cut < 0 ? text : text.Substring(0, cut);
-        string body = cut < 0 ? "" : text.Substring(cut + 1);
-        float titleY = body == "" ? 0f : 0.045f;
-        boardPill.transform.localPosition = new Vector3(0f, titleY, -0.001f);
-        boardPill.sharedMaterial.color = accent;
-        boardTitle.transform.localPosition = new Vector3(0f, titleY, -0.003f);
-        boardTitle.text = title;
-        // 밝은 색 알약에는 어두운 글자
-        boardTitle.color = accent.r * 0.3f + accent.g * 0.59f + accent.b * 0.11f > 0.65f ? new Color(0.15f, 0.12f, 0.1f) : Color.white;
-        boardBody.transform.localPosition = new Vector3(0f, -0.035f, -0.003f);
-        boardBody.text = body;
+        boardTitle.text = text;
+        boardIcon.sharedMaterial.color = accent;
+        bool ok = accent == okGreen;
+        boardCheck.enabled = ok;
+        boardIconText.text = ok ? "" : accent == infoWhite ? "i" : "!";
+        boardIconText.color = accent == infoWhite ? new Color(0.15f, 0.13f, 0.18f) : Color.white;
     }
+
+    // 숨 쉬듯 커졌다 작아지는 빛 링(폰·벨 위치를 알려 줌)
+    void Glow(LineRenderer ring, float size, Color color)
+    {
+        float k = 0.5f + 0.5f * Mathf.Sin(Time.time * 8f);
+        ring.transform.localScale = Vector3.one * size * (0.9f + 0.2f * k);
+        color.a = 0.5f + 0.5f * k;
+        ring.startColor = ring.endColor = color;
+    }
+
+    // ── 물건 위 할 일 태그 ──────────────────────────────
+
+    class Tag { public Transform root; public TextMesh text; }
+
+    Tag MakeTag(string name, Vector3 pos)
+    {
+        var t = new Tag { root = new GameObject(name).transform };
+        t.root.SetParent(transform, false);
+        t.root.position = pos;
+        var bg = MakeQuad("Bg", t.root, Mat(RoundedRect(256, 56, 28), new Color(0.08f, 0.07f, 0.11f, 0.95f)));
+        bg.transform.localScale = new Vector3(0.2f, 0.044f, 1f);
+        var icon = MakeQuad("Icon", t.root, Mat(RoundedRect(64, 64, 32), warnRed));
+        icon.transform.localPosition = new Vector3(-0.074f, 0f, -0.001f);
+        icon.transform.localScale = Vector3.one * 0.03f;
+        icon.sortingOrder = 1;
+        var mark = MakeText("Mark", t.root, Vector3.zero, 0.0035f, Color.white);
+        mark.transform.localPosition = new Vector3(-0.074f, 0.001f, -0.003f);
+        mark.text = "!";
+        t.text = MakeText("Text", t.root, Vector3.zero, 0.0036f, Color.white);
+        t.text.anchor = TextAnchor.MiddleLeft;
+        t.text.transform.localPosition = new Vector3(-0.052f, 0.001f, -0.003f);
+        t.root.gameObject.SetActive(false);
+        return t;
+    }
+
+    static void ShowTag(Tag t, string text)
+    {
+        t.text.text = text;
+        t.root.gameObject.SetActive(text != "");
+    }
+
+    // ── 숨는 법 그림 카드 2장: 숙이기 / 메뉴판 가리기 ─────────
+
+    Transform MakePicto()
+    {
+        var root = new GameObject("HidePicto").transform;
+        root.SetParent(transform, false);
+        root.position = boardCard.position + pictoOffset;
+        root.localScale = Vector3.one * pictoScale;
+        var orText = MakeText("Or", root, Vector3.zero, 0.0035f, new Color(0.85f, 0.83f, 0.9f));
+        orText.transform.localPosition = new Vector3(0f, 0f, -0.003f);
+        orText.text = "또는";
+        Color w = Color.white;
+        float lw = 0.0045f;
+
+        // 숙이기: 무릎 굽힌 사람 + 아래 화살표
+        var a = PictoCard(root, -0.1f, "숙이기");
+        Head(a, new Vector3(0.006f, 0.03f), 0.022f);
+        MakePoly("Body", a, lw, w, P(0.006f, 0.018f), P(-0.002f, -0.002f), P(0.014f, -0.014f), P(0.004f, -0.03f));
+        MakePoly("Leg", a, lw, w, P(-0.002f, -0.002f), P(-0.016f, -0.016f), P(-0.006f, -0.03f));
+        MakePoly("Arm", a, lw, w, P(0.004f, 0.012f), P(0.022f, 0.004f));
+        MakePoly("Arrow", a, lw, warnRed, P(-0.04f, 0.035f), P(-0.04f, 0f));
+        MakePoly("ArrowHead", a, lw, warnRed, P(-0.049f, 0.01f), P(-0.04f, -0.001f), P(-0.031f, 0.01f));
+
+        // 메뉴판 가리기: 선 사람 + 얼굴 앞 메뉴판
+        var b = PictoCard(root, 0.1f, "메뉴판 가리기");
+        Head(b, new Vector3(0f, 0.03f), 0.022f);
+        MakePoly("Body", b, lw, w, P(0f, 0.018f), P(0f, -0.01f));
+        MakePoly("Legs", b, lw, w, P(-0.01f, -0.03f), P(0f, -0.01f), P(0.01f, -0.03f));
+        MakePoly("Arm", b, lw, w, P(0f, 0.01f), P(0.014f, 0.004f), P(0.016f, 0.02f));
+        var menu = MakeQuad("Menu", b, Mat(RoundedRect(64, 48, 6), new Color(0.79f, 0.54f, 0.29f)));
+        menu.transform.localPosition = new Vector3(0.006f, 0.03f, -0.004f);
+        menu.transform.localScale = new Vector3(0.036f, 0.028f, 1f);
+        menu.sortingOrder = 3;
+
+        root.gameObject.SetActive(false);
+        return root;
+    }
+
+    static Vector3 P(float x, float y) => new Vector3(x, y, -0.003f);
+
+    Transform PictoCard(Transform root, float x, string label)
+    {
+        var card = new GameObject(label).transform;
+        card.SetParent(root, false);
+        card.localPosition = new Vector3(x, 0f, 0f);
+        var edge = MakeQuad("Edge", card, Mat(RoundedRect(128, 112, 18), warnRed));
+        edge.transform.localScale = new Vector3(0.15f, 0.13f, 1f);
+        edge.sortingOrder = -1;
+        var face = MakeQuad("Face", card, Mat(RoundedRect(128, 112, 16), new Color(0.08f, 0.07f, 0.11f, 1f)));
+        face.transform.localPosition = new Vector3(0f, 0f, -0.001f);
+        face.transform.localScale = new Vector3(0.143f, 0.123f, 1f);
+        var t = MakeText("Label", card, Vector3.zero, 0.0033f, Color.white);
+        t.transform.localPosition = new Vector3(0f, -0.047f, -0.003f);
+        t.text = label;
+        return card;
+    }
+
+    void Head(Transform parent, Vector3 pos, float size)
+    {
+        var h = MakeQuad("Head", parent, Mat(RoundedRect(64, 64, 32), Color.white));
+        h.transform.localPosition = pos + new Vector3(0f, 0f, -0.003f);
+        h.transform.localScale = Vector3.one * size;
+        h.sortingOrder = 2;
+    }
+
+    LineRenderer MakePoly(string name, Transform parent, float width, Color color, params Vector3[] points)
+    {
+        var lr = MakeLine(name, parent, points.Length, false, width, color);
+        lr.SetPositions(points);
+        lr.numCapVertices = 3;
+        lr.numCornerVertices = 3;
+        lr.sortingOrder = 2;
+        return lr;
+    }
+
+    Material Mat(Texture2D tex, Color color) => new Material(overlayMaterial) { mainTexture = tex, renderQueue = 2998, color = color };
 
     // ── 타이머 배지 ──────────────────────────────────
 
@@ -621,6 +735,7 @@ public class Jieun : MonoBehaviour
     {
         if (timerRoot == null) return;
         timerRoot.gameObject.SetActive(false);
+        timerRoot.position = boardCard.position + new Vector3(0.26f, 0f, -0.002f);
         timerShown = -1;
     }
 
