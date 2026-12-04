@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
@@ -16,6 +18,8 @@ public class Jieun : MonoBehaviour
     public Transform pathEnd;           // "JieunPath_End" 오른쪽 끝
     public Transform menuBoard;         // "MenuBoard"
     public Transform textBoard;         // "TextBoard" 앞 가림판 안쪽 글자판
+    public Transform phone;             // "Phone_Stall" 왼쪽 거치대 폰
+    public Transform deskBell;          // "DeskBell_Tripo"
     public HapticImpulsePlayer leftHand, rightHand;
 
     [Header("시각표 (장사 시작부터 초)")]
@@ -37,6 +41,21 @@ public class Jieun : MonoBehaviour
     public Vector3 streetDirection = Vector3.forward;
     public float boardReturnDelay = 1f;
 
+    [Header("전화")]
+    public float callAt = 55f;
+    public float ringSeconds = 8f;
+    public float missedGap = 2f;
+    public float answerDistance = 0.20f;
+    public float answerHold = 0.3f;
+    public float earDistance = 0.45f;
+    public float earAwayLimit = 2.0f;
+    public float lineSeconds = 2f;
+    public float bellWindow = 4f;
+    public float bellBlinkFrom = 2f;
+    [Tooltip("컨트롤러와 벨 윗면 거리(m)")]
+    public float bellDistance = 0.08f;
+    public float phoneReturnDelay = 1f;
+
     [Header("진동")]
     public float midAmplitude = 0.5f;
     public float strongAmplitude = 1f;
@@ -54,6 +73,17 @@ public class Jieun : MonoBehaviour
     public AudioClip heartbeat;         // loop_heartbeat
     public AudioClip sigh;              // sfx_relieved_sigh
     public AudioClip vHuh;              // voice_temp_jieun_06 "어…?"
+    public AudioClip ringtone;          // loop_phone_ringtone
+    public AudioClip sms;               // sfx_sms_alert
+    public AudioClip bell;              // sfx_desk_bell
+    public AudioClip success;           // sfx_success_jingle
+    public AudioClip vWhere;            // voice_temp_jieun_01 "자기 어디야?"
+    public AudioClip vSizzle;           // voice_temp_jieun_02 "근데 지글지글 무슨 소리야?"
+    public AudioClip vBye;              // voice_temp_jieun_03 "고생해♥ 일찍 와."
+    public AudioClip vHello;            // voice_temp_jieun_04 "여보세요? 자기야?"
+    public AudioClip vHoney;            // voice_temp_jieun_05 "…자기?"
+    public AudioClip vOvertime;         // voice_temp_du_01 "응, 회사. 오늘도 야근이야."
+    public AudioClip vMicrowave;        // voice_temp_du_02 "아, 탕비실 전자레인지야."
 
     Transform cam;
     XRGrabInteractable boardGrab;
@@ -62,9 +92,17 @@ public class Jieun : MonoBehaviour
     float boardReleasedAt = -1f;
     Renderer boardRenderer;
 
-    AudioSource sfx, loop, walk;
-    TextMesh boardText, headText, hiddenIcon;
-    LineRenderer headRing, boardGlow;
+    XRGrabInteractable phoneGrab;
+    Vector3 phoneHomePos;
+    Quaternion phoneHomeRot;
+    Renderer bellRenderer;
+
+    AudioSource sfx, loop, walk, ring, voice;
+    TextMesh boardText, headText, hiddenIcon, phoneText, phoneArrow;
+    LineRenderer headRing, boardGlow, phoneRing, bellRing;
+    string subtitle;
+    float earAway;
+    bool atEar;
     MeshRenderer vignette;
     Coroutine running;
     float prevElapsed = -1f;
@@ -78,6 +116,8 @@ public class Jieun : MonoBehaviour
         if (!pathEnd) pathEnd = GameObject.Find("JieunPath_End").transform;
         if (!menuBoard) menuBoard = GameObject.Find("MenuBoard").transform;
         if (!textBoard) textBoard = GameObject.Find("TextBoard").transform;
+        if (!phone) phone = GameObject.Find("Phone_Stall").transform;
+        if (!deskBell) deskBell = GameObject.Find("DeskBell_Tripo").transform;
         if (!leftHand) leftHand = FindHand("Left Controller");
         if (!rightHand) rightHand = FindHand("Right Controller");
 
@@ -88,7 +128,14 @@ public class Jieun : MonoBehaviour
         boardGrab.selectEntered.AddListener(_ => boardReleasedAt = -1f);
         boardGrab.selectExited.AddListener(_ => boardReleasedAt = Time.time);
 
+        phoneGrab = MakeGrabbable(phone);
+        phoneHomePos = phone.position;
+        phoneHomeRot = phone.rotation;
+        bellRenderer = deskBell.GetComponentInChildren<Renderer>();
+
         sfx = MakeSource(transform, false, 0f);
+        voice = MakeSource(transform, false, 0f);
+        ring = MakeSource(phone, true, 1f);
         loop = MakeSource(transform, true, 0f);
         walk = MakeSource(jieun, true, 1f);
 
@@ -102,6 +149,17 @@ public class Jieun : MonoBehaviour
         float hy = c.size.y * 0.55f, hz = c.size.z * 0.55f;
         boardGlow.useWorldSpace = false;
         boardGlow.SetPositions(new[] { new Vector3(0, -hy, -hz), new Vector3(0, hy, -hz), new Vector3(0, hy, hz), new Vector3(0, -hy, hz) });
+
+        // 폰: 화면 글자, 위 화살표, 줄어드는 링. 탁상 벨: 빛나는 링
+        // 폰 화면 글자는 폰 위에 떠서 늘 나를 본다(거치대 폰 화면이 플레이어 쪽을 보지 않음)
+        phoneText = MakeText("PhoneScreenText", transform, Vector3.zero, 0.003f, Color.white);
+        phoneArrow = MakeText("PhoneArrow", transform, phoneHomePos + Vector3.up * 0.17f, 0.006f, Color.yellow);
+        phoneArrow.text = "▼";
+        phoneRing = MakeLine("PhoneRing", transform, 40, true, 0.008f, Color.yellow);
+        phoneRing.transform.position = phoneHomePos;
+        bellRing = MakeLine("DeskBellRing", transform, 40, true, 0.008f, Color.yellow);
+        bellRing.transform.SetPositionAndRotation(BellTop(), Quaternion.Euler(90f, 0f, 0f));
+        bellRing.transform.localScale = Vector3.one * 0.5f;   // 반지름 0.15 × 0.5 = 7.5cm
 
         // 화면 가장자리(숨음 = 어둡게, 들킬 듯 = 빨갛게)와 "숨음" 아이콘
         // URP Unlit 투명 머티리얼(JE_Overlay)을 쓴 사각형. 내장 스프라이트·UI 셰이더는 검정이 안 섞였다.
@@ -136,6 +194,12 @@ public class Jieun : MonoBehaviour
             boardReleasedAt = -1f;
         }
 
+        if (phoneText.text != "")
+        {
+            Vector3 p = phone.position + Vector3.up * 0.11f;
+            phoneText.transform.SetPositionAndRotation(p, Quaternion.LookRotation(p - cam.position));
+        }
+
         if (Shop.Phase != ShopPhase.Business)
         {
             if (running != null) Stop();
@@ -147,6 +211,7 @@ public class Jieun : MonoBehaviour
         float t = businessSeconds - Shop.TimeLeft;
         if (Crossed(pass1At, t)) Begin(PassBy(pass1Warn, true));
         if (Crossed(pass2At, t)) Begin(PassBy(pass2Warn, false));
+        if (Crossed(callAt, t)) Begin(Call());
         prevElapsed = t;
     }
 
@@ -172,7 +237,12 @@ public class Jieun : MonoBehaviour
         boardText.text = "";
         headText.text = "";
         headRing.enabled = false;
-        headRing.enabled = false;
+        ring.Stop();
+        voice.Stop();
+        phoneText.text = "";
+        phoneArrow.gameObject.SetActive(false);
+        phoneRing.enabled = false;
+        bellRing.enabled = false;
         boardGlow.enabled = false;
         vignette.enabled = false;
         hiddenIcon.gameObject.SetActive(false);
@@ -180,6 +250,7 @@ public class Jieun : MonoBehaviour
         {
             jieun.gameObject.SetActive(false);
             Shop.EventActive = false;
+            if (!phoneGrab.isSelected) phone.SetPositionAndRotation(phoneHomePos, phoneHomeRot);
         }
     }
 
@@ -265,6 +336,136 @@ public class Jieun : MonoBehaviour
         }
         running = null;
         Clear();
+    }
+
+    // ── 전화 ──────────────────────────────────────────
+
+    IEnumerator Call()
+    {
+        Shop.EventActive = true;
+
+        // 1·2. 울림 8초 → 부재중 1, 2초 → 다시 울림 8초 "마지막!" → 못 받으면 들킴
+        bool answered = false;
+        for (int n = 0; n < 2 && !answered; n++)
+        {
+            ring.clip = ringtone;
+            ring.volume = n == 0 ? 0.7f : 1f;
+            ring.Play();
+            phoneArrow.gameObject.SetActive(true);
+            phoneRing.enabled = true;
+            phoneText.color = Color.white;
+            phoneText.text = n == 0 ? "♥\n지은\n받기  끊기" : "♥\n지은\n마지막!";
+            boardText.color = Color.yellow;
+            boardText.text = n == 0 ? "지은 전화!\n폰을 귀에 대요" : "마지막!\n폰을 귀에 대요";
+            Buzz(leftHand, midAmplitude);
+            bool buzzed2 = false;
+            float held = 0f;
+            for (float e = 0f; e < ringSeconds; e += Time.deltaTime)
+            {
+                if (!buzzed2 && e >= 0.6f) { Buzz(leftHand, midAmplitude); buzzed2 = true; }
+                if (!phoneGrab.isSelected)
+                    phone.rotation = phoneHomeRot * Quaternion.Euler(0f, 0f, Mathf.Sin(Time.time * 50f) * 8f);
+                phoneRing.transform.rotation = Quaternion.LookRotation(phoneHomePos - cam.position);
+                phoneRing.transform.localScale = Vector3.one * Mathf.Lerp(0.1f, 0.8f, 1f - e / ringSeconds);
+                phoneArrow.transform.rotation = Quaternion.LookRotation(phoneArrow.transform.position - cam.position);
+                held = PhoneNear(answerDistance) ? held + Time.deltaTime : 0f;
+                if (held >= answerHold) { answered = true; break; }
+                yield return null;
+            }
+            ring.Stop();
+            phoneArrow.gameObject.SetActive(false);
+            phoneRing.enabled = false;
+            if (!phoneGrab.isSelected) phone.rotation = phoneHomeRot;
+            if (answered || n == 1) break;
+
+            sfx.PlayOneShot(sms);
+            phoneText.text = "부재중 1\n지은:\n왜 안 받아?";
+            boardText.text = "부재중 1\n지은: 왜 안 받아?";
+            yield return new WaitForSeconds(missedGap);
+        }
+        if (!answered) { Caught("전화를 안 받았어요"); yield break; }
+
+        // 3. 통화 0~6초: 녹음 대사 2초씩. 통화 끝까지 귀에서 45cm 밖 2.0초면 들킴
+        phoneText.text = "";
+        earAway = 0f;
+        atEar = true;
+        yield return Talk(vWhere, "지은: 자기 어디야?", lineSeconds);
+        yield return Talk(vOvertime, "두: 응, 회사. 오늘도 야근이야.", lineSeconds);
+        yield return Talk(vSizzle, "지은: 근데 지글지글 무슨 소리야?", lineSeconds);
+
+        // 4. 둘러대기: 질문 뒤 4초 동안만 두 컨트롤러와 벨 윗면 거리를 본다
+        bellRing.enabled = true;
+        bool hit = false, honey = false;
+        for (float e = 0f; e < bellWindow && Shop.Phase == ShopPhase.Business; e += Time.deltaTime)
+        {
+            float left = bellWindow - e;
+            if (left <= bellBlinkFrom && !honey) { voice.PlayOneShot(vHoney); honey = true; }
+            bool red = left <= bellBlinkFrom && Mathf.Repeat(Time.time, 0.3f) < 0.15f;
+            bellRing.startColor = bellRing.endColor = red ? Color.red : Color.yellow;
+            subtitle = "손으로 탁상 벨을 쳐요!\n(전자레인지 소리)  " + Mathf.CeilToInt(left);
+            ShowTalk();
+            if (BellHit()) { hit = true; break; }
+            yield return null;
+        }
+        bellRing.enabled = false;
+        if (Shop.Phase != ShopPhase.Business) yield break;
+        if (!hit) { Caught("전자레인지 핑계를 못 댔어요"); yield break; }
+
+        voice.Stop();
+        AudioSource.PlayClipAtPoint(bell, deskBell.position);
+        yield return Talk(vMicrowave, "띵!\n두: 아, 탕비실 전자레인지야.", lineSeconds);
+        yield return Talk(vBye, "지은: 고생해♥ 일찍 와.", lineSeconds);
+
+        // 5. 끝: "통화 성공!", 1초 뒤 폰이 거치대로, EventActive = false
+        sfx.PlayOneShot(success);
+        phoneText.text = "";
+        boardText.color = Color.green;
+        boardText.text = "√ 통화 성공!";
+        yield return new WaitForSeconds(phoneReturnDelay);
+        if (phoneGrab.isSelected) phoneGrab.interactionManager.CancelInteractableSelection((UnityEngine.XR.Interaction.Toolkit.Interactables.IXRSelectInteractable)phoneGrab);
+        phone.SetPositionAndRotation(phoneHomePos, phoneHomeRot);
+        Shop.EventActive = false;
+        yield return new WaitForSeconds(1f);
+        running = null;
+        Clear();
+    }
+
+    // 대사 하나를 틀고 seconds 동안 귀 대기를 본다
+    IEnumerator Talk(AudioClip clip, string line, float seconds)
+    {
+        if (Shop.Phase != ShopPhase.Business) yield break;
+        voice.PlayOneShot(clip);
+        subtitle = line;
+        for (float e = 0f; e < seconds && Shop.Phase == ShopPhase.Business; e += Time.deltaTime)
+        {
+            ShowTalk();
+            yield return null;
+        }
+    }
+
+    // 통화 중 매 프레임: 귀에서 떨어지면 "여보세요? 자기야?", 2.0초 이어지면 들킴. 글자판에 자막
+    void ShowTalk()
+    {
+        bool near = PhoneNear(earDistance);
+        if (!near && atEar) { voice.PlayOneShot(vHello); Buzz(leftHand, midAmplitude); }
+        atEar = near;
+        earAway = near ? 0f : earAway + Time.deltaTime;
+        if (earAway >= earAwayLimit) { Caught("폰을 귀에서 뗐어요"); return; }
+        phoneText.color = Color.red;
+        phoneText.text = near ? "" : "여보세요?\n자기야?";
+        boardText.color = near ? Color.white : Color.red;
+        boardText.text = near ? subtitle : "지은: 여보세요? 자기야?\n폰을 귀에 대요!";
+    }
+
+    bool PhoneNear(float meters) => phoneGrab.isSelected && Vector3.Distance(phone.position, cam.position) <= meters;
+
+    Vector3 BellTop() => bellRenderer.bounds.center + Vector3.up * bellRenderer.bounds.extents.y;
+
+    bool BellHit()
+    {
+        Vector3 top = BellTop();
+        return (leftHand && Vector3.Distance(leftHand.transform.position, top) <= bellDistance)
+            || (rightHand && Vector3.Distance(rightHand.transform.position, top) <= bellDistance);
     }
 
     // 둘 중 하나만 맞아도 숨음: 머리 높이, 또는 메뉴판으로 얼굴 가림(고개 방향은 보지 않음)
