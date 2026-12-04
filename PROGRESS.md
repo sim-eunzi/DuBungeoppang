@@ -6,7 +6,7 @@
 
 ## 한눈에 보기
 
-- 지금 단계: **굽기(F1)·프롤로그(F5) `main`에 합침(PR #1, #2)**. 은지 남은 것: 손으로 직접 조작·헤드셋 확인, `Base_Stall` Tracking Origin을 Floor로. 아현은 판매(F2) 진행 중
+- 지금 단계: **굽기(F1)·프롤로그(F5)·판매(F2) `main`에 합침(PR #1~#3)**. 남은 P0는 지은 지나가기·전화·엔딩·타이머(담당 미정). 은지 남은 것: 손으로 직접 조작·헤드셋 확인, `Base_Stall` Tracking Origin을 Floor로
 - 다음 마감: **12/6(일) 1차** — 각자 `INT_` 프리팹 + 단톡 "OO 올림"
 - P0 전체 진행률: **46 / 67 (69%)**
 - 분담: 확정된 것은 **은지 = 공통 준비 + 굽기 + 프롤로그**, **아현 = 판매**, 나머지(지은·전화·엔딩·타이머)는 미정. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
@@ -28,7 +28,7 @@
 | ID | 기능 | 담당 | 브랜치 | 상태 | 완료 / 전체 | 스크린샷 |
 |---|---|---|---|---|---|---|
 | S | 공통 준비 | 은지 | `main` | ✅ | 12 / 12 | [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽](Docs/Screenshots/S-05_Stall_CustomerSide.png), [XR Play](Docs/Screenshots/S-09_XR_Play.png) |
-| F2 | 판매 | 아현 | `feature/sales` (PR 전) | ✅ 큐브·팀 붕어빵 | 16 / 16 | [주문 말풍선](Docs/Screenshots/F2_Customer_Order.png), [결제](Docs/Screenshots/F2_Payment.png), [재촉·흥](Docs/Screenshots/F2_Leave_Angry.png) |
+| F2 | 판매 | 아현 | `main`에 합침 ([PR #3](https://github.com/sim-eunzi/DuBungeoppang/pull/3)) | ✅ 큐브·팀 붕어빵 | 16 / 16 | [주문 말풍선](Docs/Screenshots/F2_Customer_Order.png), [결제](Docs/Screenshots/F2_Payment.png), [재촉·흥](Docs/Screenshots/F2_Leave_Angry.png) |
 | F1 | 굽기 | 은지 | `main`에 합침 ([PR #1](https://github.com/sim-eunzi/DuBungeoppang/pull/1)) | ✅ 팀 모델(주전자·주걱·붕어빵) | 10 / 10 | [굽기 과정 GIF](Docs/Screenshots/F1_Baking_v2.gif), [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) |
 | F3 | 지은 지나가기·숨기 | 미정 | `feature/jieun` | ⬜ | 0 / 8 | |
 | F4 | 지은 전화 | 미정 | `feature/jieun` | ⬜ | 0 / 6 | |
@@ -119,12 +119,13 @@
 | 12/1 | 아현 | F2-14: `Shop.cs`(은지)에 이미 있던 "Result면 AddMoney 무시"·"120초 끝은 LateUpdate"를 확인. 같은 프레임 결제가 먼저 되도록 `Customer`를 `Shop`보다 먼저 돌게 함(실행 순서 -10, `Shop.cs`는 안 고침) (`feature/sales` 2695d81) | Play에서 봉투가 차는 프레임에 120초가 끝나게 해서 확인: 1,000만 들어간 뒤 Result, Result에서 AddMoney(500)는 무시 |
 | 12/1 | 아현 | F2-15 장사 끝(`Shop.OnEnded`): 손님이 그 자리에 멈춤(기다림 안 줄어 놓친 손님 아님, 발 구르는 소리 멈춤) → `hideAfterEnd`초 뒤 사라짐. 봉투 상자는 Result에서 닫혀 덜 찬 봉투·쟁반·손의 붕어빵은 0원 (`feature/sales` e0de48c) | Play에서 120초 끝으로 확인: 남은 시간 멈춤, Missed 0, 0원, 끝난 뒤 넣은 붕어빵 안 담김, 사라짐. 사라지는 때는 지금 0초(끝나는 순간), 결과 카드(F6)가 뜨는 때에 맞출 것 |
 | 12/1 | 아현 | F2-16 `INT_Sales` 프리팹(`Sales/Prefabs/`): `SalesManager` + 손님 자리 2(손님 모델·말풍선) + 봉투 2(봉투 모델·봉투 상자). 테스트 전용(`Shop`, 키 `SalesTestPhase`, 시험 붕어빵)은 뺌. 스크린샷 3장 (`feature/sales` 2735518) | 메인 씬에 놓을 때 `Base_Stall`의 `Street/CustomerSpot_L/R`(손님 모델)와 `Stall/Spot_Bag_L/R`의 봉투 모델은 겹치니 빼야 함. 프리팹으로 옮긴 뒤 Play에서 등장·결제·봉투 건네기 다시 확인 |
+| 12/4 | 아현 | 판매(F2-01~16) PR #3으로 `main`에 합침: 손님 자리 2·주문 목록·말풍선 링·봉투 결제·연습 손님·장사 끝 처리, `INT_Sales` | 손 조작 직접 확인 남음 |
 
 ## 다음 할 일
 
 1. (은지) 시뮬레이터로 손 조작 직접 확인: `Test_Eunji_Baking`(1 연습/2 장사/3 끝, Y 주전자, T 주걱, 초록일 때 틀 75° 돌리기), `Test_Eunji_Prologue`(트리거로 시작, G로 리모컨·폰, Enter 넘기기)
 2. (은지, `main`) `Base_Stall` XR Origin Tracking Origin Mode를 Floor로, 헤드셋으로 굽기·프롤로그 확인
-3. (아현) 시뮬레이터로 판매 손 조작 직접 확인(`Test_Ahyeon_Sales`, G로 붕어빵 잡아 봉투에) → `feature/sales` push → PR → `main` → 단톡 "아현 올림"
+3. (아현) 시뮬레이터로 판매 손 조작 직접 확인(`Test_Ahyeon_Sales`, G로 붕어빵 잡아 봉투에). PR #3은 `main`에 합침
 4. (팀) 지은·전화·엔딩·타이머 담당 정하기, 닫힌 2구 틀 모델 받기(진혁)
 5. 12/6 1차 마감 전 단톡에 "은지 올림" + 개발일지
 

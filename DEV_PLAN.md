@@ -128,6 +128,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 테스트: 인스펙터에서 붕어빵 상태를 Perfect/Raw로 바꿔 두고, G로 잡아 봉투에 넣어 금액(완벽 2 = 1,000만, 덜 익음 2 + 완벽 1 = 900만) 확인. 30초 기다려 떠나는지, `Missed` 증가 확인.
 스크린샷: `F2_Customer_Order.png`(말풍선·링·0/n), `F2_Payment.png`(+금액 글자), `F2_Leave_Angry.png`(빨간 링·흥)
+상태: PR #3으로 `main`에 합침. 만든 파일: `BagBox`, `Customer`, `OrderBubble`, `SalesManager`, `SalesTestPhase`(테스트 전용), `INT_Sales`. 남은 것: 시뮬레이터 손 조작 확인, 헤드셋
 
 ---
 

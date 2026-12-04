@@ -3,7 +3,7 @@
 3조 확장현실디자인 VR 기말 프로젝트. 결혼자금을 날린 두가 지은 몰래 붕어빵을 팔아 120초 안에 3,500만 원을 모으는 메타 퀘스트 게임.
 
 - Unity **6000.0.80f1**, URP, XRI 3.1.3 + OpenXR(Meta Quest), 테스트는 XR Device Simulator
-- 지금 상태: 공통 준비·굽기(F1)·프롤로그(F5) `main`에 합침, 판매(F2) 진행 중. 자세한 건 [PROGRESS.md](PROGRESS.md)
+- 지금 상태: 공통 준비·굽기(F1)·프롤로그(F5)·판매(F2) `main`에 합침. 지은·전화·엔딩·타이머는 담당 미정. 자세한 건 [PROGRESS.md](PROGRESS.md)
 - 체험: 이동 없이 제자리에서 손과 숙이기만. 시작 안내 → 거실 프롤로그 → 연습 손님 → 장사 120초 → 결과·엔딩
 
 ## 문서 안내
@@ -59,7 +59,7 @@ DuBungeoppang/
 │  │  └─ Bungeoppang_RealReference.md
 │  ├─ _Project/               우리가 만드는 것 (기능마다 폴더, 각 폴더에 Scripts/ · Prefabs/)
 │  │  ├─ Shared/              Shop.cs, Fish.cs, Mold.cs — 같이 쓰는 값 (main에서만 고침, 공통 준비 담당 은지)
-│  │  ├─ Sales/               판매: Customer, BagBox, INT_Sales (아현 · feature/sales)
+│  │  ├─ Sales/               판매: Customer, BagBox, OrderBubble, SalesManager, SalesTestPhase, INT_Sales (아현 · PR #3 합침)
 │  │  ├─ Baking/              굽기: MoldStation, Kettle, BeanScoop, Dial, ReturnHome, BakingTestPhase, Fish·INT_Baking 프리팹 (은지 · PR #1 합침)
 │  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (미정 · feature/jieun)
 │  │  ├─ Prologue/            시작 안내·프롤로그: Prologue, HeightCalibration, ScreenFader, INT_Prologue (은지 · PR #2 합침)
