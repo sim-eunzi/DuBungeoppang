@@ -119,6 +119,7 @@ public class Jieun : MonoBehaviour
     Vector3 phoneHomePos;
     Quaternion phoneHomeRot;
     Renderer bellRenderer;
+    Renderer[] textBoardRenderers;
 
     AudioSource sfx, loop, walk, ring, voice;
     TextMesh boardTitle, boardIconText, headText, hiddenIcon;
@@ -164,6 +165,7 @@ public class Jieun : MonoBehaviour
         phoneHomePos = phone.position;
         phoneHomeRot = phone.rotation;
         bellRenderer = deskBell.GetComponentInChildren<Renderer>();
+        textBoardRenderers = textBoard.GetComponentsInChildren<Renderer>();
 
         sfx = MakeSource(transform, false, 0f);
         voice = MakeSource(transform, false, 0f);
@@ -308,6 +310,7 @@ public class Jieun : MonoBehaviour
         boardGlow.enabled = false;
         vignette.enabled = false;
         hiddenIcon.gameObject.SetActive(false);
+        foreach (var r in textBoardRenderers) r.enabled = true;
         if (Shop.Phase != ShopPhase.Result)
         {
             jieun.gameObject.SetActive(false);
@@ -582,6 +585,8 @@ public class Jieun : MonoBehaviour
     {
         if (boardCard == null) return;
         boardCard.gameObject.SetActive(!string.IsNullOrEmpty(text));
+        // 이벤트 중 안내가 없으면 빈 검은 글자판도 숨긴다(통화 대사만 보이게). 끝나면 Clear에서 되돌림
+        if (Shop.EventActive) foreach (var r in textBoardRenderers) r.enabled = !string.IsNullOrEmpty(text);
         if (string.IsNullOrEmpty(text)) return;
         boardTitle.text = text;
         boardIcon.sharedMaterial.color = accent;
