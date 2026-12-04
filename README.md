@@ -3,7 +3,7 @@
 3조 확장현실디자인 VR 기말 프로젝트. 결혼자금을 날린 두가 지은 몰래 붕어빵을 팔아 120초 안에 3,500만 원을 모으는 메타 퀘스트 게임.
 
 - Unity **6000.0.80f1**, URP, XRI 3.1.3 + OpenXR(Meta Quest), 테스트는 XR Device Simulator
-- 지금 상태: 공통 준비·굽기(F1)·프롤로그(F5)·판매(F2) `main`에 합침. 지은·전화·엔딩·타이머는 담당 미정. 자세한 건 [PROGRESS.md](PROGRESS.md)
+- 지금 상태: 공통 준비·굽기(F1)·프롤로그(F5)·판매(F2) `main`에 합침. 남은 지은·전화(A)와 엔딩·타이머(B)는 은지·아현이 12/5 23시까지 만듦. 자세한 건 [PROGRESS.md](PROGRESS.md)
 - 체험: 이동 없이 제자리에서 손과 숙이기만. 시작 안내 → 거실 프롤로그 → 연습 손님 → 장사 120초 → 결과·엔딩
 
 ## 문서 안내
@@ -19,6 +19,9 @@
 | [Docs/Design/DesignDoc.pdf](Docs/Design/DesignDoc.pdf) | 전원 | 설계서 초안(41쪽): 판정과 숫자의 기준 |
 | [Docs/Design/AssetSources.pdf](Docs/Design/AssetSources.pdf) | 전원 | 에셋출처(4쪽) |
 | [Docs/Design/PlanningPresentation.pptx](Docs/Design/PlanningPresentation.pptx) | 전원 | 기획발표 슬라이드 |
+| [Docs/Plan/RemainingWork_Roles_1203.pdf](Docs/Plan/RemainingWork_Roles_1203.pdf) | 전원 | 남은 작업과 역할 배분(12/3, PM): 날짜표, 순서, 지금 상태, 사람별 할 일, 정할 것 6개 |
+| [Docs/Plan/Guide_EunjiAhyeon_1203.pdf](Docs/Plan/Guide_EunjiAhyeon_1203.pdf) · [Guide_Duwon](Docs/Plan/Guide_Duwon_1203.pdf) · [Guide_Jinhyeok](Docs/Plan/Guide_Jinhyeok_1203.pdf) | 각자 | 사람별 가이드(Claude에게 할 말 예시 포함) |
+| [Docs/DevLog/DevLog_1203.pdf](Docs/DevLog/DevLog_1203.pdf) | 전원 | 12/2 팀 개발일지 |
 | [Assets/_Team/Asset_Sources.md](Assets/_Team/Asset_Sources.md) | 전원 | 에셋 출처·라이선스, 같은 물건 중 추천 모델 |
 | [Assets/_Team/Bungeoppang_RealReference.md](Assets/_Team/Bungeoppang_RealReference.md) | 모델·배치 | 실제 붕어빵 노점 기준(모양, 크기, 색) |
 
@@ -46,6 +49,8 @@ DuBungeoppang/
 ├─ README.md · PROGRESS.md · DEV_PLAN.md · CLAUDE.md
 ├─ Docs/
 │  ├─ Design/                 팀 기획 문서 (DevSpec, DevGuide, DesignDoc, AssetSources .pdf, PlanningPresentation .pptx)
+│  ├─ Plan/                   남은 작업·역할 배분과 사람별 가이드 (12/3)
+│  ├─ DevLog/                 팀 개발일지 PDF (두원 개인 일지는 Docs/DevLog_Duwon.md 예정)
 │  └─ Screenshots/            작업 스크린샷·GIF (작업ID_보는곳.png/.gif, Unity가 임포트하지 않음)
 ├─ .claude/skills/
 │  └─ unity-screenshot/       스크린샷 찍는 Claude 스킬
@@ -61,15 +66,16 @@ DuBungeoppang/
 │  │  ├─ Shared/              Shop.cs, Fish.cs, Mold.cs — 같이 쓰는 값 (main에서만 고침, 공통 준비 담당 은지)
 │  │  ├─ Sales/               판매: Customer, BagBox, OrderBubble, SalesManager, SalesTestPhase, INT_Sales (아현 · PR #3 합침)
 │  │  ├─ Baking/              굽기: MoldStation, Kettle, BeanScoop, Dial, ReturnHome, BakingTestPhase, Fish·INT_Baking 프리팹 (은지 · PR #1 합침)
-│  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (미정 · feature/jieun)
+│  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (A · feature/jieun · Test_Jieun)
 │  │  ├─ Prologue/            시작 안내·프롤로그: Prologue, HeightCalibration, ScreenFader, INT_Prologue (은지 · PR #2 합침)
-│  │  └─ EndingHUD/           결과·엔딩·타이머: INT_Ending, INT_HUD (미정 · feature/ending-hud)
+│  │  ├─ EndingHUD/           결과·엔딩·타이머: INT_HUD, INT_Ending (B · feature/ending-hud · Test_Ending)
+│  │  └─ Layout/              메인 씬 에셋 (두원 · feature/main-scene, 예정)
 │  ├─ Scenes/
 │  │  ├─ Base_Stall.unity          공용 기본 씬, XR 설정 포함 (main에서만 고침)
 │  │  ├─ Test_Eunji_Layout.unity   배치·굽는 화면 설계 씬 (XR 없음)
 │  │  ├─ Test_Eunji_Baking.unity   굽기 테스트 (키보드 1 연습 / 2 장사 / 3 끝)
 │  │  ├─ Test_Eunji_Prologue.unity 프롤로그 테스트 (Enter 단계 넘기기, P 거실 건너뛰기)
-│  │  └─ Test_<이름>_<기능>  각자 Base_Stall을 복사한 테스트 씬 · Main은 선두원
+│  │  └─ Test_Jieun / Test_Ending   A·B 테스트 씬(Base_Stall 복사) · Main은 선두원
 │  └─ Settings/               URP 설정
 ├─ Packages/manifest.json     패키지 목록
 └─ ProjectSettings/
@@ -101,7 +107,10 @@ DuBungeoppang/
 |---|---|---|
 | 심은지 | 공통 준비, 굽기(F1), 프롤로그(F5) | `main`(공통), `feature/baking`, `feature/prologue` |
 | 송아현 | 판매(F2) | `feature/sales` |
-| 미정 | 지은 지나가기(F3)·전화(F4), 엔딩(F6)·타이머(F7) | `feature/jieun`, `feature/ending-hud` |
+| 은지·아현 A | 지은 지나가기(F3)·전화(F4) | `feature/jieun` |
+| 은지·아현 B | 엔딩(F6)·타이머(F7) | `feature/ending-hud` |
+| 선두원 | 메인 씬 옮기기(F8·F9), Quest 확인(F10), 통합(F14), 최종 빌드 | `feature/main-scene`, `feature/integration` |
+| 배진혁 | 결정·에셋·체험 테스트(F16)·결과물 확정(F17)·발표 | (저장소 밖) |
 
 - 공용 파일(`_Project/Shared/`, `Packages/`, `ProjectSettings/`, `Base_Stall`)은 `main`에서만 고친다. 기능 브랜치에서는 자기 폴더와 자기 테스트 씬만.
 - 공용 값이 더 필요하면 작은 브랜치로 `main`에 먼저 합치고, 기능 브랜치에서 `git merge main`.
@@ -113,4 +122,4 @@ DuBungeoppang/
 - 다 되면 `INT_이름` 프리팹 + 단톡 "OO 올림"
 - 안 정한 건 설계서 추천안대로, 막히면 24시간 안에 단톡
 - 파일 이름은 영어로만
-- 12/6 1차 마감, 12/7 통합, 12/9 발표. 12/6 이후 새 기능 없음
+- 12/5(토) 23시 만들기 마감(24시까지 `main`에 합침), 12/6 20시 통합 PR, 12/7 21시 팀 모델·22시 `main` 고정, 12/9 발표. 12/5 23시 이후 새 기능 없음

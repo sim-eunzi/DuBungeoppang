@@ -19,11 +19,23 @@
 | S 공통 준비 (S-01~S-12) | 은지 | `main` | `Assets/_Project/Shared/` | `Base_Stall` |
 | F2 판매 | 아현 | `feature/sales` | `Assets/_Project/Sales/` | `Test_Ahyeon_Sales` |
 | F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
-| F3 지은 지나가기 + F4 전화 | 미정 | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_<이름>_Jieun` |
+| F3 지은 지나가기 + F4 전화 (A) | 은지·아현 중 A | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_Jieun` |
 | F5 시작 안내·프롤로그 | 은지 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_Eunji_Prologue` |
-| F6 결과·엔딩 + F7 타이머·동전 | 미정 | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_<이름>_Ending` |
+| F6 결과·엔딩 + F7 타이머·동전 (B) | 은지·아현 중 B | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_Ending` |
+| F8~F10 메인 씬 옮기기 | 두원 | `feature/main-scene` | `Assets/_Project/Layout/` | `Main` (+ `Docs/DevLog_Duwon.md`) |
+| F14 통합 | 두원 | `feature/integration` | 메인 씬에 `INT_` 6개 | `Main` |
 
-확정된 것: 공통 준비와 굽기(F1)는 은지, 판매(F2)는 아현. 나머지는 미정이고, 정해지면 이 표와 각 기능 제목의 담당을 고친다. 담당이 정해지지 않아도 브랜치·폴더 이름은 이대로 쓴다.
+12/3 역할 배분([Docs/Plan/RemainingWork_Roles_1203.pdf](Docs/Plan/RemainingWork_Roles_1203.pdf)): 끝난 것은 공통 준비·굽기·프롤로그(은지), 판매(아현). 남은 네 기능은 은지·아현이 **A(지은 F3·F4)**와 **B(엔딩 F6·F7)**로 나눠 맡는다(누가 A, B인지는 둘이 정해 이 표에 적는다). A와 B는 서로 기다리지 않는다: B는 테스트 키로 `Shop.Caught("테스트")`를 불러 들킨 상황을 만든다. 12/4 23시까지 A가 지은 등장·경고를 못 끝내면 12/5에 B가 전화(F4)를 맡는다. 두원은 메인 씬 옮기기·Quest 확인·통합·최종 빌드, 진혁은 결정·에셋·체험 테스트·결과물 확정·발표 준비. 사람별 가이드: [은지·아현](Docs/Plan/Guide_EunjiAhyeon_1203.pdf), [두원](Docs/Plan/Guide_Duwon_1203.pdf), [진혁](Docs/Plan/Guide_Jinhyeok_1203.pdf).
+
+### 마감 (12/3 개정, 모두 밤)
+
+| 언제 | 무엇 |
+|---|---|
+| 12/4 23시 | 두원 메인 씬 PR(`feature/main-scene`), A 지은 등장·경고 진행 공유, B 타이머 |
+| **12/5 23시** | **만들기 마감**: `feature/jieun`(INT_Jieun), `feature/ending-hud`(INT_HUD, INT_Ending) PR. 24시까지 서로 확인하고 `main`에 합침. 이후 새 기능 없음 |
+| 12/6 20시 | 두원 통합 PR(`feature/integration`) → 은지·아현이 바로 합치고 버그 수정, 큐브 → 팀 모델 시작. 21시부터 체험자 3명 |
+| 12/7 21시 | 팀 모델 교체·버그 수정 `main`에. 22시 `main` 고정 → 최종 빌드 |
+| 12/8 | 작업 없음(급한 버그는 진혁에게 먼저) · 12/9 최종발표 |
 
 공용 파일(`Shop`, `Fish`, `Mold`)은 공통 준비 담당(은지)이 `main`에서만 고친다. 다른 기능은 이 값을 읽거나 정해진 함수만 불러서, 공용 파일에서 컨플릭트가 나지 않게 한다.
 
@@ -155,13 +167,13 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F3. 지은 지나가기·숨기 — 미정 · `feature/jieun`
+## F3. 지은 지나가기·숨기 — A · `feature/jieun`
 
 설계서: p17~19, p25(숫자 표)
 완료 기준: 20cm 숙이면 숨음, 안 숨은 채 1초면 들킴.
 만들 파일(`Jieun/`): `Jieun.cs`(전화와 같이), `INT_Jieun.prefab`. `Shop.EventActive`, `Shop.Caught(이유)`만 부른다
 
-- [ ] F3-01 시각표: 장사 30초(경고 5초, 보는 구간 35~38초, 끝 41초), 92초(경고 3초, 95~98초, 끝 101초)
+- [ ] F3-01 시각표: 장사 30초(경고 5초, 보는 구간 35~38초, 끝 41초), 92초(경고 3초, 95~98초, 끝 101초). 먼저 30초·55초·92초로 건너뛰는 테스트 키부터 넣는다
 - [ ] F3-02 경고: 왼쪽 끝에서 가운데(앞 5m)까지 `Vector3.MoveTowards`(속도 = 4m ÷ 경고 초), 머리 위 빨간 경고 링·느낌표, 메뉴판 테두리 빛, 글자판 안내 + 3·2·1, 하이힐 발소리·경고음·양손 진동 0.3초
 - [ ] F3-03 숨음 판정(둘 중 하나): 머리 높이 `XROrigin.CameraInOriginSpaceHeight ≤ Shop.BaseEyeHeight - 0.20`, 또는 메뉴판(`isSelected`, 머리에서 30cm 안, 거리 쪽 방향에서 60° 안). 숨으면 화면 가장자리 어둡게 + "숨음" 아이콘
 - [ ] F3-04 보는 구간 3초: 매 프레임 판정, 안 숨은 시간 1.0초 연속이면 `Shop.Caught("숨지 않았어요")`. 다시 숨으면 0. 안 숨는 순간 "어…?"·심장 소리·빨간 테두리·강한 진동
@@ -174,7 +186,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F4. 지은 전화 — 미정 · `feature/jieun`
+## F4. 지은 전화 — A · `feature/jieun`
 
 설계서: p19~20, p25~26(숫자 표)
 완료 기준: 귀에 대면 받기, 질문 뒤 탁상 벨 치면 성공.
@@ -210,12 +222,12 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F6. 결과와 엔딩 3개 — 미정 · `feature/ending-hud`
+## F6. 결과와 엔딩 3개 — B · `feature/ending-hud`
 
 설계서: p3~4(흐름·엔딩), p20(실패 순서)
 완료 기준: 120초 끝 결과 카드 → 엔딩, 들키면 바로 현행범.
 
-- [ ] F6-01 결과 카드 8초: 모은 돈과 %, 완벽·덜 익음 수, 최고 콤보, 놓친 손님
+- [ ] F6-01 결과 카드 8초: 모은 돈과 목표 대비 %, 완벽·덜 익음·탄 수, 최고 콤보, 놓친 손님. 탄 수는 틀 한 번(2마리) 단위라 `Mold.BurntCount / 2`
 - [ ] F6-02 엔딩 패널 프리팹 1개(매대 너머 World Space Canvas): 엔딩 이름, 그림 1장, 글자 2~3줄
   - 본전 같은 소리: 안 들키고 3,500만 이상 (`Art/Ending/Ending_Clear.png`)
   - 잔금 펑크: 안 들키고 3,500만 미만 (`Ending_Shortfall.png`)
@@ -230,9 +242,9 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F7. 타이머·동전 카운터 — 미정 · `feature/ending-hud`
+## F7. 타이머·동전 카운터 — B · `feature/ending-hud`
 
-- [ ] F7-01 기둥에 고정된 원형 타이머 120초 + "D-" 표시(120초 = 60일)
+- [ ] F7-01 기둥에 고정된 원형 타이머 + 잔금일까지 남은 날 "D-": 장사 120초 동안 D-60 → D-0(2초에 하루). `Shop.TimeLeft`를 읽기만
 - [ ] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신
 
 만들 파일(`EndingHUD/`): `TimerHUD.cs`(`Shop.TimeLeft`, `Shop.Money`를 읽기만), `INT_HUD.prefab`.
@@ -241,12 +253,13 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## P1. 통합 이후 (12/7~8)
+## P1. 통합 이후 (12/6~7)
 
-- [ ] F14 메인 씬 통합: 처음부터 엔딩까지 한 번에 — 선두원
-- [ ] F15 큐브 → 모델, 글자 화면 → 영상·그림 — 전원
-- [ ] F16 숫자 맞추기: 팀 밖 3명 중 2명 클리어, `perfectPrice`만 400~700 사이에서 — 배진혁
-- [ ] F17 빌드와 시연 영상 — 배진혁
+- [ ] F10 Quest 확인: 키 150cm대·180cm대 2명이 손 닿음, 20cm 숙여 숨기, 손님·지은 보임, 폰 귀에 대고 굽기·벨, 안경 없이 글자 — 두원·진혁 (12/5)
+- [ ] F14 메인 씬 통합: `INT_Prologue` → `INT_Baking` → `INT_Sales` → `INT_Jieun` → `INT_HUD` → `INT_Ending` 순서로 넣고 처음부터 엔딩까지, 20시까지 `feature/integration` PR — 두원 (12/6). 메인 씬의 손님·봉투 모델은 끄고 `INT_Sales` 것을 씀
+- [ ] F15 큐브 → 팀 모델, 글자 화면 → 영상·그림 — 은지·아현 (12/6 시작, 12/7 21시까지)
+- [ ] F16 숫자 맞추기: 팀 밖 3명 중 2명 클리어, `perfectPrice`만 400~700 사이에서 — 진혁 (12/6 21시)
+- [ ] F17 최종 빌드(12/7 22시 `main` 고정), 시연 영상(클리어 1판·들킴 1판), 발표 캡처 — 두원·진혁 (12/7)
 
 P2(PM이 고를 때만): F18 인증샷·지인 손님·영상통화, F19 지은이 줄에 섬·엔딩 2개·밤 3번.
 만들지 않는 것: 걷기·텔레포트 이동, 의심 게이지, 주식 재투자, 무작위 주문, 음성 인식, 글자 선택지.
