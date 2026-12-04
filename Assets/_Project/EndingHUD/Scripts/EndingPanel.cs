@@ -140,9 +140,9 @@ public class EndingPanel : MonoBehaviour
         panel = canvas.transform;
         panelGroup = panel.gameObject.AddComponent<CanvasGroup>();
         EndingUI.Box("Bg", panel, Vector2.zero, new Vector2(1500, 1150), EndingUI.Navy);
-        title = EndingUI.Label("Title", panel, font, new Vector2(0, 480), new Vector2(1400, 130), 96, EndingUI.Orange);
-        picture = EndingUI.New<RawImage>("Picture", panel, new Vector2(0, 90), new Vector2(1040, 585));
-        body = EndingUI.Label("Text", panel, font, new Vector2(0, -400), new Vector2(1400, 260), 50, EndingUI.Cream);
+        title = EndingUI.Label("Title", panel, font, new Vector2(0, 470), new Vector2(1400, 130), 96, EndingUI.Orange);
+        picture = EndingUI.New<RawImage>("Picture", panel, new Vector2(0, 130), new Vector2(960, 540));
+        body = EndingUI.Label("Text", panel, font, new Vector2(0, -320), new Vector2(1400, 260), 54, EndingUI.Cream);
         panel.gameObject.SetActive(false);
     }
 
