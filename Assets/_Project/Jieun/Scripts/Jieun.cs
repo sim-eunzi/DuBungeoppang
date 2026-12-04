@@ -610,7 +610,8 @@ public class Jieun : MonoBehaviour
         t.root.SetParent(transform, false);
         t.root.position = pos;
         var bg = MakeQuad("Bg", t.root, Mat(RoundedRect(256, 56, 28), new Color(0.08f, 0.07f, 0.11f, 0.95f)));
-        bg.transform.localScale = new Vector3(0.2f, 0.044f, 1f);
+        bg.transform.localPosition = new Vector3(0.012f, 0f, 0f);
+        bg.transform.localScale = new Vector3(0.23f, 0.044f, 1f);
         var icon = MakeQuad("Icon", t.root, Mat(RoundedRect(64, 64, 32), warnRed));
         icon.transform.localPosition = new Vector3(-0.074f, 0f, -0.001f);
         icon.transform.localScale = Vector3.one * 0.03f;
