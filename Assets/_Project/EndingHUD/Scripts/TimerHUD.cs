@@ -124,8 +124,8 @@ public class TimerHUD : MonoBehaviour
         bar.sprite = EndingUI.White;
         bar.type = Image.Type.Filled;
         bar.fillMethod = Image.FillMethod.Horizontal;
-        stampMark = EndingUI.Box("Stamp", root, new Vector2(118, 50), new Vector2(110, 110), new Color(0.9f, 0.2f, 0.2f, 0.9f), EndingUI.Disc);
-        var ok = EndingUI.Label("Text", stampMark.transform, font, Vector2.zero, new Vector2(110, 110), 30, Color.white);
+        stampMark = EndingUI.Box("Stamp", root, new Vector2(165, 75), new Vector2(100, 100), new Color(0.9f, 0.2f, 0.2f, 0.9f), EndingUI.Disc);
+        var ok = EndingUI.Label("Text", stampMark.transform, font, Vector2.zero, new Vector2(100, 100), 28, Color.white);
         ok.text = "잔금\nOK";
         stampMark.transform.localRotation = Quaternion.Euler(0, 0, 15f);
         stampMark.gameObject.SetActive(false);

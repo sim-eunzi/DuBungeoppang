@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public static class EndingUI
 {
     // 설계서 화풍 색: 남색, 주황, 크림, 갈색, 하늘색
-    public static readonly Color Navy = new Color32(0x1E, 0x22, 0x35, 0xF2);
+    public static readonly Color Navy = new Color32(0x1E, 0x22, 0x35, 0xFF);
     public static readonly Color Orange = new Color32(0xE8, 0xA3, 0x3D, 0xFF);
     public static readonly Color Cream = new Color32(0xFB, 0xF3, 0xE4, 0xFF);
     public static readonly Color Brown = new Color32(0x8A, 0x45, 0x17, 0xFF);
