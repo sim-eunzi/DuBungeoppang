@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7000992429433269814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 888388050188826029}
+  - component: {fileID: 3392703397126186505}
+  m_Layer: 0
+  m_Name: INT_Jieun
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &888388050188826029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000992429433269814}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3392703397126186505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7000992429433269814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2590dde8c5b39472394f2baa6ad4097a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  xrOrigin: {fileID: 0}
+  jieun: {fileID: 0}
+  pathStart: {fileID: 0}
+  pathEnd: {fileID: 0}
+  menuBoard: {fileID: 0}
+  textBoard: {fileID: 0}
+  phone: {fileID: 0}
+  deskBell: {fileID: 0}
+  leftHand: {fileID: 0}
+  rightHand: {fileID: 0}
+  businessSeconds: 120
+  pass1At: 30
+  pass1Warn: 5
+  pass2At: 92
+  pass2Warn: 3
+  lookSeconds: 3
+  leaveSeconds: 3
+  walkMeters: 4
+  caughtAfter: 1
+  crouchDrop: 0.2
+  boardDistance: 0.3
+  boardAngle: 60
+  streetDirection: {x: 0, y: 0, z: 1}
+  boardReturnDelay: 1
+  callAt: 55
+  ringSeconds: 8
+  missedGap: 2
+  answerDistance: 0.2
+  answerHold: 0.3
+  earDistance: 0.45
+  earAwayLimit: 2
+  lineSeconds: 2
+  bellWindow: 4
+  bellBlinkFrom: 2
+  bellDistance: 0.08
+  phoneReturnDelay: 1
+  chatAnchor: {x: 0, y: 1.29, z: 0.665}
+  bubbleSize: {x: 0.36, y: 0.075}
+  bubbleGap: 0.09
+  bubbleShift: 0.07
+  jieunColor: {r: 1, g: 0.82, b: 0.89, a: 1}
+  duColor: {r: 1, g: 0.95, b: 0.66, a: 1}
+  awayColor: {r: 1, g: 0.55, b: 0.55, a: 1}
+  warnRed: {r: 0.93, g: 0.27, b: 0.32, a: 1}
+  calmBlue: {r: 0.4, g: 0.65, b: 1, a: 1}
+  okGreen: {r: 0.33, g: 0.78, b: 0.45, a: 1}
+  callPink: {r: 1, g: 0.5, b: 0.68, a: 1}
+  bellYellow: {r: 1, g: 0.8, b: 0.22, a: 1}
+  timerPosition: {x: 0.25, y: 1.215, z: 0.683}
+  timerRadius: 0.042
+  midAmplitude: 0.5
+  strongAmplitude: 1
+  hapticSeconds: 0.3
+  font: {fileID: 12800000, guid: ef1f26ddb37294c85a73234555ce95a0, type: 3}
+  lineMaterial: {fileID: 2100000, guid: f2e4cba44f6d84f23b072e858d7789a8, type: 2}
+  overlayMaterial: {fileID: 2100000, guid: 021d6dd9253b3420b96f74bb8c4c4f7a, type: 2}
+  heels: {fileID: 8300000, guid: e7b4336fd205e48e3a96900f4169b9ec, type: 3}
+  alarm: {fileID: 8300000, guid: 892365b51187f4285a802cbf8e163473, type: 3}
+  beep: {fileID: 8300000, guid: 7afd00254003041cf8b122c8df2390c5, type: 3}
+  heartbeat: {fileID: 8300000, guid: 8d7ef4fa2ff8e4274abf3183cd2efd0d, type: 3}
+  sigh: {fileID: 8300000, guid: 31a9f3c5534fb4cd18658a7a0bb4d8fb, type: 3}
+  vHuh: {fileID: 8300000, guid: 70cebbeeb703243118e2465b9d5fdc46, type: 3}
+  ringtone: {fileID: 8300000, guid: ec47b1eb5c7334d34a4ae4a878ee8f40, type: 3}
+  sms: {fileID: 8300000, guid: 9c646f91511ff4644873f0827f222bef, type: 3}
+  bell: {fileID: 8300000, guid: 9789eaa8e6b284dcf8d5896a87b4b30f, type: 3}
+  success: {fileID: 8300000, guid: 48ad819c0cf7f4cd381d3175bb76792b, type: 3}
+  vWhere: {fileID: 8300000, guid: 15c23cd5003384b98937d9a80c4c845f, type: 3}
+  vSizzle: {fileID: 8300000, guid: eaadc5e00e4eb44338c91306c31e80c5, type: 3}
+  vBye: {fileID: 8300000, guid: 050fe6c25d1604b069801b5f46dfcef6, type: 3}
+  vHello: {fileID: 8300000, guid: 9712a437bddd64dfc888dd9807ba6ce3, type: 3}
+  vHoney: {fileID: 8300000, guid: b02810bde719746528b6803ed58faf88, type: 3}
+  vOvertime: {fileID: 8300000, guid: 128a8587257a94db4bd6def8cfbbf829, type: 3}
+  vMicrowave: {fileID: 8300000, guid: cd3ac3efd127842c5a7917d0f3fe6927, type: 3}
