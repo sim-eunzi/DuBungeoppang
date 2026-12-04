@@ -57,8 +57,8 @@ public class MoldStation : MonoBehaviour
     public int comboBonusMax = 400;
 
     [Header("색")]
-    public Color rimGreen = new Color(0.2f, 0.9f, 0.3f);
-    public Color rimRed = new Color(0.8f, 0.1f, 0.1f);
+    public Color rimGreen = new Color(0.45f, 0.72f, 0.42f);
+    public Color rimRed = new Color(0.82f, 0.38f, 0.30f);
     public Color handleHeld = new Color(1f, 1f, 0.8f);
     public Color handleWarn = new Color(1f, 0.5f, 0f);
 
@@ -88,6 +88,7 @@ public class MoldStation : MonoBehaviour
     Quaternion grabRotation;
     bool flippedThisGrab;
     XRBaseInputInteractor[] hands;
+    Vector3[] batterScale;
 
     public float BakeTime => bakeTime;
     public bool WantsBeanHint => step == Step.Batter && Time.time - batterAt >= beanHintAfter;
@@ -97,6 +98,7 @@ public class MoldStation : MonoBehaviour
         rimBase = rim.material.color;
         handleBase = handleRenderer.material.color;
         lidAngle = lidOpenAngle;
+        batterScale = System.Array.ConvertAll(batter, b => b.transform.localScale);
         handle.selectEntered.AddListener(a => BeginGrab(a.interactorObject.transform));
         handle.selectExited.AddListener(_ => EndGrab());
         label.text = "";
@@ -141,6 +143,7 @@ public class MoldStation : MonoBehaviour
     {
         if (!kettle.IsTilted || Vector3.Distance(kettle.spout.position, pourPoint.position) > pourDistance) return;
         pourTime += Time.deltaTime;
+        SpreadBatter(pourTime / batterSeconds);
         if (pourTime < batterSeconds) return;
 
         step = Step.Batter;
@@ -184,7 +187,7 @@ public class MoldStation : MonoBehaviour
         dial.Show(bakeTime);
         rim.material.color = bakeTime < perfectFrom ? rimBase : bakeTime < burntFrom ? rimGreen : rimRed;
         steam.gameObject.SetActive(true);
-        steam.transform.localScale = Vector3.one * (bakeTime < perfectFrom ? 0.02f : 0.05f);
+        steam.transform.localScale = Vector3.one * (bakeTime < perfectFrom ? 0.5f : 1f);  // 김 파티클: 익을수록 커진다
         steam.material.color = bakeTime < burntFrom ? Color.white : Color.black;
 
         if (bakeTime >= autoDiscardAt)
@@ -320,6 +323,17 @@ public class MoldStation : MonoBehaviour
         dial.Show(0f);
         pourTime = 0f;
         step = Step.Empty;
+    }
+
+    // 붓는 동안 반죽이 가운데에서 홈 끝까지 퍼진다(30% → 100%)
+    void SpreadBatter(float fill)
+    {
+        float s = Mathf.Lerp(0.3f, 1f, Mathf.Clamp01(fill));
+        for (int i = 0; i < batter.Length; i++)
+        {
+            batter[i].SetActive(true);
+            batter[i].transform.localScale = Vector3.Scale(batterScale[i], new Vector3(s, 1f, s));
+        }
     }
 
     void ShowFilling(bool hasBatter, bool hasBeans)
