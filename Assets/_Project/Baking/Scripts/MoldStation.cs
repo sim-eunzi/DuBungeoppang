@@ -51,7 +51,11 @@ public class MoldStation : MonoBehaviour
     public float flipSeconds = 0.5f;
     public float judgeSeconds = 1f;
     public float moveSeconds = 0.5f;
-    public float liftSeconds = 0.2f;    // 홈에서 붕어빵이 들리는 시간
+    public float liftSeconds = 0.2f;
+    public Color perfectText = new Color(0.55f, 1f, 0.45f);
+    public Color rawText = new Color(0.95f, 0.88f, 0.7f);
+    public Color burntText = new Color(1f, 0.35f, 0.3f);
+    public Color[] comboColors = { new Color(1f, 0.9f, 0.3f), new Color(1f, 0.65f, 0.2f), new Color(1f, 0.4f, 0.45f), new Color(0.85f, 0.45f, 1f) };  // 콤보 2·3·4·5+    // 홈에서 붕어빵이 들리는 시간
 
     [Header("콤보 (만 원)")]
     public int comboBonus = 100;
@@ -88,7 +92,11 @@ public class MoldStation : MonoBehaviour
     XRBaseInputInteractor handHaptic;
     Quaternion grabRotation;
     bool flippedThisGrab;
-    bool lidOpening;                    // 꺼낼 때 뚜껑을 연다
+    bool lidOpening;
+    TextMesh labelShadow;
+    Vector3 labelPos, labelScale;
+    float sayAt;
+    bool sayPop;                    // 꺼낼 때 뚜껑을 연다
     XRBaseInputInteractor[] hands;
     Vector3[] batterScale;
 
@@ -104,6 +112,13 @@ public class MoldStation : MonoBehaviour
         handle.selectEntered.AddListener(a => BeginGrab(a.interactorObject.transform));
         handle.selectExited.AddListener(_ => EndGrab());
         label.text = "";
+        labelPos = label.transform.localPosition;
+        labelScale = label.transform.localScale;
+        labelShadow = Instantiate(label, label.transform);  // 글자 바로 뒤 그림자
+        labelShadow.name = "Shadow";
+        labelShadow.transform.localPosition = new Vector3(0.0018f, -0.0018f, 0.001f);  // 오른쪽 아래, 살짝 뒤
+        labelShadow.transform.localRotation = Quaternion.identity;
+        labelShadow.transform.localScale = Vector3.one;
         ShowFilling(false, false);
     }
 
@@ -129,7 +144,7 @@ public class MoldStation : MonoBehaviour
 
     void Update()
     {
-        if (Time.time >= sayUntil) label.text = "";
+        ShowLabel();
         ShowLid();
         ShowHandle();
 
@@ -225,17 +240,20 @@ public class MoldStation : MonoBehaviour
         Play(flipClip);
 
         string text;
+        Color textColor;
         if (result == BakeState.Perfect)
         {
             Mold.Combo++;
             text = "완벽!";
+            textColor = perfectText;
             Play(perfectClips[Mathf.Min(Mold.Combo, perfectClips.Length) - 1]);
             int bonus = Mathf.Min(comboBonus * (Mold.Combo - 1), comboBonusMax);
             if (bonus > 0)
             {
                 Shop.AddMoney(bonus, transform.position);
                 Play(coinClip);
-                text = $"콤보 {Mold.Combo}! +{bonus}만";
+                textColor = comboColors[Mathf.Min(Mold.Combo, comboColors.Length + 1) - 2];
+                text = $"콤보 {Mold.Combo}!\n<size=44><color=#FF6F00>+{bonus}만</color></size>";  // 금색 #FFB000을 리니어로
             }
             Buzz(flipper, strong, 0.15f);
         }
@@ -245,17 +263,19 @@ public class MoldStation : MonoBehaviour
             if (result == BakeState.Raw)
             {
                 text = "덜 익음";
+                textColor = rawText;
                 Buzz(flipper, mid, 0.1f);
             }
             else
             {
                 text = "탐 X";
+                textColor = burntText;
                 Mold.BurntCount += cells.Length;
                 Play(failClip);
                 StartCoroutine(BuzzTwice(flipper));
             }
         }
-        Say(text, judgeSeconds);
+        Say(text, judgeSeconds, textColor, true);
 
         // 뒤집기: 틀이 반 바퀴 돈다
         Quaternion from = flipPivot.localRotation, flipped = Quaternion.Euler(0f, 0f, 180f);
@@ -376,10 +396,29 @@ public class MoldStation : MonoBehaviour
         handleRenderer.material.color = warn ? handleWarn : hand != null ? handleHeld : handleBase;
     }
 
-    void Say(string text, float seconds)
+    void Say(string text, float seconds) => Say(text, seconds, Color.white, false);
+
+    // 판정 글자: 톡 커졌다가(pop) 위로 뜨며 사라진다. 그림자는 같은 글자를 뒤에 어둡게 하나 더 그린다.
+    void Say(string text, float seconds, Color color, bool pop)
     {
         label.text = text;
-        sayUntil = Time.time + seconds;
+        labelShadow.text = System.Text.RegularExpressions.Regex.Replace(text, "</?color[^>]*>", "");  // 그림자는 한 색
+        label.color = color.linear;  // 글자 셰이더가 감마 보정을 안 해서 미리 리니어로 바꾼다(안 하면 색이 바래 보임)
+        sayAt = Time.time;
+        sayUntil = sayAt + seconds;
+        sayPop = pop;
+    }
+
+    void ShowLabel()
+    {
+        if (Time.time >= sayUntil) label.text = labelShadow.text = "";
+        float t = Time.time - sayAt, k = Mathf.Clamp01(t / Mathf.Max(0.01f, sayUntil - sayAt));
+        float scale = !sayPop ? 1f : t < 0.12f ? Mathf.Lerp(0.4f, 1.3f, t / 0.12f) : t < 0.25f ? Mathf.Lerp(1.3f, 1f, (t - 0.12f) / 0.13f) : 1f;
+        label.transform.localScale = labelScale * scale;
+        label.transform.localPosition = labelPos + Vector3.up * (sayPop ? 0.03f * k : 0f);
+        float alpha = sayPop ? Mathf.Clamp01((1f - k) / 0.3f) : 1f;
+        var c = label.color; c.a = alpha; label.color = c;
+        labelShadow.color = new Color(0.15f, 0.08f, 0.05f, 0.8f * alpha);
     }
 
     void Play(AudioClip clip)
