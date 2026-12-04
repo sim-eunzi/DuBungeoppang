@@ -6,18 +6,18 @@
 
 ## 한눈에 보기
 
-- 지금 단계: **굽기·프롤로그·판매 `main`에 합침(PR #1~#3)**. 남은 P0 네 기능은 은지·아현이 **A(지은 F3·F4)**, **B(엔딩 F6·F7)**로 나눠 만드는 중. 두원은 메인 씬을 팀 저장소로 옮기는 중
+- 지금 단계: **굽기·프롤로그·판매·지은(A) `main`에 합침(PR #1~#5)**. 남은 P0는 아현의 **B(엔딩 F6·F7)**. 두원은 메인 씬을 팀 저장소로 옮기는 중
 - 다음 마감: **12/5(토) 23시 만들기 마감** → 24시까지 `main`에 합침 · 12/6 20시 통합 PR · 12/7 22시 `main` 고정 · 12/9 발표
-- P0 전체 진행률: **50 / 71 (70%)** (12/4 굽기 1구 틀 8개 4개 끝)
+- P0 전체 진행률: **64 / 71 (90%)** (12/4 지은 지나가기·전화 14개 끝)
 - 분담(12/3): 은지 = A 지은(F3·F4), 아현 = B 엔딩(F6·F7), 두원 = 메인 씬·Quest 확인·통합·최종 빌드, 진혁 = 결정·에셋·체험 테스트·결과물 확정·발표 준비. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
 
 ## 사람별 진행률
 
 | 사람 | 맡은 작업 | 완료 / 전체 | 진행률 |
 |---|---|---|---|
-| 심은지 | 공통 준비 S, 굽기 F1, 프롤로그 F5 | 34 / 34 | 100% (굽기 1구 틀 8개는 PR #4 리뷰 중) |
+| 심은지 | 공통 준비 S, 굽기 F1, 프롤로그 F5 | 34 / 34 | 100% (굽기 1구 틀 8개 PR #4 합침) |
 | 송아현 | 판매 F2 | 16 / 16 | 100% |
-| 심은지 (A) | 지은 지나가기 F3, 전화 F4 (12/5 23시) | 0 / 14 | 0% |
+| 심은지 (A) | 지은 지나가기 F3, 전화 F4 (12/5 23시) | 14 / 14 | 100% (PR #5 합침) |
 | 송아현 (B) | 결과와 엔딩 F6, 타이머·동전 F7 (12/5 23시) | 0 / 7 | 0% |
 | 배진혁 (PM) | 정할 것 6개 공지(12/4), 에셋 보충·소리 고르기, Quest 첫 빌드(12/5), 체험자 3명·숫자 F16(12/6), 결과물 확정 F17(12/7), 발표 준비(12/8) | 이 저장소 밖 | 단톡으로 확인 |
 | 선두원 | F8·F9 완료(개인 저장소) → 메인 씬 PR(12/4 23시), Quest 2명 확인 F10(12/5), 통합 F14(12/6 20시), 최종 빌드(12/7 22시) | 팀 저장소 Collaborator 수락함 | 단톡으로 확인 |
@@ -30,9 +30,9 @@
 |---|---|---|---|---|---|---|
 | S | 공통 준비 | 은지 | `main` | ✅ | 12 / 12 | [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽](Docs/Screenshots/S-05_Stall_CustomerSide.png), [XR Play](Docs/Screenshots/S-09_XR_Play.png) |
 | F2 | 판매 | 아현 | `main`에 합침 ([PR #3](https://github.com/sim-eunzi/DuBungeoppang/pull/3)) | ✅ 큐브·팀 붕어빵 | 16 / 16 | [주문 말풍선](Docs/Screenshots/F2_Customer_Order.png), [결제](Docs/Screenshots/F2_Payment.png), [재촉·흥](Docs/Screenshots/F2_Leave_Angry.png) |
-| F1 | 굽기 | 은지 | `main`에 합침 ([PR #1](https://github.com/sim-eunzi/DuBungeoppang/pull/1)), 1구 틀 8개는 `feature/baking` ([PR #4](https://github.com/sim-eunzi/DuBungeoppang/pull/4)) | ✅ 1구 틀 8개 (PR #4 리뷰 중) | 14 / 14 | [굽기 과정 GIF](Docs/Screenshots/F1_Baking_v2.gif), [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) · 1구 틀 8개(PR #4 합친 뒤 열림): [8마리 굽기 영상](Docs/Screenshots/F1_8Molds.mp4), [틀에서 꺼내기](Docs/Screenshots/F1_FlipOut_Close.mp4), [콤보 글자](Docs/Screenshots/F1_Combo.mp4) |
-| F3 | 지은 지나가기·숨기 | 은지(A) | `feature/jieun` | ⬜ | 0 / 8 | |
-| F4 | 지은 전화 | 은지(A) | `feature/jieun` | ⬜ | 0 / 6 | |
+| F1 | 굽기 | 은지 | `main`에 합침 ([PR #1](https://github.com/sim-eunzi/DuBungeoppang/pull/1)), 1구 틀 8개도 합침 ([PR #4](https://github.com/sim-eunzi/DuBungeoppang/pull/4)) | ✅ 1구 틀 8개 | 14 / 14 | [굽기 과정 GIF](Docs/Screenshots/F1_Baking_v2.gif), [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) · 1구 틀 8개: [8마리 굽기 영상](Docs/Screenshots/F1_8Molds.mp4), [틀에서 꺼내기](Docs/Screenshots/F1_FlipOut_Close.mp4), [콤보 글자](Docs/Screenshots/F1_Combo.mp4) |
+| F3 | 지은 지나가기·숨기 | 은지(A) | `main`에 합침 ([PR #5](https://github.com/sim-eunzi/DuBungeoppang/pull/5)) | ✅ | 8 / 8 | [경고](Docs/Screenshots/F3_Warning_v2.png), [숨음](Docs/Screenshots/F3_Hidden_v2.png), [안 숨음](Docs/Screenshots/F3_Caught_v2.png), [플레이 영상](Docs/Screenshots/F3F4_Guide_Play.mp4) |
+| F4 | 지은 전화 | 은지(A) | `main`에 합침 ([PR #5](https://github.com/sim-eunzi/DuBungeoppang/pull/5)) | ✅ | 6 / 6 | [전화 울림](Docs/Screenshots/F4_Ringing_v2.png), [벨 치기](Docs/Screenshots/F4_Bell_v2.png) |
 | F5 | 시작 안내·프롤로그 | 은지 | `main`에 합침 ([PR #2](https://github.com/sim-eunzi/DuBungeoppang/pull/2)) | ✅ 글자 화면 | 8 / 8 | [프롤로그 GIF](Docs/Screenshots/F5_Prologue.gif), [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
 | F6 | 결과와 엔딩 3개 | 아현(B) | `feature/ending-hud` | ⬜ | 0 / 5 | |
 | F7 | 타이머·동전 카운터 | 아현(B) | `feature/ending-hud` | ⬜ | 0 / 2 | |
@@ -60,7 +60,7 @@
 | 뚜껑 있는 틀 | ✅ 팀 1구 틀을 반으로 잘라 반쪽 뚜껑으로 씀 | 새 모델 필요 없음 | 진혁 |
 | 손님·지은 캐릭터 | 키 1.4m로 줄임 | 그대로 | 은지·아현, 두원 |
 | 설계서와 다르게 놓은 자리 | 틀 앞 32→21cm, 쟁반 50→54cm, 손님 100→150cm, 메뉴판 고리 1.30→1.45m | 그대로 쓰고 설계서 숫자를 고침 | 진혁 |
-| 지은 대사 소리 | `Audio/Voice_Temp` AI 음성 8줄 | AI 음성 + 글자판 자막 | A |
+| 지은 대사 소리 | ✅ `Audio/Voice_Temp` AI 음성 + 통화 말풍선으로 만듦 | 진혁이 12/5에 들어 보고 바꿀지 정함 | A |
 
 그 밖에:
 - ✅ **공용 씬 XR 높이 기준(Floor)**: 12/4 `main`에서 고침(0ad279e). 헤드셋에서 실제 키 확인은 아직
@@ -148,15 +148,19 @@
 | 12/4 | 은지 | 공용 씬 `Base_Stall` XR 높이 기준을 Floor로(`main` 0ad279e) | 에디터 시뮬레이터에서 눈높이 1.6m 그대로. 헤드셋 확인은 아직 |
 | 12/4 | 은지 | 굽기 1구 틀 8개(F1-11~14): 2줄×4개, 팀 1구 틀을 반으로 잘라 반쪽 뚜껑, 버너 4개, `INT_Baking`·테스트 씬 갱신, PR #4 | Play에서 코드로 확인(연습 8초·덜 익음/완벽/탐·콤보·15초 자동 버림), 콘솔 에러 0 |
 | 12/4 | 은지 | 굽는 판 디자인 다듬기: 퍼지는 반죽, 무쇠색 틀, 동그란 다이얼, 나무 손잡이, 김 파티클, 틀 밑 불빛. 뒤집은 뒤 홈에서 꺼내기, 판정·콤보 글자 색·그림자·튀는 효과. 영상 3개 | 진혁이 8구 판을 제안해서 의견 묻는 중 |
+| 12/4 | 은지 | `Base_Stall`에 1구 틀 8개 자리 반영(Spot_Mold1~8, 주걱·주전자·벨·쟁반 자리, 버너 2개 숨김) | `main` a51802f |
+| 12/4 | 은지 | 지은 지나가기(F3-01~08): 30초·92초에 걸어와 3초 봄, 20cm 숙이거나 메뉴판으로 가리면 숨음, 1초 넘게 안 숨으면 들킴, 메뉴판은 놓으면 1초 뒤 고리로. 테스트 키 7·8·9·C, `INT_Jieun` | Play에서 코드로 확인, 콘솔 에러 0 |
+| 12/4 | 은지 | 지은 전화(F4-01~06): 55초 울림 → 부재중 → 다시 울림, 귀에 대면 받기, 대사 3줄, 4초 안에 탁상 벨로 둘러대기, 귀에서 2초 넘게 떼면 들킴 | 소리는 귀로 확인함 |
+| 12/4 | 은지 | 지은 안내 디자인: 한 줄 띠(빨강 ! 경고, 흰색 i 안내, 초록 체크 성공), 숨는 법 그림 카드 2장, 폰·벨 빛나는 링과 "잡아서 귀에!"·"톡! 쳐요" 태그, 타이머 링, 통화 말풍선. 안내 없을 땐 빈 글자판 숨김. PR #5로 `main`에 합침 | 헤드셋 확인 아직. 손님 모델이 지은 몸을 가림(12/5 Quest 때 정함) |
 
 ## 다음 할 일
 
 1. ✅ A = 은지, B = 아현으로 정함(12/4)
 2. ✅ (A, `main`) `Base_Stall` XR 높이 기준 Floor(12/4)
-3. (A) `feature/jieun`, `Test_Jieun`: 30·55·92초 테스트 키 → F3-01~02 지은 등장·경고(12/4 23시 진행 공유) → F3-03~08 → F4 → `INT_Jieun` PR (12/5 23시)
+3. ✅ (A) 지은 지나가기·전화 `INT_Jieun`, PR #5로 `main`에 합침(12/4). 남은 것: 헤드셋 확인(그림 카드·태그 글자가 읽히는지, 벨 근처에 손을 두면 저절로 쳐지는지), 손님 모델이 지은 몸을 가리는 문제(12/5 Quest 때 두원·진혁과 정함), 지은 머리 위 눈 표시 ●가 Jua 폰트에 없음
 4. (B) `feature/ending-hud`, `Test_Ending`: F7 타이머(D-60→D-0) → F6 결과 카드·엔딩 3개 → `INT_HUD`, `INT_Ending` PR (12/5 23시)
 5. (은지·아현) 두원 메인 씬 PR(12/4 23시) 확인: "Files changed"에 지워진 파일(특히 `Sales/`)이 없으면 합치기
-6. ✅ (은지) 굽기 1구 틀 8개(PR #4). 남은 것: 진혁 답(8구 판 여부) 받고 PR #4 합치기, 아현에게 `BurntCount` = 마리 수 알리기, 헤드셋 확인
+6. ✅ (은지) 굽기 1구 틀 8개(PR #4 합침). 남은 것: 진혁 답(8구 판 여부), 아현에게 `BurntCount` = 마리 수 알리기, 헤드셋 확인
 7. 12/5 24시까지 서로 PR 확인하고 `main`에 합치기 → 12/6 20시 통합 PR 합치기, 큐브 → 팀 모델
 
 ## 지난 개발일지
