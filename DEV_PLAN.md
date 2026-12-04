@@ -21,7 +21,7 @@
 | F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
 | F3 지은 지나가기 + F4 전화 (A) | 은지 (A) | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_Jieun` |
 | F5 시작 안내·프롤로그 | 은지 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_Eunji_Prologue` |
-| F6 결과·엔딩 + F7 타이머·동전 (B) | 아현 (B) | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_Ending` |
+| F6 결과·엔딩 + F7 타이머·동전 (B) | 은지 (B, 12/4 아현에게서 넘겨받음) | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_Ending` |
 | F8~F10 메인 씬 옮기기 | 두원 | `feature/main-scene` | `Assets/_Project/Layout/` | `Main` (+ `Docs/DevLog_Duwon.md`) |
 | F14 통합 | 두원 | `feature/integration` | 메인 씬에 `INT_` 6개 | `Main` |
 
@@ -228,7 +228,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F6. 결과와 엔딩 3개 — 아현(B) · `feature/ending-hud`
+## F6. 결과와 엔딩 3개 — 은지(B) · `feature/ending-hud`
 
 설계서: p3~4(흐름·엔딩), p20(실패 순서)
 완료 기준: 120초 끝 결과 카드 → 엔딩, 들키면 바로 현행범.
@@ -248,7 +248,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F7. 타이머·동전 카운터 — 아현(B) · `feature/ending-hud`
+## F7. 타이머·동전 카운터 — 은지(B) · `feature/ending-hud`
 
 - [ ] F7-01 기둥에 고정된 원형 타이머 + 잔금일까지 남은 날 "D-": 장사 120초 동안 D-60 → D-0(2초에 하루). `Shop.TimeLeft`를 읽기만
 - [ ] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신
