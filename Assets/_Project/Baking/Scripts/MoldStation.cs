@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-// 2구 틀 하나의 굽기 단계: 빈 틀 → 반죽 → 굽는 중 → 뒤집어 꺼내는 중 → 빈 틀 (설계서 p9~11, 숫자 p21~23).
+// 1구 틀 하나(한 마리)의 굽기 단계: 빈 틀 → 반죽 → 굽는 중 → 뒤집어 꺼내는 중 → 빈 틀 (설계서 p9~11, 숫자 p21~23).
 // 판정은 거리·각도·타이머로만 한다. 같이 쓰는 값은 Fish.state, Mold.Combo/BurntCount/Tray, Shop.AddMoney/Phase.
 [RequireComponent(typeof(Mold))]
 public class MoldStation : MonoBehaviour
@@ -22,10 +22,10 @@ public class MoldStation : MonoBehaviour
     [Header("틀 부품")]
     public Transform pourPoint;
     public Transform flipPivot;     // 로컬 Z축(손잡이 방향)으로 돈다
-    public Transform lidPivot;      // 로컬 X축으로 열고 닫는다
-    public Transform[] cells = new Transform[2];
-    public GameObject[] batter = new GameObject[2];
-    public GameObject[] beans = new GameObject[2];
+    public Transform lidPivot;      // 로컬 X축으로 열고 닫는다(부모 LidHinge가 경첩 방향을 정한다)
+    public Transform[] cells = new Transform[1];
+    public GameObject[] batter = new GameObject[1];
+    public GameObject[] beans = new GameObject[1];
     public Renderer rim;
     public Renderer handleRenderer;
     public Renderer steam;
@@ -271,7 +271,7 @@ public class MoldStation : MonoBehaviour
         flipPivot.localRotation = to;
         yield return new WaitForSeconds(judgeSeconds - flipSeconds);
 
-        // 갈 곳: 빈 칸은 Mold.Tray[i]가 null인지로 센다. 칸은 떠나는 순간 잡아 둔다(두 틀이 같은 칸을 고르지 않게).
+        // 갈 곳: 빈 칸은 Mold.Tray[i]가 null인지로 센다. 칸은 떠나는 순간 잡아 둔다(여러 틀이 같은 칸을 고르지 않게).
         var target = new Transform[fish.Length];
         bool full = false;
         for (int i = 0; i < fish.Length; i++)
