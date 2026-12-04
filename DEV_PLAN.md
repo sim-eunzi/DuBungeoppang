@@ -19,13 +19,13 @@
 | S 공통 준비 (S-01~S-12) | 은지 | `main` | `Assets/_Project/Shared/` | `Base_Stall` |
 | F2 판매 | 아현 | `feature/sales` | `Assets/_Project/Sales/` | `Test_Ahyeon_Sales` |
 | F1 굽기 | 은지 | `feature/baking` | `Assets/_Project/Baking/` | `Test_Eunji_Baking` |
-| F3 지은 지나가기 + F4 전화 (A) | 은지·아현 중 A | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_Jieun` |
+| F3 지은 지나가기 + F4 전화 (A) | 은지 (A) | `feature/jieun` | `Assets/_Project/Jieun/` | `Test_Jieun` |
 | F5 시작 안내·프롤로그 | 은지 | `feature/prologue` | `Assets/_Project/Prologue/` | `Test_Eunji_Prologue` |
-| F6 결과·엔딩 + F7 타이머·동전 (B) | 은지·아현 중 B | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_Ending` |
+| F6 결과·엔딩 + F7 타이머·동전 (B) | 아현 (B) | `feature/ending-hud` | `Assets/_Project/EndingHUD/` | `Test_Ending` |
 | F8~F10 메인 씬 옮기기 | 두원 | `feature/main-scene` | `Assets/_Project/Layout/` | `Main` (+ `Docs/DevLog_Duwon.md`) |
 | F14 통합 | 두원 | `feature/integration` | 메인 씬에 `INT_` 6개 | `Main` |
 
-12/3 역할 배분([Docs/Plan/RemainingWork_Roles_1203.pdf](Docs/Plan/RemainingWork_Roles_1203.pdf)): 끝난 것은 공통 준비·굽기·프롤로그(은지), 판매(아현). 남은 네 기능은 은지·아현이 **A(지은 F3·F4)**와 **B(엔딩 F6·F7)**로 나눠 맡는다(누가 A, B인지는 둘이 정해 이 표에 적는다). A와 B는 서로 기다리지 않는다: B는 테스트 키로 `Shop.Caught("테스트")`를 불러 들킨 상황을 만든다. 12/4 23시까지 A가 지은 등장·경고를 못 끝내면 12/5에 B가 전화(F4)를 맡는다. 두원은 메인 씬 옮기기·Quest 확인·통합·최종 빌드, 진혁은 결정·에셋·체험 테스트·결과물 확정·발표 준비. 사람별 가이드: [은지·아현](Docs/Plan/Guide_EunjiAhyeon_1203.pdf), [두원](Docs/Plan/Guide_Duwon_1203.pdf), [진혁](Docs/Plan/Guide_Jinhyeok_1203.pdf).
+12/3 역할 배분([Docs/Plan/RemainingWork_Roles_1203.pdf](Docs/Plan/RemainingWork_Roles_1203.pdf)): 끝난 것은 공통 준비·굽기·프롤로그(은지), 판매(아현). 남은 네 기능은 은지·아현이 **A(지은 F3·F4)**와 **B(엔딩 F6·F7)**로 나눠 맡는다(12/4: A = 은지, B = 아현). A와 B는 서로 기다리지 않는다: B는 테스트 키로 `Shop.Caught("테스트")`를 불러 들킨 상황을 만든다. 12/4 23시까지 A가 지은 등장·경고를 못 끝내면 12/5에 B가 전화(F4)를 맡는다. 두원은 메인 씬 옮기기·Quest 확인·통합·최종 빌드, 진혁은 결정·에셋·체험 테스트·결과물 확정·발표 준비. 사람별 가이드: [은지·아현](Docs/Plan/Guide_EunjiAhyeon_1203.pdf), [두원](Docs/Plan/Guide_Duwon_1203.pdf), [진혁](Docs/Plan/Guide_Jinhyeok_1203.pdf).
 
 ### 마감 (12/3 개정, 모두 밤)
 
@@ -167,7 +167,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F3. 지은 지나가기·숨기 — A · `feature/jieun`
+## F3. 지은 지나가기·숨기 — 은지(A) · `feature/jieun`
 
 설계서: p17~19, p25(숫자 표)
 완료 기준: 20cm 숙이면 숨음, 안 숨은 채 1초면 들킴.
@@ -186,7 +186,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F4. 지은 전화 — A · `feature/jieun`
+## F4. 지은 전화 — 은지(A) · `feature/jieun`
 
 설계서: p19~20, p25~26(숫자 표)
 완료 기준: 귀에 대면 받기, 질문 뒤 탁상 벨 치면 성공.
@@ -222,7 +222,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F6. 결과와 엔딩 3개 — B · `feature/ending-hud`
+## F6. 결과와 엔딩 3개 — 아현(B) · `feature/ending-hud`
 
 설계서: p3~4(흐름·엔딩), p20(실패 순서)
 완료 기준: 120초 끝 결과 카드 → 엔딩, 들키면 바로 현행범.
@@ -242,7 +242,7 @@ S  공통 준비 ──┬─ S-10 Shop.cs 뼈대 ── F2 판매 ────�
 
 ---
 
-## F7. 타이머·동전 카운터 — B · `feature/ending-hud`
+## F7. 타이머·동전 카운터 — 아현(B) · `feature/ending-hud`
 
 - [ ] F7-01 기둥에 고정된 원형 타이머 + 잔금일까지 남은 날 "D-": 장사 120초 동안 D-60 → D-0(2초에 하루). `Shop.TimeLeft`를 읽기만
 - [ ] F7-02 "모은 돈 1,250만 / 3,500만" 표시, `AddMoney` 때 갱신

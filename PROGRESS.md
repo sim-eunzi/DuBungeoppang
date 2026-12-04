@@ -9,7 +9,7 @@
 - 지금 단계: **굽기·프롤로그·판매 `main`에 합침(PR #1~#3)**. 남은 P0 네 기능은 은지·아현이 **A(지은 F3·F4)**, **B(엔딩 F6·F7)**로 나눠 만드는 중. 두원은 메인 씬을 팀 저장소로 옮기는 중
 - 다음 마감: **12/5(토) 23시 만들기 마감** → 24시까지 `main`에 합침 · 12/6 20시 통합 PR · 12/7 22시 `main` 고정 · 12/9 발표
 - P0 전체 진행률: **46 / 67 (69%)**
-- 분담(12/3): 은지·아현 = A 지은, B 엔딩(누가 A·B인지는 둘이 정함), 두원 = 메인 씬·Quest 확인·통합·최종 빌드, 진혁 = 결정·에셋·체험 테스트·결과물 확정·발표 준비. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
+- 분담(12/3): 은지 = A 지은(F3·F4), 아현 = B 엔딩(F6·F7), 두원 = 메인 씬·Quest 확인·통합·최종 빌드, 진혁 = 결정·에셋·체험 테스트·결과물 확정·발표 준비. 브랜치와 컨플릭트 규칙은 [DEV_PLAN.md](DEV_PLAN.md) "담당과 브랜치"
 
 ## 사람별 진행률
 
@@ -17,8 +17,8 @@
 |---|---|---|---|
 | 심은지 | 공통 준비 S, 굽기 F1, 프롤로그 F5 | 30 / 30 | 100% |
 | 송아현 | 판매 F2 | 16 / 16 | 100% |
-| 은지·아현 A | 지은 지나가기 F3, 전화 F4 (12/5 23시) | 0 / 14 | 0% |
-| 은지·아현 B | 결과와 엔딩 F6, 타이머·동전 F7 (12/5 23시) | 0 / 7 | 0% |
+| 심은지 (A) | 지은 지나가기 F3, 전화 F4 (12/5 23시) | 0 / 14 | 0% |
+| 송아현 (B) | 결과와 엔딩 F6, 타이머·동전 F7 (12/5 23시) | 0 / 7 | 0% |
 | 배진혁 (PM) | 정할 것 6개 공지(12/4), 에셋 보충·소리 고르기, Quest 첫 빌드(12/5), 체험자 3명·숫자 F16(12/6), 결과물 확정 F17(12/7), 발표 준비(12/8) | 이 저장소 밖 | 단톡으로 확인 |
 | 선두원 | F8·F9 완료(개인 저장소) → 메인 씬 PR(12/4 23시), Quest 2명 확인 F10(12/5), 통합 F14(12/6 20시), 최종 빌드(12/7 22시) | 팀 저장소 Collaborator 수락함 | 단톡으로 확인 |
 
@@ -31,11 +31,11 @@
 | S | 공통 준비 | 은지 | `main` | ✅ | 12 / 12 | [굽는 화면](Docs/Screenshots/S-05_BakingView_Down38.png), [손님 쪽](Docs/Screenshots/S-05_Stall_CustomerSide.png), [XR Play](Docs/Screenshots/S-09_XR_Play.png) |
 | F2 | 판매 | 아현 | `main`에 합침 ([PR #3](https://github.com/sim-eunzi/DuBungeoppang/pull/3)) | ✅ 큐브·팀 붕어빵 | 16 / 16 | [주문 말풍선](Docs/Screenshots/F2_Customer_Order.png), [결제](Docs/Screenshots/F2_Payment.png), [재촉·흥](Docs/Screenshots/F2_Leave_Angry.png) |
 | F1 | 굽기 | 은지 | `main`에 합침 ([PR #1](https://github.com/sim-eunzi/DuBungeoppang/pull/1)) | ✅ 팀 모델(주전자·주걱·붕어빵) | 10 / 10 | [굽기 과정 GIF](Docs/Screenshots/F1_Baking_v2.gif), [다이얼 초록](Docs/Screenshots/F1_Dial_Green.png), [뒤집기 결과](Docs/Screenshots/F1_Flip_Result.png), [콤보](Docs/Screenshots/F1_Combo.png) |
-| F3 | 지은 지나가기·숨기 | A | `feature/jieun` | ⬜ | 0 / 8 | |
-| F4 | 지은 전화 | A | `feature/jieun` | ⬜ | 0 / 6 | |
+| F3 | 지은 지나가기·숨기 | 은지(A) | `feature/jieun` | ⬜ | 0 / 8 | |
+| F4 | 지은 전화 | 은지(A) | `feature/jieun` | ⬜ | 0 / 6 | |
 | F5 | 시작 안내·프롤로그 | 은지 | `main`에 합침 ([PR #2](https://github.com/sim-eunzi/DuBungeoppang/pull/2)) | ✅ 글자 화면 | 8 / 8 | [프롤로그 GIF](Docs/Screenshots/F5_Prologue.gif), [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
-| F6 | 결과와 엔딩 3개 | B | `feature/ending-hud` | ⬜ | 0 / 5 | |
-| F7 | 타이머·동전 카운터 | B | `feature/ending-hud` | ⬜ | 0 / 2 | |
+| F6 | 결과와 엔딩 3개 | 아현(B) | `feature/ending-hud` | ⬜ | 0 / 5 | |
+| F7 | 타이머·동전 카운터 | 아현(B) | `feature/ending-hud` | ⬜ | 0 / 2 | |
 | F10, F14~F17 | Quest 확인·통합·팀 모델·숫자·최종 빌드 (12/5~7) | 두원·진혁·은지·아현 | `feature/main-scene`, `feature/integration` → `main` | ⬜ | 0 / 5 | |
 
 ## 이번 주 개발일지 (단톡 보고용)
@@ -138,7 +138,7 @@
 
 ## 다음 할 일
 
-1. (은지·아현) A·B 누가 할지 정해 DEV_PLAN "담당과 브랜치"와 이 표에 적기
+1. ✅ A = 은지, B = 아현으로 정함(12/4)
 2. (A, `main`) `Base_Stall` XR Origin Tracking Origin Mode를 Floor로 → 단톡 "main 받아 주세요"
 3. (A) `feature/jieun`, `Test_Jieun`: 30·55·92초 테스트 키 → F3-01~02 지은 등장·경고(12/4 23시 진행 공유) → F3-03~08 → F4 → `INT_Jieun` PR (12/5 23시)
 4. (B) `feature/ending-hud`, `Test_Ending`: F7 타이머(D-60→D-0) → F6 결과 카드·엔딩 3개 → `INT_HUD`, `INT_Ending` PR (12/5 23시)

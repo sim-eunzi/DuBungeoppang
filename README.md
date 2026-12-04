@@ -66,9 +66,9 @@ DuBungeoppang/
 │  │  ├─ Shared/              Shop.cs, Fish.cs, Mold.cs — 같이 쓰는 값 (main에서만 고침, 공통 준비 담당 은지)
 │  │  ├─ Sales/               판매: Customer, BagBox, OrderBubble, SalesManager, SalesTestPhase, INT_Sales (아현 · PR #3 합침)
 │  │  ├─ Baking/              굽기: MoldStation, Kettle, BeanScoop, Dial, ReturnHome, BakingTestPhase, Fish·INT_Baking 프리팹 (은지 · PR #1 합침)
-│  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (A · feature/jieun · Test_Jieun)
+│  │  ├─ Jieun/               지은 지나가기·전화: Jieun, INT_Jieun (은지 · feature/jieun · Test_Jieun)
 │  │  ├─ Prologue/            시작 안내·프롤로그: Prologue, HeightCalibration, ScreenFader, INT_Prologue (은지 · PR #2 합침)
-│  │  ├─ EndingHUD/           결과·엔딩·타이머: INT_HUD, INT_Ending (B · feature/ending-hud · Test_Ending)
+│  │  ├─ EndingHUD/           결과·엔딩·타이머: INT_HUD, INT_Ending (아현 · feature/ending-hud · Test_Ending)
 │  │  └─ Layout/              메인 씬 에셋 (두원 · feature/main-scene, 예정)
 │  ├─ Scenes/
 │  │  ├─ Base_Stall.unity          공용 기본 씬, XR 설정 포함 (main에서만 고침)
@@ -107,8 +107,8 @@ DuBungeoppang/
 |---|---|---|
 | 심은지 | 공통 준비, 굽기(F1), 프롤로그(F5) | `main`(공통), `feature/baking`, `feature/prologue` |
 | 송아현 | 판매(F2) | `feature/sales` |
-| 은지·아현 A | 지은 지나가기(F3)·전화(F4) | `feature/jieun` |
-| 은지·아현 B | 엔딩(F6)·타이머(F7) | `feature/ending-hud` |
+| 심은지 (A) | 지은 지나가기(F3)·전화(F4) | `feature/jieun` |
+| 송아현 (B) | 엔딩(F6)·타이머(F7) | `feature/ending-hud` |
 | 선두원 | 메인 씬 옮기기(F8·F9), Quest 확인(F10), 통합(F14), 최종 빌드 | `feature/main-scene`, `feature/integration` |
 | 배진혁 | 결정·에셋·체험 테스트(F16)·결과물 확정(F17)·발표 | (저장소 밖) |
 
