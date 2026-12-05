@@ -68,6 +68,7 @@ public class Prologue : MonoBehaviour
 
     XRGrabInteractable remoteGrab, phoneGrab;
     TextMesh phoneText;
+    Transform phoneVibrationTarget;
     Quaternion phoneRestRotation;
     bool ringing, tvTurnedOn, skipLiving, next;
     Color screenOff = Color.black;
@@ -83,7 +84,9 @@ public class Prologue : MonoBehaviour
         remoteGrab = MakeGrabbable(remote);
         phoneGrab = MakeGrabbable(phone);
         remoteGrab.activated.AddListener(OnRemoteActivated);
-        phoneRestRotation = phone.localRotation;
+        phoneVibrationTarget = phone.Find("Model");
+        if (!phoneVibrationTarget) phoneVibrationTarget = phone;
+        phoneRestRotation = phoneVibrationTarget.localRotation;
         ring.transform.SetParent(phone, false);
         phoneText = MakePhoneText();
         hint.gameObject.SetActive(false);
@@ -91,8 +94,9 @@ public class Prologue : MonoBehaviour
 
     static XRGrabInteractable MakeGrabbable(Transform t)
     {
-        var grab = t.GetComponent<XRGrabInteractable>();
-        if (!grab) grab = t.gameObject.AddComponent<XRGrabInteractable>(); // Rigidbody도 같이 붙음
+        if (t.TryGetComponent<XRGrabInteractable>(out var grab)) return grab;
+
+        grab = t.gameObject.AddComponent<XRGrabInteractable>();
         var rb = t.GetComponent<Rigidbody>();
         rb.isKinematic = true;          // 탁자에 콜라이더가 없어서 놓으면 그 자리에 머물게
         rb.useGravity = false;
@@ -189,7 +193,8 @@ public class Prologue : MonoBehaviour
         yield return WaitAction(() => phoneGrab.isSelected, phone);
         ringing = false;
         ring.Stop();
-        phone.localRotation = phoneGrab.isSelected ? phone.localRotation : phoneRestRotation;
+        if (phoneVibrationTarget != phone || !phoneGrab.isSelected)
+            phoneVibrationTarget.localRotation = phoneRestRotation;
         if (skipLiving) { yield return EndLiving(); yield break; }
         Guide("");
         bool onPhone = phoneGrab.isSelected;    // 8초 자동이면 TV에 같은 잔고
@@ -287,7 +292,7 @@ public class Prologue : MonoBehaviour
             if (k.enterKey.wasPressedThisFrame) next = true;
         }
         if (ringing && !phoneGrab.isSelected)
-            phone.localRotation = phoneRestRotation * Quaternion.Euler(0f, Mathf.Sin(Time.time * 60f) * 4f, 0f);
+            phoneVibrationTarget.localRotation = phoneRestRotation * Quaternion.Euler(0f, Mathf.Sin(Time.time * 60f) * 4f, 0f);
     }
 
     void ShowTV(Texture image, string text, string caption)

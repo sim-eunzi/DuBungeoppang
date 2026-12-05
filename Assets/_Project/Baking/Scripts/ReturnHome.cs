@@ -8,11 +8,16 @@ public class ReturnHome : MonoBehaviour
 {
     public Transform home;
     public float delay = 1f;
+    [SerializeField, Tooltip("플레이 시작 시 이 도구의 위치와 회전을 복귀 지점에 기록합니다.")]
+    bool useInitialPlacement;
 
     float releasedAt = -1f;
 
     void Awake()
     {
+        if (useInitialPlacement && home != null)
+            home.SetPositionAndRotation(transform.position, transform.rotation);
+
         var grab = GetComponent<XRGrabInteractable>();
         grab.selectEntered.AddListener(_ => releasedAt = -1f);
         grab.selectExited.AddListener(_ => releasedAt = Time.time);
