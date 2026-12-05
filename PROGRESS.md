@@ -36,7 +36,8 @@
 | F5 | 시작 안내·프롤로그 | 은지 | `main`에 합침 ([PR #2](https://github.com/sim-eunzi/DuBungeoppang/pull/2)) | ✅ 글자 화면 | 8 / 8 | [프롤로그 GIF](Docs/Screenshots/F5_Prologue.gif), [TV 켜기](Docs/Screenshots/F5_TV_On.png), [잔고](Docs/Screenshots/F5_Balance.png), [결심](Docs/Screenshots/F5_Decision.png) |
 | F6 | 결과와 엔딩 3개 | 은지(B) | `main`에 합침 ([PR #6](https://github.com/sim-eunzi/DuBungeoppang/pull/6)) | ✅ | 5 / 5 | [결과 카드](Docs/Screenshots/F6_ResultCard.png), [본전 같은 소리](Docs/Screenshots/F6_Ending_Clear.png), [빨간 화면](Docs/Screenshots/F6_Caught_Red.png), [현행범](Docs/Screenshots/F6_Ending_Caught.png) |
 | F7 | 타이머·동전 카운터 | 은지(B) | `main`에 합침 ([PR #6](https://github.com/sim-eunzi/DuBungeoppang/pull/6)) | ✅ | 2 / 2 | [타이머·모은 돈](Docs/Screenshots/F7_TimerMoney.png) |
-| F10, F14~F17 | Quest 확인·통합·팀 모델·숫자·최종 빌드 (12/5~7) | 두원·진혁·은지·아현 | `feature/main-scene`, `feature/integration` → `main` | ⬜ | 0 / 5 | |
+| F14 | 메인 씬 통합 | 선두원 | `feature/integration` · 거실부터 엔딩 3종과 재시작까지 확인 | ✅ 시뮬레이터 | 6 / 6 프리팹 | [매출 HUD](Docs/Screenshots/F14_MainHud.png) · [결과 카드](Docs/Screenshots/F14_MainResult.png) · [클리어 엔딩](Docs/Screenshots/F14_MainEnding.png) (로컬) |
+| F10, F15~F17 | Quest 확인·팀 모델·숫자·최종 빌드 (12/5~7) | 두원·진혁·은지·아현 | `feature/main-scene`, `feature/integration` → `main` | ⬜ | 0 / 4 | |
 
 ## 이번 주 개발일지 (단톡 보고용)
 
