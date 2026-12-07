@@ -9838,10 +9838,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 968080889}
     m_Modifications:
-    - target: {fileID: 1196920831455878119, guid: 7fda2bc97b9a445aab06f1e32fe51400, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4814140183114437194, guid: 7fda2bc97b9a445aab06f1e32fe51400, type: 3}
       propertyPath: m_Name
       value: Hand_L_Grab
@@ -14829,10 +14825,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 968080889}
     m_Modifications:
-    - target: {fileID: 1196920831455878119, guid: 5ee5346aa9efd4d0a894141159161377, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4814140183114437194, guid: 5ee5346aa9efd4d0a894141159161377, type: 3}
       propertyPath: m_Name
       value: Hand_L_Open
@@ -15185,10 +15177,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 344542736}
     m_Modifications:
-    - target: {fileID: 1196920831455878119, guid: 78a2e35265ad7440fa333e98c3b40e14, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4814140183114437194, guid: 78a2e35265ad7440fa333e98c3b40e14, type: 3}
       propertyPath: m_Name
       value: Hand_R_Grab
@@ -16815,10 +16803,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 344542736}
     m_Modifications:
-    - target: {fileID: 1196920831455878119, guid: b0b7186928b3d480ea6064d6f55f7eb5, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4814140183114437194, guid: b0b7186928b3d480ea6064d6f55f7eb5, type: 3}
       propertyPath: m_Name
       value: Hand_R_Open

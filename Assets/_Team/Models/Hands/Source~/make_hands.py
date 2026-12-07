@@ -12,8 +12,8 @@ from trimesh.visual.material import PBRMaterial
 
 COTTON = [236, 232, 220, 255]  # 목장갑: 회색 도는 미색 면
 CUFF = [214, 208, 194, 255]    # 목장갑 손목 시보리 (조금 어둡게)
+HEM = [242, 194, 48, 255]      # 목장갑 손목 끝 노란 테두리 실
 VINYL = [255, 255, 255, 70]    # 위생 비닐장갑: 투명, 반짝임
-SLEEVE = [238, 139, 42, 255]   # 두의 주황 옷 (캐릭터_bake.png)
 SHIFT = np.array([0.024, 0.0, -0.025])  # 쥔 손 구멍을 원점으로
 
 
@@ -46,7 +46,7 @@ def rot_dir(a):
 
 POSES = {
     #        손가락 (첫마디, 둘째마디) 굽힘, 엄지 두 마디 방향
-    "Open": dict(curl=(12, 10), thumb=[(-0.25, 0.55, 0.8), (-0.2, 0.35, 0.9)]),
+    "Open": dict(curl=(30, 25), thumb=[(-0.35, 0.5, 0.8), (-0.35, 0.3, 0.9)]),
     "Grab": dict(curl=(80, 88), thumb=[(-0.25, 0.28, 0.93), (-0.85, -0.35, 0.4)]),
 }
 FINGERS = [  # y 위치, 길이 배율 (검지가 위)
@@ -80,16 +80,18 @@ def open_tube(z0, z1, r0, r1, n=20):
 
 
 def build_right(pose):
-    """목장갑 + 그 위 비닐장갑 + 주황 소매. 이름 -> 메시."""
+    """목장갑 + 그 위 비닐장갑. 이름 -> 메시."""
     p = POSES[pose]
-    cotton = hand_shell(p) + [capsule([0, 0, -0.04], [0, 0, -0.05], 0.029)]
+    # 캡슐을 하나로 합쳐야 투명 비닐 안쪽에 이음매가 겹쳐 보이지 않는다
+    cotton = trimesh.boolean.union(hand_shell(p) + [capsule([0, 0, -0.04], [0, 0, -0.05], 0.029)])
     cuff = trimesh.creation.cylinder(radius=0.031, height=0.03, sections=20)  # 목장갑 시보리
     cuff.apply_translation([0, 0, -0.064])
-    vinyl = hand_shell(p, grow=0.0035, tip=0.007) + [open_tube(-0.035, -0.088, 0.031, 0.041)]
-    sleeve = trimesh.creation.cylinder(radius=0.044, height=0.05, sections=20)
-    sleeve.apply_translation([0, 0, -0.112])
-    parts = {"Cotton": trimesh.util.concatenate(cotton), "Cuff": cuff,
-             "Vinyl": trimesh.util.concatenate(vinyl), "Sleeve": sleeve}
+    vinyl = trimesh.util.concatenate([trimesh.boolean.union(hand_shell(p, grow=0.0035, tip=0.007)),
+                                      open_tube(-0.035, -0.088, 0.031, 0.041)])
+    # 소매는 뺐다: 카메라 가까이에서 화면 아래를 가렸다 (인게임 확인 12/7)
+    hem = trimesh.creation.annulus(r_min=0.025, r_max=0.0322, height=0.006, sections=20)  # 손목 끝 노란 테두리 (가운데는 뚫림)
+    hem.apply_translation([0, 0, -0.0765])
+    parts = {"Cotton": cotton, "Cuff": cuff, "Hem": hem, "Vinyl": vinyl}
     for m in parts.values():
         m.apply_translation(SHIFT)
     return parts
@@ -105,8 +107,8 @@ def srgb_to_linear(c):
 MATS = {  # 색(sRGB, 알파), 거칠기, 투명
     "Cotton": (COTTON, 0.95, False),
     "Cuff": (CUFF, 0.95, False),
+    "Hem": (HEM, 0.9, False),
     "Vinyl": (VINYL, 0.12, True),
-    "Sleeve": (SLEEVE, 0.85, False),
 }
 
 
@@ -129,6 +131,8 @@ if __name__ == "__main__":
     for pose in POSES:
         parts = build_right(pose)
         assert all(m.area > 0 for m in parts.values())
-        export(parts, f"{out}/Hand_R_{pose}.glb", mirror_x=True)
-        export(parts, f"{out}/Hand_L_{pose}.glb", mirror_x=False)
+        bare = {k: m for k, m in parts.items() if k != "Vinyl"}  # 비닐 없는 버전 (목장갑만)
+        for suffix, ps in (("", parts), ("_NoVinyl", bare)):
+            export(ps, f"{out}/Hand_R_{pose}{suffix}.glb", mirror_x=True)
+            export(ps, f"{out}/Hand_L_{pose}{suffix}.glb", mirror_x=False)
     print("ok")
