@@ -5,8 +5,8 @@ using UnityEngine.UI;
 using UnityEngine.XR.Interaction.Toolkit.Inputs.Haptics;
 
 // F6 장사가 끝난 뒤의 흐름. Shop.OnEnded(들켰는지, 이유)를 듣고 같이 쓰는 값은 읽기만 한다(설계서 p3~4, p20, p30~31).
-//   시간 끝: "땡" + 양손 약 → 결과 카드 8초 → 엔딩 12초(3,500만 이상 = 본전 같은 소리, 미만 = 잔금 펑크)
-//   들킴:   깨지는 소리 + 양손 강 0.5초 → 빨간 화면에 지은 대사와 이유 2초 → 현행범 엔딩 15초(결과 카드 없음)
+//   시간 끝: "땡" + 양손 약 → 결과 카드 8초 → 엔딩 12초(3,500만 이상 = 잔금 완납, 미만 = 잔금 펑크)
+//   들킴:   깨지는 소리 + 양손 강 0.5초 → 빨간 화면에 지은 대사와 이유 2초 → 딱 걸렸다 엔딩 15초(결과 카드 없음)
 //   엔딩이 끝나면 씬을 다시 불러 대기 화면으로(static은 각 Awake가 처음 값으로 돌림).
 // 멈춤은 각 기능이 Shop.Phase == Result를 보고 한다(Shop이 그 프레임에 바꿈).
 public class EndingPanel : MonoBehaviour
@@ -28,13 +28,13 @@ public class EndingPanel : MonoBehaviour
     public Texture shortfallImage;      // Art/Ending/Ending_Shortfall.png
     public Texture caughtImage;         // Art/Reuse/Story_Caught.png
 
-    [Header("글자(설계서 p4. Jua에 없는 … · 는 쓰지 않는다)")]
-    public string clearTitle = "본전 같은 소리";
-    [TextArea] public string clearText = "잔금 송금 완료. 장부 인건비 칸은 '0원'.\n지은: \"두 달 고생했어.\"\n어느 쪽 고생인지는 묻지 못했다.";
+    [Header("글자(설계서 p4를 쉬운 말로 바꿈. Jua에 없는 … · 는 쓰지 않는다)")]
+    public string clearTitle = "잔금 완납!";
+    [TextArea] public string clearText = "3,500만 원을 다 모았다.\n지은은 끝까지 몰랐다...아마도.";
     public string shortfallTitle = "잔금 펑크";
-    [TextArea] public string shortfallText = "부동산에서 돈통 동전까지 셌다.\n마지막에 나온 건 '붕어빵 한 개 무료 쿠폰'.";
-    public string caughtTitle = "현행범";
-    [TextArea] public string caughtText = "지은: \"팥 하나, 그리고 해명 하나요.\"\n다음 날, 청첩장 PDF가 카톡으로 돌아왔다.";
+    [TextArea] public string shortfallText = "돈이 모자라 잔금을 못 냈다.\n돈통에 남은 건 붕어빵 쿠폰 한 장.";
+    public string caughtTitle = "딱 걸렸다";
+    [TextArea] public string caughtText = "지은: \"회사 간다더니, 여기서 뭐 해?\"\n결혼 이야기는 없던 일이 됐다.";
     public string passByReason = "숨지 않았어요";      // 이 이유면 지나가기 대사, 나머지는 전화 대사
     public string passByLine = "자기...? 거기서 뭐 해?";
     public string phoneLine = "자기, 회사 아니지?";
